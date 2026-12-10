@@ -52,7 +52,7 @@
   }
 
   function pump() {
-    var max = playing ? (narrow.matches ? 6 : 10) : (narrow.matches ? 3 : 4);
+    var max = playing ? (narrow.matches ? 4 : 6) : (narrow.matches ? 3 : 4);
     while (inflight < max && queue.length) {
       var best = 0;
       var bestD = 1e9;
@@ -76,23 +76,45 @@
     pump();
   }
 
+  function keepFrame(i) {
+    return painted < 0 || i === target || Math.abs(i - target) < Math.abs(painted - target);
+  }
+
+  function storeFrame(i, img) {
+    inflight--;
+    if (state[i] !== "loading") {
+      if (img && img.close) img.close();
+      state[i] = null;
+      pump();
+      return;
+    }
+    bitmaps[i] = img;
+    state[i] = "ready";
+    if (!playing && keepFrame(i)) drawNearest();
+    pump();
+  }
+
   function loadFrame(i) {
     inflight++;
     state[i] = "loading";
+    if (typeof createImageBitmap === "function") {
+      fetch(frameSrc(i))
+        .then(function (res) {
+          if (!res.ok) throw new Error("frame");
+          return res.blob();
+        })
+        .then(function (blob) { return createImageBitmap(blob); })
+        .then(function (bmp) { storeFrame(i, bmp); })
+        .catch(function () {
+          inflight--;
+          state[i] = null;
+          pump();
+        });
+      return;
+    }
     var img = new Image();
     img.decoding = "async";
-    img.onload = function () {
-      inflight--;
-      if (state[i] !== "loading") {
-        state[i] = null;
-        pump();
-        return;
-      }
-      bitmaps[i] = img;
-      state[i] = "ready";
-      if (painted < 0 || i === target || Math.abs(i - target) < Math.abs(painted - target)) drawNearest();
-      pump();
-    };
+    img.onload = function () { storeFrame(i, img); };
     img.onerror = function () {
       inflight--;
       state[i] = null;
@@ -104,7 +126,7 @@
   function resizePour() {
     if (!pour) return;
     var rect = pour.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = (playing || narrow.matches) ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     var w = Math.max(1, Math.round(rect.width * dpr));
     var h = Math.max(1, Math.round(rect.height * dpr));
     if (pour.width !== w || pour.height !== h) {
@@ -118,20 +140,23 @@
   function draw(i) {
     var img = bitmaps[i];
     if (!ctx || !img || !pour.width || !pour.height) return false;
+    if (painted === i) return true;
     var w = pour.width;
     var h = pour.height;
-    var ir = img.naturalWidth / img.naturalHeight;
+    var iw = img.naturalWidth || img.width;
+    var ih = img.naturalHeight || img.height;
+    var ir = iw / ih;
     var cr = w / h;
     var sx = 0;
     var sy = 0;
-    var sw = img.naturalWidth;
-    var sh = img.naturalHeight;
+    var sw = iw;
+    var sh = ih;
     if (ir > cr) {
       sw = sh * cr;
-      sx = (img.naturalWidth - sw) / 2;
+      sx = (iw - sw) / 2;
     } else {
       sh = sw / cr;
-      sy = (img.naturalHeight - sh) / 2;
+      sy = (ih - sh) / 2;
     }
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
     painted = i;
@@ -164,6 +189,7 @@
       if (keep) continue;
       if (state[i] === "queued") state[i] = null;
       else if (state[i] === "ready") {
+        if (bitmaps[i] && bitmaps[i].close) bitmaps[i].close();
         bitmaps[i] = null;
         state[i] = null;
       } else if (state[i] === "loading") state[i] = "drop";
@@ -171,21 +197,25 @@
     queue = queue.filter(function (i) { return state[i] === "queued"; });
   }
 
+  function playStride() {
+    if (playing) return narrow.matches ? 3 : 2;
+    return narrow.matches ? 2 : 1;
+  }
+
   function plan(index) {
     target = index;
-    var behind = playing ? 4 : (narrow.matches ? 4 : 7);
-    var ahead = playing ? 42 : (narrow.matches ? 4 : 7);
+    var stride = playStride();
+    var behindN = playing ? 3 : 5;
+    var aheadN = playing ? (narrow.matches ? 16 : 24) : (narrow.matches ? 5 : 8);
     var keys = {};
-    var from = Math.max(0, index - behind);
-    var to = Math.min(COUNT - 1, index + ahead);
-    for (var i = from; i <= to; i++) want(i);
-    if (!playing) {
-      var step = narrow.matches ? 0 : 18;
-      if (step) {
-        for (var k = 0; k < COUNT; k += step) {
-          keys[k] = true;
-          want(k);
-        }
+    var from = Math.max(0, index - behindN * stride);
+    var to = Math.min(COUNT - 1, index + aheadN * stride);
+    for (var i = from; i <= to; i += stride) want(i);
+    want(index);
+    if (!playing && !narrow.matches) {
+      for (var k = 0; k < COUNT; k += 18) {
+        keys[k] = true;
+        want(k);
       }
       keys[0] = true;
       keys[COUNT - 1] = true;
@@ -251,6 +281,7 @@
     for (var i = 0; i < storyNotes.length; i++) {
       var v = smooth((p - (0.26 + step * i)) / 0.04);
       storyNotes[i].style.opacity = v.toFixed(3);
+      storyNotes[i].style.pointerEvents = v > 0.6 ? "auto" : "none";
       storyNotes[i].style.setProperty("--in", ((1 - v) * 12).toFixed(1) + "px");
     }
     gatherStory(p);
@@ -271,7 +302,9 @@
     }
     showStory(p);
     if (!pour || reduce) return;
-    var index = Math.round(clamp01(p) * (COUNT - 1));
+    var stride = playStride();
+    var slots = Math.floor((COUNT - 1) / stride);
+    var index = Math.round(clamp01(p) * slots) * stride;
     if (index !== target) plan(index);
   }
 
@@ -298,6 +331,7 @@
     document.documentElement.style.scrollBehavior = "";
     if (ctx) {
       ctx.imageSmoothingQuality = "high";
+      resizePour();
       drawNearest();
     }
   }
@@ -315,15 +349,22 @@
     if (endY <= startY + 4) return;
     var distance = endY - startY;
     var duration = 5000 * (distance / Math.max(total, 1));
-    var t0 = performance.now();
     document.documentElement.style.scrollBehavior = "auto";
     playing = true;
-    if (ctx) ctx.imageSmoothingQuality = "medium";
-    var startIndex = Math.round(Math.max(0, startY - run.offsetTop) / Math.max(total, 1) * (COUNT - 1));
-    for (var i = startIndex; i <= Math.min(COUNT - 1, startIndex + 48); i++) want(i);
+    if (ctx) ctx.imageSmoothingQuality = narrow.matches ? "low" : "medium";
+    resizePour();
+    var stride = playStride();
+    var startIndex = Math.round(Math.max(0, startY - run.offsetTop) / Math.max(total, 1) * Math.floor((COUNT - 1) / stride)) * stride;
+    for (var i = startIndex; i <= Math.min(COUNT - 1, startIndex + stride * 8); i += stride) want(i);
+    var elapsed = 0;
+    var last = performance.now();
     function step(now) {
       if (!playing) return;
-      var t = Math.min(1, (now - t0) / duration);
+      var dt = now - last;
+      last = now;
+      if (dt > 40) dt = 40;
+      elapsed += dt;
+      var t = Math.min(1, elapsed / duration);
       window.scrollTo(0, startY + distance * t);
       if (t < 1) playRaf = requestAnimationFrame(step);
       else stopPlay();

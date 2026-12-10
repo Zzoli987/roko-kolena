@@ -324,7 +324,7 @@ a { color: inherit; }
   font-size: 1.05rem;
   line-height: 1.4;
   opacity: 0;
-  pointer-events: auto;
+  pointer-events: none;
   cursor: default;
   transform: translateY(var(--in, 12px));
   transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
@@ -1292,7 +1292,8 @@ h2 {
   }
   .nav-phone { font-size: 0.82rem; }
   .logos { grid-template-columns: 1fr 1fr; }
-  .tap-run { height: 400vh; }
+  .nav { background: #f3efe6; }
+  .tap-run { height: 400vh; margin-top: calc(var(--nav) * -1); }
   .story {
     left: 0.35rem;
     right: 0.35rem;
@@ -1316,10 +1317,11 @@ h2 {
   .story-acts li { font-size: 0.74rem; padding: 0.38rem 0.48rem; line-height: 1.28; }
   .finale { left: 0; width: auto; right: 0; padding: 1.6rem 0.9rem 0.8rem; }
   .finale .park-line { font-size: 1.55rem; }
-  .tap-copy { max-width: none; right: 0; }
+  .tap-copy { top: var(--nav); max-width: none; right: 0; padding-top: 0.7rem; }
   .tap-copy::before {
+    top: -3px;
     width: 100%;
-    background: linear-gradient(180deg, rgba(243, 239, 230, 0.95) 0 70%, rgba(243, 239, 230, 0));
+    background: linear-gradient(180deg, #f3efe6 0 64%, rgba(243, 239, 230, 0));
   }
   .tap-copy h1 { font-size: clamp(2.5rem, 12vw, 3.4rem); }
   .profil-card { width: auto; }
