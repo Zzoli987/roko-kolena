@@ -30,6 +30,25 @@
       a.classList.toggle("is-current", current && a.getAttribute("href") === "#" + current.id);
     });
     tapFromScroll();
+    updateTop();
+  }
+
+  var topBtn = document.getElementById("to-top");
+  var ring = document.querySelector(".ring-value");
+
+  function updateTop() {
+    if (!topBtn) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (ring) ring.style.strokeDashoffset = String(100 * (1 - p));
+    topBtn.classList.toggle("is-on", window.scrollY > 360);
+  }
+
+  if (topBtn) {
+    topBtn.addEventListener("click", function () {
+      stopPlay();
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
   }
 
   function clamp01(n) { return Math.min(1, Math.max(0, n)); }
