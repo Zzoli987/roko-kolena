@@ -194,16 +194,20 @@ a { color: inherit; }
 .pour-film {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: none;
-  opacity: 0;
   pointer-events: none;
-  background: #141210;
+  background: transparent;
 }
 
-.pour-film.is-on { opacity: 1; }
+.pour-film.is-on {
+  display: block;
+  -webkit-mask-image: linear-gradient(#fff, #fff);
+  mask-image: linear-gradient(#fff, #fff);
+}
 
 .tap-copy {
   position: absolute;
@@ -1307,13 +1311,16 @@ h2 {
   .nav-phone { font-size: 0.82rem; }
   .logos { grid-template-columns: 1fr 1fr; }
   .nav { background: #f3efe6; }
-  .pour-film { display: block; }
+  body { overflow-x: hidden; }
+  .tap-sticky,
+  .shot { overflow: visible; }
   .tap-run { height: 400vh; margin-top: calc(var(--nav) * -1); }
   .story {
     left: 0.35rem;
     right: 0.35rem;
     bottom: 16.5rem;
     gap: 0.35rem;
+    overflow: hidden;
   }
   .story-col { width: 47%; gap: 0.35rem; }
   .story-id { padding: 0.65rem 0.7rem 0.7rem; }

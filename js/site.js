@@ -441,7 +441,7 @@
     document.documentElement.style.scrollBehavior = "";
     if (phone.matches && film) {
       film.classList.add("is-on");
-      if (!film.getAttribute("src")) film.src = "pour-mobile.mp4?v=1";
+      if (!film.getAttribute("src")) film.src = "pour-mobile.mp4?v=2";
       var jumpEnd = function () {
         if (film.duration) {
           try { film.currentTime = Math.max(0, film.duration - 0.04); } catch (err) {}
@@ -456,7 +456,7 @@
     film.muted = true;
     film.playsInline = true;
     film.preload = "auto";
-    film.src = "pour-mobile.mp4?v=1";
+    film.src = "pour-mobile.mp4?v=2";
   }
 
   if (play) play.addEventListener("click", playTap);
