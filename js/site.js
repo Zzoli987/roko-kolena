@@ -17,6 +17,7 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var narrow = window.matchMedia("(max-width: 860px)");
+  var phone = window.matchMedia("(max-width: 720px)");
 
   function onScroll() {
     nav.classList.toggle("is-stuck", window.scrollY > 8);
@@ -35,6 +36,7 @@
   function smooth(n) { n = clamp01(n); return n * n * (3 - 2 * n); }
 
   var pour = document.getElementById("pour");
+  var film = document.getElementById("pour-film");
   var poster = document.querySelector(".pour-poster");
   var COUNT = 361;
   var bitmaps = new Array(COUNT);
@@ -227,7 +229,7 @@
     drawNearest();
   }
 
-  if (pour && !reduce) {
+  if (pour && !reduce && !phone.matches) {
     ctx = pour.getContext("2d", { alpha: false });
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
@@ -301,7 +303,11 @@
       actions.style.pointerEvents = shown < 0.05 ? "none" : "auto";
     }
     showStory(p);
-    if (!pour || reduce) return;
+    if (phone.matches) {
+      syncFilm(p);
+      return;
+    }
+    if (!pour || reduce || !ctx) return;
     var stride = playStride();
     var slots = Math.floor((COUNT - 1) / stride);
     var index = Math.round(clamp01(p) * slots) * stride;
@@ -329,6 +335,7 @@
     if (playRaf) cancelAnimationFrame(playRaf);
     playRaf = 0;
     document.documentElement.style.scrollBehavior = "";
+    if (film) film.pause();
     if (ctx) {
       ctx.imageSmoothingQuality = "high";
       resizePour();
@@ -336,11 +343,55 @@
     }
   }
 
+  function syncFilm(p) {
+    if (!film || playing || film.readyState < 1 || !film.duration) return;
+    var want = clamp01(p) * film.duration;
+    if (Math.abs(film.currentTime - want) < 0.07) return;
+    film.classList.add("is-on");
+    try { film.currentTime = want; } catch (err) {}
+  }
+
+  function playFilm() {
+    var total = run.offsetHeight - window.innerHeight;
+    var startY = window.scrollY;
+    var endY = run.offsetTop + Math.max(total, 0);
+    if (endY <= startY + 4) return;
+    var distance = endY - startY;
+    var startP = Math.max(0, Math.min(1, (startY - run.offsetTop) / Math.max(total, 1)));
+    document.documentElement.style.scrollBehavior = "auto";
+    playing = true;
+    film.classList.add("is-on");
+    if (film.readyState >= 1 && film.duration) {
+      try { film.currentTime = startP * film.duration; } catch (err) {}
+    }
+    var pending = film.play();
+    if (pending && pending.catch) pending.catch(function () { stopPlay(); });
+    function step() {
+      if (!playing) return;
+      var dur = film.duration;
+      if (!dur || !isFinite(dur)) {
+        playRaf = requestAnimationFrame(step);
+        return;
+      }
+      var local = (film.currentTime / dur - startP) / Math.max(0.001, 1 - startP);
+      if (local < 0) local = 0;
+      if (local > 1) local = 1;
+      window.scrollTo(0, startY + distance * local);
+      if (local < 0.998 && !film.ended) playRaf = requestAnimationFrame(step);
+      else stopPlay();
+    }
+    playRaf = requestAnimationFrame(step);
+  }
+
   function playTap() {
     if (!run || playing) return;
     if (reduce) {
       var next = document.getElementById("ponuka");
       if (next) next.scrollIntoView();
+      return;
+    }
+    if (phone.matches && film) {
+      playFilm();
       return;
     }
     var total = run.offsetHeight - window.innerHeight;
@@ -388,13 +439,34 @@
     document.documentElement.style.scrollBehavior = "auto";
     window.scrollTo(0, endOfTap());
     document.documentElement.style.scrollBehavior = "";
+    if (phone.matches && film) {
+      film.classList.add("is-on");
+      if (!film.getAttribute("src")) film.src = "pour-mobile.mp4?v=1";
+      var jumpEnd = function () {
+        if (film.duration) {
+          try { film.currentTime = Math.max(0, film.duration - 0.04); } catch (err) {}
+        }
+      };
+      if (film.readyState >= 1) jumpEnd();
+      else film.addEventListener("loadedmetadata", jumpEnd, { once: true });
+    }
+  }
+
+  if (phone.matches && film) {
+    film.muted = true;
+    film.playsInline = true;
+    film.preload = "auto";
+    film.src = "pour-mobile.mp4?v=1";
   }
 
   if (play) play.addEventListener("click", playTap);
   var skip = document.getElementById("skip-tap");
   if (skip) skip.addEventListener("click", skipTap);
   window.addEventListener("wheel", stopPlay, { passive: true });
-  window.addEventListener("touchstart", stopPlay, { passive: true });
+  window.addEventListener("touchstart", function (event) {
+    if (event.target.closest && event.target.closest("#play-tap, #skip-tap")) return;
+    stopPlay();
+  }, { passive: true });
   window.addEventListener("keydown", function (event) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "PageDown" || event.key === "PageUp" || event.key === "Home" || event.key === "End" || event.key === " ") stopPlay();
   });

@@ -191,6 +191,20 @@ a { color: inherit; }
 
 .pour.is-on { opacity: 1; }
 
+.pour-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+  background: #141210;
+}
+
+.pour-film.is-on { opacity: 1; }
+
 .tap-copy {
   position: absolute;
   z-index: 4;
@@ -1293,6 +1307,7 @@ h2 {
   .nav-phone { font-size: 0.82rem; }
   .logos { grid-template-columns: 1fr 1fr; }
   .nav { background: #f3efe6; }
+  .pour-film { display: block; }
   .tap-run { height: 400vh; margin-top: calc(var(--nav) * -1); }
   .story {
     left: 0.35rem;
