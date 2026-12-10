@@ -578,6 +578,10 @@
     if (live && active) {
       live.textContent = active.querySelector(".svc-name").textContent;
     }
+    if (active && list && list.scrollWidth > list.clientWidth + 8) {
+      var left = active.offsetLeft - Math.max(0, (list.clientWidth - active.offsetWidth) / 2);
+      list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
   }
 
   tabs.forEach(function (tab, index) {
@@ -599,11 +603,43 @@
   });
 
   var list = document.querySelector(".svc-list");
+  var hint = document.querySelector(".svc-hint");
   function setOrientation() {
     list.setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
   }
   setOrientation();
   narrow.addEventListener("change", setOrientation);
+
+  if (list && hint) {
+    list.addEventListener("scroll", function () {
+      hint.classList.toggle("can-back", list.scrollLeft > 16);
+    }, { passive: true });
+  }
+
+  var stageBox = document.querySelector(".stages");
+  var swipeMq = window.matchMedia("(max-width: 980px)");
+  if (stageBox) {
+    var swipeX = 0;
+    var swipeY = 0;
+    stageBox.addEventListener("touchstart", function (event) {
+      if (!event.touches[0]) return;
+      swipeX = event.touches[0].clientX;
+      swipeY = event.touches[0].clientY;
+    }, { passive: true });
+    stageBox.addEventListener("touchend", function (event) {
+      if (!swipeMq.matches || !event.changedTouches[0]) return;
+      var dx = event.changedTouches[0].clientX - swipeX;
+      var dy = event.changedTouches[0].clientY - swipeY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      var current = 0;
+      tabs.forEach(function (tab, i) {
+        if (tab.getAttribute("aria-selected") === "true") current = i;
+      });
+      var next = dx < 0 ? current + 1 : current - 1;
+      if (next < 0 || next >= tabs.length) return;
+      select(tabs[next].dataset.svc);
+    }, { passive: true });
+  }
 
   var dialog = document.getElementById("sukromie");
   function openPrivacy() { dialog.showModal(); }

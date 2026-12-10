@@ -671,7 +671,12 @@ h2 {
   align-items: start;
 }
 
-.svc-list { position: sticky; top: calc(var(--nav) + 0.8rem); }
+.svc-scroll {
+  position: sticky;
+  top: calc(var(--nav) + 0.8rem);
+  align-self: start;
+}
+.svc-hint { display: none; }
 
 .svc {
   width: 100%;
@@ -1248,16 +1253,23 @@ h2 {
   .letter-fields {
     grid-template-columns: 1fr;
   }
+  .board { display: block; }
 
   .tap-copy { max-width: 46vw; }
   .logos { grid-template-columns: repeat(3, 1fr); }
+  .svc-scroll { position: relative; }
+  .stages { margin-top: 6.4rem; }
   .svc-list {
     position: static;
     display: flex;
     gap: 0.4rem;
     overflow-x: auto;
-    padding-bottom: 0.4rem;
-    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    padding-bottom: 0.15rem;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 0.2rem;
   }
   .svc {
     flex: 0 0 auto;
@@ -1265,6 +1277,27 @@ h2 {
     max-width: 16rem;
     scroll-snap-align: start;
     border: 1px solid var(--line);
+  }
+  .svc-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.45rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .svc-back {
+    opacity: 0;
+    transform: translateX(4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .svc-hint.can-back .svc-back { opacity: 1; transform: none; }
+  .svc-arrow { display: inline-block; animation: svc-nudge 1.3s ease-in-out infinite; }
+  @keyframes svc-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
   }
   .logos { grid-template-columns: repeat(3, 1fr); }
   .where { min-height: 0; }
@@ -1311,7 +1344,6 @@ h2 {
   .nav-phone { font-size: 0.82rem; }
   .logos { grid-template-columns: 1fr 1fr; }
   .nav { background: #f3efe6; }
-  body { overflow-x: hidden; }
   .tap-sticky,
   .shot { overflow: visible; }
   .tap-run { height: 400vh; margin-top: calc(var(--nav) * -1); }
