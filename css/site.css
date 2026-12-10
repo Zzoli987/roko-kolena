@@ -1289,12 +1289,11 @@ h2 {
   stroke-linejoin: round;
 }
 
-.to-top-r {
-  font-family: var(--serif);
-  font-weight: 620;
-  font-size: 1.45rem;
-  letter-spacing: -0.04em;
-  color: var(--red);
+.to-top-logo {
+  display: block;
+  width: 2.15rem;
+  height: auto;
+  margin-top: 0.02rem;
 }
 
 .foot {
