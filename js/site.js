@@ -1,0 +1,539 @@
+(function () {
+  var nav = document.querySelector(".nav");
+  var toggle = document.querySelector(".nav-toggle");
+  var menu = document.getElementById("menu");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var sections = links
+    .map(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") return null;
+      return document.querySelector(href);
+    })
+    .filter(Boolean);
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".svc"));
+  var stages = Array.prototype.slice.call(document.querySelectorAll(".stage"));
+  var live = document.getElementById("svc-live");
+  var run = document.querySelector(".tap-run");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var narrow = window.matchMedia("(max-width: 860px)");
+
+  function onScroll() {
+    nav.classList.toggle("is-stuck", window.scrollY > 8);
+    var mark = window.scrollY + 140;
+    var current = null;
+    sections.forEach(function (section) {
+      if (section.offsetTop <= mark) current = section;
+    });
+    links.forEach(function (a) {
+      a.classList.toggle("is-current", current && a.getAttribute("href") === "#" + current.id);
+    });
+    tapFromScroll();
+  }
+
+  function clamp01(n) { return Math.min(1, Math.max(0, n)); }
+  function smooth(n) { n = clamp01(n); return n * n * (3 - 2 * n); }
+
+  var pour = document.getElementById("pour");
+  var poster = document.querySelector(".pour-poster");
+  var COUNT = 361;
+  var bitmaps = new Array(COUNT);
+  var state = new Array(COUNT);
+  var queue = [];
+  var inflight = 0;
+  var target = 0;
+  var painted = -1;
+  var ctx = null;
+
+  function frameSrc(i) {
+    var n = String(i + 1);
+    while (n.length < 4) n = "0" + n;
+    return "frames/frame_" + n + ".webp";
+  }
+
+  function pump() {
+    var max = playing ? (narrow.matches ? 6 : 10) : (narrow.matches ? 3 : 4);
+    while (inflight < max && queue.length) {
+      var best = 0;
+      var bestD = 1e9;
+      for (var q = 0; q < queue.length; q++) {
+        var d = Math.abs(queue[q] - target);
+        if (d < bestD) { bestD = d; best = q; }
+      }
+      loadFrame(queue.splice(best, 1)[0]);
+    }
+  }
+
+  function want(i) {
+    if (i < 0 || i >= COUNT) return;
+    if (state[i] === "ready" || state[i] === "queued") return;
+    if (state[i] === "loading" || state[i] === "drop") {
+      state[i] = "loading";
+      return;
+    }
+    state[i] = "queued";
+    queue.push(i);
+    pump();
+  }
+
+  function loadFrame(i) {
+    inflight++;
+    state[i] = "loading";
+    var img = new Image();
+    img.decoding = "async";
+    img.onload = function () {
+      inflight--;
+      if (state[i] !== "loading") {
+        state[i] = null;
+        pump();
+        return;
+      }
+      bitmaps[i] = img;
+      state[i] = "ready";
+      if (painted < 0 || i === target || Math.abs(i - target) < Math.abs(painted - target)) drawNearest();
+      pump();
+    };
+    img.onerror = function () {
+      inflight--;
+      state[i] = null;
+      pump();
+    };
+    img.src = frameSrc(i);
+  }
+
+  function resizePour() {
+    if (!pour) return;
+    var rect = pour.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(1, Math.round(rect.width * dpr));
+    var h = Math.max(1, Math.round(rect.height * dpr));
+    if (pour.width !== w || pour.height !== h) {
+      pour.width = w;
+      pour.height = h;
+      painted = -1;
+      drawNearest();
+    }
+  }
+
+  function draw(i) {
+    var img = bitmaps[i];
+    if (!ctx || !img || !pour.width || !pour.height) return false;
+    var w = pour.width;
+    var h = pour.height;
+    var ir = img.naturalWidth / img.naturalHeight;
+    var cr = w / h;
+    var sx = 0;
+    var sy = 0;
+    var sw = img.naturalWidth;
+    var sh = img.naturalHeight;
+    if (ir > cr) {
+      sw = sh * cr;
+      sx = (img.naturalWidth - sw) / 2;
+    } else {
+      sh = sw / cr;
+      sy = (img.naturalHeight - sh) / 2;
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    painted = i;
+    pour.classList.add("is-on");
+    return true;
+  }
+
+  function drawNearest() {
+    if (draw(target)) return;
+    if (playing) {
+      var behind = -1;
+      for (var d = 1; d <= 8 && target - d >= 0; d++) {
+        if (bitmaps[target - d]) { behind = target - d; break; }
+      }
+      if (behind >= 0) draw(behind);
+      else if (painted >= 0 && painted <= target) draw(painted);
+      return;
+    }
+    var span = narrow.matches ? 40 : 24;
+    for (var d = 1; d <= span; d++) {
+      if (draw(target - d)) return;
+      if (draw(target + d)) return;
+    }
+    if (painted >= 0) draw(painted);
+  }
+
+  function releaseAround(from, to, keys) {
+    for (var i = 0; i < COUNT; i++) {
+      var keep = (i >= from && i <= to) || keys[i] || i === painted || i === target;
+      if (keep) continue;
+      if (state[i] === "queued") state[i] = null;
+      else if (state[i] === "ready") {
+        bitmaps[i] = null;
+        state[i] = null;
+      } else if (state[i] === "loading") state[i] = "drop";
+    }
+    queue = queue.filter(function (i) { return state[i] === "queued"; });
+  }
+
+  function plan(index) {
+    target = index;
+    var behind = playing ? 4 : (narrow.matches ? 4 : 7);
+    var ahead = playing ? 42 : (narrow.matches ? 4 : 7);
+    var keys = {};
+    var from = Math.max(0, index - behind);
+    var to = Math.min(COUNT - 1, index + ahead);
+    for (var i = from; i <= to; i++) want(i);
+    if (!playing) {
+      var step = narrow.matches ? 0 : 18;
+      if (step) {
+        for (var k = 0; k < COUNT; k += step) {
+          keys[k] = true;
+          want(k);
+        }
+      }
+      keys[0] = true;
+      keys[COUNT - 1] = true;
+      want(0);
+      want(COUNT - 1);
+    }
+    keys[index] = true;
+    releaseAround(from, to, keys);
+    drawNearest();
+  }
+
+  if (pour && !reduce) {
+    ctx = pour.getContext("2d", { alpha: false });
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    resizePour();
+    plan(0);
+    window.addEventListener("resize", resizePour);
+  }
+
+  var story = document.querySelector(".story");
+  var finale = document.querySelector(".finale");
+  var storyId = document.querySelector(".story-id");
+  var storyLabel = document.querySelector(".story-label");
+  var storyCols = Array.prototype.slice.call(document.querySelectorAll(".story-col"));
+  var storyNotes = Array.prototype.slice.call(document.querySelectorAll(".story-acts li"));
+
+  function closeScene(p) {
+    if (story) story.style.opacity = "1";
+    if (!finale) return;
+    var fin = smooth((p - 0.76) / 0.1);
+    finale.style.opacity = fin.toFixed(3);
+    finale.style.transform = "translateY(" + ((1 - fin) * 16).toFixed(1) + "px)";
+  }
+
+  var gatherShift = -1;
+  window.addEventListener("resize", function () { gatherShift = -1; });
+
+  function measureGather() {
+    if (!story || storyCols.length < 2) return;
+    gatherShift = Math.max(0, (story.clientWidth - storyCols[0].offsetWidth - storyCols[1].offsetWidth - 18) / 2);
+  }
+
+  function gatherStory(p) {
+    if (!story || storyCols.length < 2 || gatherShift < 0) return;
+    var t = smooth((p - 0.8) / 0.16);
+    var left = storyCols[0];
+    var right = storyCols[1];
+    var shift = gatherShift;
+    var drop = window.innerHeight * 0.045 * t;
+    left.style.transform = "translate(" + (shift * t).toFixed(1) + "px," + drop.toFixed(1) + "px)";
+    right.style.transform = "translate(" + (-shift * t).toFixed(1) + "px," + drop.toFixed(1) + "px)";
+  }
+
+  function showStory(p) {
+    if (!storyId) return;
+    var idIn = smooth((p - 0.12) / 0.06);
+    storyId.style.opacity = idIn.toFixed(3);
+    storyId.style.transform = "translateY(" + ((1 - idIn) * 14).toFixed(1) + "px)";
+    var labelIn = smooth((p - 0.22) / 0.05);
+    if (storyLabel) storyLabel.style.opacity = labelIn.toFixed(3);
+    var step = storyNotes.length ? 0.34 / storyNotes.length : 1;
+    for (var i = 0; i < storyNotes.length; i++) {
+      var v = smooth((p - (0.26 + step * i)) / 0.04);
+      storyNotes[i].style.opacity = v.toFixed(3);
+      storyNotes[i].style.setProperty("--in", ((1 - v) * 12).toFixed(1) + "px");
+    }
+    gatherStory(p);
+    closeScene(p);
+  }
+
+  var actions = document.querySelector(".tap-actions");
+
+  function applyTap(p) {
+    if (!run) return;
+    if (gatherShift < 0) measureGather();
+    run.style.setProperty("--copy", (1 - smooth((p - 0.02) / 0.16)).toFixed(3));
+    if (actions) {
+      var shown = playing ? 1 : 1 - smooth((p - 0.02) / 0.16);
+      if (p > 0.9) shown = Math.min(shown, 1 - smooth((p - 0.9) / 0.08));
+      actions.style.opacity = shown.toFixed(3);
+      actions.style.pointerEvents = shown < 0.05 ? "none" : "auto";
+    }
+    showStory(p);
+    if (!pour || reduce) return;
+    var index = Math.round(clamp01(p) * (COUNT - 1));
+    if (index !== target) plan(index);
+  }
+
+  function tapFromScroll() {
+    if (!run || reduce) return;
+    var total = run.offsetHeight - window.innerHeight;
+    if (total <= 0) return;
+    var passed = Math.min(Math.max(-run.getBoundingClientRect().top, 0), total);
+    applyTap(passed / total);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var play = document.getElementById("play-tap");
+  var playing = false;
+  var playRaf = 0;
+
+  function stopPlay() {
+    if (!playing) return;
+    playing = false;
+    if (playRaf) cancelAnimationFrame(playRaf);
+    playRaf = 0;
+    document.documentElement.style.scrollBehavior = "";
+    if (ctx) {
+      ctx.imageSmoothingQuality = "high";
+      drawNearest();
+    }
+  }
+
+  function playTap() {
+    if (!run || playing) return;
+    if (reduce) {
+      var next = document.getElementById("ponuka");
+      if (next) next.scrollIntoView();
+      return;
+    }
+    var total = run.offsetHeight - window.innerHeight;
+    var startY = window.scrollY;
+    var endY = run.offsetTop + Math.max(total, 0);
+    if (endY <= startY + 4) return;
+    var distance = endY - startY;
+    var duration = 5000 * (distance / Math.max(total, 1));
+    var t0 = performance.now();
+    document.documentElement.style.scrollBehavior = "auto";
+    playing = true;
+    if (ctx) ctx.imageSmoothingQuality = "medium";
+    var startIndex = Math.round(Math.max(0, startY - run.offsetTop) / Math.max(total, 1) * (COUNT - 1));
+    for (var i = startIndex; i <= Math.min(COUNT - 1, startIndex + 48); i++) want(i);
+    function step(now) {
+      if (!playing) return;
+      var t = Math.min(1, (now - t0) / duration);
+      window.scrollTo(0, startY + distance * t);
+      if (t < 1) playRaf = requestAnimationFrame(step);
+      else stopPlay();
+    }
+    playRaf = requestAnimationFrame(step);
+  }
+
+  function endOfTap() {
+    if (!run) return 0;
+    return run.offsetTop + Math.max(run.offsetHeight - window.innerHeight, 0);
+  }
+
+  function skipTap() {
+    stopPlay();
+    if (!run) return;
+    if (reduce) {
+      var next = document.getElementById("ponuka");
+      if (next) next.scrollIntoView();
+      return;
+    }
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, endOfTap());
+    document.documentElement.style.scrollBehavior = "";
+  }
+
+  if (play) play.addEventListener("click", playTap);
+  var skip = document.getElementById("skip-tap");
+  if (skip) skip.addEventListener("click", skipTap);
+  window.addEventListener("wheel", stopPlay, { passive: true });
+  window.addEventListener("touchstart", stopPlay, { passive: true });
+  window.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "PageDown" || event.key === "PageUp" || event.key === "Home" || event.key === "End" || event.key === " ") stopPlay();
+  });
+
+  var ticker = document.querySelector(".ticker");
+  var track = document.querySelector(".ticker-track");
+  if (ticker && track && !reduce) {
+    ticker.classList.add("is-live");
+    var offset = 0;
+    var draggingT = false;
+    var lastX = 0;
+    function march() {
+      if (!draggingT) offset -= 0.55;
+      var half = track.scrollWidth / 2;
+      if (half > 0) {
+        if (offset <= -half) offset += half;
+        if (offset > 0) offset -= half;
+      }
+      track.style.transform = "translate3d(" + offset.toFixed(2) + "px,0,0)";
+      requestAnimationFrame(march);
+    }
+    requestAnimationFrame(march);
+    ticker.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") return;
+      draggingT = true;
+      lastX = e.clientX;
+      ticker.classList.add("is-drag");
+      ticker.setPointerCapture(e.pointerId);
+    });
+    ticker.addEventListener("pointermove", function (e) {
+      if (!draggingT) return;
+      offset += e.clientX - lastX;
+      lastX = e.clientX;
+    });
+    function endMarch() {
+      draggingT = false;
+      ticker.classList.remove("is-drag");
+    }
+    ticker.addEventListener("pointerup", endMarch);
+    ticker.addEventListener("pointercancel", endMarch);
+  }
+
+  var slips = document.getElementById("slips");
+  if (slips) {
+    var slipDrag = null;
+    slips.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") return;
+      slipDrag = { x: e.clientX, left: slips.scrollLeft };
+      slips.classList.add("is-drag");
+      slips.setPointerCapture(e.pointerId);
+    });
+    slips.addEventListener("pointermove", function (e) {
+      if (!slipDrag) return;
+      slips.scrollLeft = slipDrag.left - (e.clientX - slipDrag.x);
+    });
+    function endSlips() {
+      slipDrag = null;
+      slips.classList.remove("is-drag");
+    }
+    slips.addEventListener("pointerup", endSlips);
+    slips.addEventListener("pointercancel", endSlips);
+    slips.addEventListener("wheel", function (e) {
+      var max = slips.scrollWidth - slips.clientWidth;
+      if (max <= 0 || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var next = slips.scrollLeft + e.deltaY;
+      if ((e.deltaY > 0 && slips.scrollLeft < max - 2) || (e.deltaY < 0 && slips.scrollLeft > 2)) {
+        slips.scrollLeft = next;
+        e.preventDefault();
+      }
+    }, { passive: false });
+  }
+
+  toggle.addEventListener("click", function () {
+    var open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Zavrieť" : "Menu";
+  });
+
+  links.forEach(function (a) {
+    a.addEventListener("click", function () {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Menu";
+    });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Menu";
+      toggle.focus();
+    }
+  });
+
+  function select(id) {
+    tabs.forEach(function (tab) {
+      var on = tab.dataset.svc === id;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+    stages.forEach(function (stage) {
+      var on = stage.dataset.svc === id;
+      stage.classList.toggle("is-on", on);
+      if (on) stage.removeAttribute("hidden");
+      else stage.setAttribute("hidden", "");
+    });
+    var active = tabs.filter(function (tab) { return tab.dataset.svc === id; })[0];
+    if (live && active) {
+      live.textContent = active.querySelector(".svc-name").textContent;
+    }
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () { select(tab.dataset.svc); });
+    if (fine) {
+      tab.addEventListener("mouseenter", function () { select(tab.dataset.svc); });
+    }
+    tab.addEventListener("keydown", function (event) {
+      var next = null;
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") next = tabs[index + 1] || tabs[0];
+      if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = tabs[index - 1] || tabs[tabs.length - 1];
+      if (event.key === "Home") next = tabs[0];
+      if (event.key === "End") next = tabs[tabs.length - 1];
+      if (!next) return;
+      event.preventDefault();
+      select(next.dataset.svc);
+      next.focus();
+    });
+  });
+
+  var list = document.querySelector(".svc-list");
+  function setOrientation() {
+    list.setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
+  }
+  setOrientation();
+  narrow.addEventListener("change", setOrientation);
+
+  var dialog = document.getElementById("sukromie");
+  function openPrivacy() { dialog.showModal(); }
+  document.getElementById("open-privacy").addEventListener("click", openPrivacy);
+  document.getElementById("open-privacy-2").addEventListener("click", openPrivacy);
+
+  var form = document.getElementById("sprava");
+  var email = document.getElementById("your-email");
+  var message = document.getElementById("your-message");
+  var gdpr = document.getElementById("gdpr");
+  var status = document.getElementById("form-status");
+
+  function setErr(id, input, text) {
+    document.getElementById(id).textContent = text;
+    if (text) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var ok = true;
+    var mail = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+      setErr("err-email", email, "Napíšte platný e-mail.");
+      ok = false;
+    } else setErr("err-email", email, "");
+
+    if (message.value.trim().length < 2) {
+      setErr("err-message", message, "Správa je prázdna.");
+      ok = false;
+    } else setErr("err-message", message, "");
+
+    if (!gdpr.checked) {
+      setErr("err-gdpr", gdpr, "Pred odoslaním potrebujeme súhlas.");
+      ok = false;
+    } else setErr("err-gdpr", gdpr, "");
+
+    if (!ok) return;
+
+    var body = "E-mail: " + mail + "\n\n" + message.value.trim();
+    window.location.href = "mailto:roko@roko-tt.sk?subject=" +
+      encodeURIComponent("Správa z webu ROKO") +
+      "&body=" + encodeURIComponent(body);
+    status.textContent = "Otvorili sme e-mail. Ak sa nič nestalo, napíšte priamo na roko@roko-tt.sk.";
+  });
+})();

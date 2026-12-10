@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROKO Kolena — Servis pre Váš pivovar</title>
+  <meta name="description" content="ROKO Kolena s.r.o. od roku 2003. Sanitácie výčapov, výčapná technika, gastronábytok, sklady, promo akcie a svetelné reklamy. Bohdanovce nad Trnavou.">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=27">
+  <link rel="preload" as="image" href="frames/frame_0001.webp">
+</head>
+<body>
+  <a class="skip" href="#obsah">Preskočiť na obsah</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#uvod">
+      <img src="images/logo.png" alt="" width="247" height="203">
+      <span>ROKO <small>Kolena</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="nav-links" aria-label="Hlavné">
+      <a href="#ponuka">Ponuka</a>
+      <a href="#referencie">Referencie</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="nav-call" href="tel:+421911651178">+421 911 651 178</a>
+    </nav>
+    <a class="nav-phone" href="tel:+421911651178">+421 911 651 178</a>
+  </header>
+
+  <main id="obsah">
+    <section class="tap-run" id="uvod">
+      <div class="tap-sticky">
+        <div class="shot shot-play">
+          <img class="pour-poster" src="frames/frame_0001.webp" alt="Chrómové výčapné pípy v rade, z ktorých sa čapuje pivo" width="1180" height="784">
+          <canvas class="pour" id="pour" aria-hidden="true"></canvas>
+        </div>
+        <div class="tap-copy">
+          <p class="kicker">Bohdanovce nad Trnavou · od 2003</p>
+          <h1>
+            <span class="line"><span>Servis</span></span>
+            <span class="line"><span>pre Váš</span></span>
+            <span class="line"><span class="red">pivovar.</span></span>
+          </h1>
+          <p class="lede">Technické zabezpečenie pre výrobcov nápojov, distribútorov, veľkosklady a malopredajcov. Od výčapu až po sklad.</p>
+          <div class="tap-actions">
+            <button class="further" type="button" id="play-tap">spustiť animáciu</button>
+            <button class="skip-tap" type="button" id="skip-tap">preskočiť animáciu</button>
+          </div>
+        </div>
+        <div class="story">
+          <div class="story-col">
+            <article class="story-id">
+              <p class="kicker">Niekoľko slov o tom, kým sme</p>
+              <h2>Profil firmy</h2>
+              <p class="story-year">2003<small>Založená v Trnave</small></p>
+              <p class="story-body">Firma ROKO bola založená v roku 2003 a sídli v Trnave. Má dosah cez svojich zmluvných partnerov i na severné a stredné Slovensko. Predmetom činnosti firmy je realizácia technického zabezpečenia pre výrobcov nápojov, distribútorov, veľkosklady a malopredajcov tohto druhu tovaru.</p>
+            </article>
+            <p class="story-label">Činnosť je sústredená na</p>
+            <ol class="story-acts">
+              <li><span>01</span>nákup, predaj a prenájom výčapných zariadení, ich montáž, oprava a údržba, pravidelné sanitácie a meranie mikrobiologickej čistoty testerom</li>
+              <li><span>02</span>zabezpečenie výroby nerezových pultov a gastronábytku na mieru</li>
+            </ol>
+          </div>
+          <div class="story-col">
+            <ol class="story-acts">
+              <li><span>03</span>školenia a semináre pre čapujúci personál — princípy a nastavenie výčapných zariadení, ošetrovanie a čapovanie piva</li>
+              <li><span>04</span>technické zabezpečenie promo akcií vrátane dopravy</li>
+              <li><span>05</span>zabezpečenie výroby reklamného materiálu</li>
+              <li><span>06</span>výroba, montáž, demontáž a opravy interiérových a exteriérových svetelných reklám, markíz a slnečníkov</li>
+              <li><span>07</span>skladovanie a distribúcia promo materiálu a chladničiek</li>
+              <li><span>08</span>merchandisingové služby, ochutnávky, hostesky</li>
+            </ol>
+          </div>
+        </div>
+        <div class="finale">
+          <p class="park-line">Od <strong>2003</strong> v Trnave. <strong>2</strong> sklady.<br><span class="park-keep"><strong>14</strong> vozidiel.</span> <strong>10</strong> služieb.</p>
+          <p>Vlastný vozový park: 3 dodávky do 3,5 t, 10 pick-upov a 1 dodávka do 5 t. Dosah cez zmluvných partnerov aj na severné a stredné Slovensko.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <p>
+          <span>Sanitácie výčapov</span><span>Výčapné zariadenia</span><span>Školenia</span><span>Gastronábytok</span><span>Sklad a distribúcia</span><span>Promo akcie</span><span>Svetelné reklamy</span><span>Reklamné materiály</span><span>Klimatizácia</span><span>Servis chladničiek</span>
+        </p>
+        <p>
+          <span>Sanitácie výčapov</span><span>Výčapné zariadenia</span><span>Školenia</span><span>Gastronábytok</span><span>Sklad a distribúcia</span><span>Promo akcie</span><span>Svetelné reklamy</span><span>Reklamné materiály</span><span>Klimatizácia</span><span>Servis chladničiek</span>
+        </p>
+      </div>
+    </div>
+
+    <section class="block ponuka" id="ponuka">
+      <div class="sec-head">
+        <span class="index-no">01</span>
+        <div>
+          <p class="kicker">Čo Vám môžeme ponúknuť</p>
+          <h2>Ponuka</h2>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="svc-list" role="tablist" aria-label="Ponuka služieb" aria-orientation="vertical">
+          <button class="svc" type="button" role="tab" id="tab-sanitacia" aria-controls="panel-sanitacia" aria-selected="true" data-svc="sanitacia"><span class="svc-no">01</span><span class="svc-name">Sanitácie výčapných zariadení</span></button>
+          <button class="svc" type="button" role="tab" id="tab-vycap" aria-controls="panel-vycap" aria-selected="false" tabindex="-1" data-svc="vycap"><span class="svc-no">02</span><span class="svc-name">Výčapné zariadenia</span></button>
+          <button class="svc" type="button" role="tab" id="tab-skolenie" aria-controls="panel-skolenie" aria-selected="false" tabindex="-1" data-svc="skolenie"><span class="svc-no">03</span><span class="svc-name">Odborné školenia a semináre</span></button>
+          <button class="svc" type="button" role="tab" id="tab-gastro" aria-controls="panel-gastro" aria-selected="false" tabindex="-1" data-svc="gastro"><span class="svc-no">04</span><span class="svc-name">Zabezpečenie výroby gastronábytku</span></button>
+          <button class="svc" type="button" role="tab" id="tab-sklad" aria-controls="panel-sklad" aria-selected="false" tabindex="-1" data-svc="sklad"><span class="svc-no">05</span><span class="svc-name">Skladovanie a distribúcia</span></button>
+          <button class="svc" type="button" role="tab" id="tab-promo" aria-controls="panel-promo" aria-selected="false" tabindex="-1" data-svc="promo"><span class="svc-no">06</span><span class="svc-name">Zabezpečenie promo akcií</span></button>
+          <button class="svc" type="button" role="tab" id="tab-svetlo" aria-controls="panel-svetlo" aria-selected="false" tabindex="-1" data-svc="svetlo"><span class="svc-no">07</span><span class="svc-name">Svetelné reklamy</span></button>
+          <button class="svc" type="button" role="tab" id="tab-material" aria-controls="panel-material" aria-selected="false" tabindex="-1" data-svc="material"><span class="svc-no">08</span><span class="svc-name">Reklamné materiály</span></button>
+          <button class="svc" type="button" role="tab" id="tab-klima" aria-controls="panel-klima" aria-selected="false" tabindex="-1" data-svc="klima"><span class="svc-no">09</span><span class="svc-name">Klimatizačná a chladiaca technika</span></button>
+          <button class="svc" type="button" role="tab" id="tab-chlad" aria-controls="panel-chlad" aria-selected="false" tabindex="-1" data-svc="chlad"><span class="svc-no">10</span><span class="svc-name">Servis chladničiek</span></button>
+        </div>
+
+        <div class="stages">
+          <article class="stage is-on" role="tabpanel" id="panel-sanitacia" aria-labelledby="tab-sanitacia" data-svc="sanitacia">
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/sanitacia.jpg" alt="Chrómové výčapné pípy" width="1681" height="1117"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 01</p>
+                  <h3>Sanitácie výčapných zariadení</h3>
+                </div>
+              </div>
+              <ul>
+                <li>realizácia sanitácií výčapných zariadení vlastným tímom sanitérov</li>
+                <li>vlastná sanitačná technika</li>
+                <li>samokontrola čistoty daná vlastnosťami roztoku — zmení farbu pri kontaminácii</li>
+                <li>zvýšenie účinnosti chladenia vyčistením zrážnika tlakovou parou pri sanitácii</li>
+                <li>rešpektovanie a zavedenie iných požadovaných spôsobov sanitácie</li>
+                <li>reporting a zákaznícka databáza</li>
+                <li>premeranie čistoty nápojového potrubia elektronickým testerom Hi-Lite, pri uznaní reklamácií na pivo</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="stage" role="tabpanel" id="panel-vycap" aria-labelledby="tab-vycap" data-svc="vycap" hidden>
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/vycap.jpg" alt="Výčapný kohút na medenej nádobe" width="450" height="300" loading="lazy"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 02</p>
+                  <h3>Výčapné zariadenia</h3>
+                </div>
+              </div>
+              <ul>
+                <li>montáž, výroba a servis tankovej technológie</li>
+                <li>zabezpečenie nákupu výčapných zariadení</li>
+                <li>sezónny prenájom výčapných zariadení</li>
+                <li>preskladnenie s vedením skladu</li>
+                <li>opravy a predsezónny repas výčapných zariadení</li>
+                <li>montáže, demontáže výčapných zariadení a ich príslušenstva</li>
+                <li>reporting</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="stage" role="tabpanel" id="panel-skolenie" aria-labelledby="tab-skolenie" data-svc="skolenie" hidden>
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/skolenie.jpg" alt="Čapovanie piva do pohára" width="450" height="322" loading="lazy"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 03</p>
+                  <h3>Odborné školenia a semináre</h3>
+                </div>
+              </div>
+              <ul>
+                <li>ako správne čapovať a skladovať pivo</li>
+                <li>prezentácia druhov výčapnej techniky podľa použitia</li>
+                <li>princíp výčapného zariadenia</li>
+                <li>tlačné plyny a ich vplyvy na pivo</li>
+                <li>sanitácie — mikrobiológia, bakteriológia a procesy</li>
+                <li>výroba piva</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="stage" role="tabpanel" id="panel-gastro" aria-labelledby="tab-gastro" data-svc="gastro" hidden>
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/gastro.jpg" alt="Barový pult v prevádzke" width="245" height="150" loading="lazy"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 04</p>
+                  <h3>Zabezpečenie výroby gastronábytku</h3>
+                </div>
+              </div>
+              <ul>
+                <li>zameranie a zabezpečenie výroby nerezových výčapných pultov a gastronábytku na mieru podľa interiéru prevádzky a požiadaviek majiteľa</li>
+                <li>rozvoz a inštalácia po prevádzkach</li>
+                <li>preskladnenie a repas (preleštenie) pultov z demontáží</li>
+                <li>evidencia umiestnenia a vedenie skladu</li>
+                <li>reporting</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="stage" role="tabpanel" id="panel-sklad" aria-labelledby="tab-sklad" data-svc="sklad" hidden>
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/sklad.jpg" alt="Sklad s regálmi a vysokozdvižným vozíkom" width="245" height="184" loading="lazy"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 05</p>
+                  <h3>Skladovanie a distribúcia</h3>
+                </div>
+              </div>
+              <ul>
+                <li>2× vlastné skladové priestory (Trnava, Prešov)</li>
+                <li>príjem, výdaj a evidencia materiálu</li>
+                <li>distribúcia vlastným vozovým parkom: dodávka do 3,5 t — 3×, pick-up — 10×, dodávka do 5 t — 1×</li>
+                <li>opravy a predsezónny repas chladničiek</li>
+                <li>údržba a čistota</li>
+                <li>evidencia chladničiek vonku aj v sklade</li>
+                <li>reporting</li>
+                <li>kontroly a revízie ručného elektrického náradia a elektrických spotrebičov podľa zákona č. 124/2006 Z. z.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="stage" role="tabpanel" id="panel-promo" aria-labelledby="tab-promo" data-svc="promo" hidden>
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/promo.jpg" alt="Mikrofón na podujatí" width="450" height="300" loading="lazy"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 06</p>
+                  <h3>Zabezpečenie promo akcií</h3>
+                </div>
+              </div>
+              <ul>
+                <li>merchandisingové služby, ochutnávky, hostesky</li>
+                <li>dovoz materiálu vlastnou dopravou na miesto akcie</li>
+                <li>montáž stanov, slnečníkov, lavíc, stolov, výčapných zariadení a vyvesenie propagačných pútačov a reklám</li>
+                <li>inštalácia elektrických rozvodov v mieste akcie</li>
+                <li>nepretržitý servis počas celej akcie</li>
+                <li>zabezpečenie promotérskych služieb</li>
+                <li>demontáž a odvoz, prípadne preskladnenie materiálu z miesta akcie</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="stage" role="tabpanel" id="panel-svetlo" aria-labelledby="tab-svetlo" data-svc="svetlo" hidden>
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/svetlo.jpg" alt="Svetelná reklama s nápisom ROKO" width="450" height="338" loading="lazy"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 07</p>
+                  <h3>Svetelné reklamy</h3>
+                </div>
+              </div>
+              <ul>
+                <li>rozvozy svetelných reklám po prevádzkach vlastnou dopravou</li>
+                <li>montáž a elektrické pripojenie</li>
+                <li>demontáže a opravy</li>
+                <li>repas</li>
+                <li>preskladnenie a vedenie skladu</li>
+                <li>evidencia umiestnenia</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="stage" role="tabpanel" id="panel-material" aria-labelledby="tab-material" data-svc="material" hidden>
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/material.jpg" alt="Tlačené reklamné materiály" width="450" height="300" loading="lazy"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 08</p>
+                  <h3>Reklamné materiály</h3>
+                </div>
+              </div>
+              <ul>
+                <li>zabezpečenie výroby reklamného materiálu v malých i veľkých sériách a akomkoľvek sortimente, v prijateľných cenách</li>
+                <li>polepy motorových vozidiel a iných reklamných priestorov</li>
+                <li>preskladnenie a vedenie skladu</li>
+                <li>rozvoz, prípadne výdaj na konkrétne osoby (napríklad obchodných zástupcov)</li>
+                <li>evidencia výdaju</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="stage" role="tabpanel" id="panel-klima" aria-labelledby="tab-klima" data-svc="klima" hidden>
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/klima.jpg" alt="Nástenná klimatizačná jednotka" width="900" height="506" loading="lazy"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 09</p>
+                  <h3>Klimatizačná a chladiaca technika</h3>
+                </div>
+              </div>
+              <p class="sheet-lead">Zabezpečíme montáž, servis a predaj klimatizačnej a chladiacej techniky.</p>
+            </div>
+          </article>
+
+          <article class="stage" role="tabpanel" id="panel-chlad" aria-labelledby="tab-chlad" data-svc="chlad" hidden>
+            <div class="sheet">
+              <div class="sheet-top">
+                <figure class="polaroid"><img src="images/chladnicka.jpg" alt="Chladnička v prevádzke" width="721" height="495" loading="lazy"></figure>
+                <div>
+                  <p class="sheet-no">Zákazkový list 10</p>
+                  <h3>Servis chladničiek</h3>
+                </div>
+              </div>
+              <p class="sheet-lead">Opravy a predsezónny repas chladničiek, evidencia v sklade aj v prevádzke, údržba a čistota.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="sr" id="svc-live" aria-live="polite"></p>
+    </section>
+
+    <section class="park" id="referencie">
+      <div class="sec-head">
+        <span class="index-no">02</span>
+        <div>
+          <p class="kicker">Kto sú naši klienti</p>
+          <h2>Referencie</h2>
+        </div>
+      </div>
+      <ul class="logos">
+        <li>
+          <a href="http://www.topvar.sk/" target="_blank" rel="noopener noreferrer">
+            <img src="images/topvar.png" alt="" width="111" height="78">
+            <span>Topvar</span>
+          </a>
+        </li>
+        <li>
+          <a href="http://www.unilever.sk/" target="_blank" rel="noopener noreferrer">
+            <img src="images/unilever.png" alt="" width="70" height="77">
+            <span>Unilever</span>
+          </a>
+        </li>
+        <li>
+          <a href="http://www.gurlex.sk/" target="_blank" rel="noopener noreferrer">
+            <img src="images/gurlex.png" alt="" width="195" height="77">
+            <span>Gurlex</span>
+          </a>
+        </li>
+        <li>
+          <div class="logo-static">
+            <img src="images/zott.png" alt="" width="75" height="77">
+            <span>Zott</span>
+          </div>
+        </li>
+        <li>
+          <a href="http://www.kimberlyclark.sk/" target="_blank" rel="noopener noreferrer">
+            <img src="images/clark.png" alt="" width="197" height="77">
+            <span>Kimberly-Clark</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block kontakt" id="kontakt">
+      <div class="visit">
+        <address class="where">
+          <p class="kicker">03 · Kontakt</p>
+          <h2>Bohdanovce<br>nad Trnavou</h2>
+          <p class="num">465</p>
+          <p class="firm">919 09 · ROKO Kolena s.r.o. · IČO 43 976 450</p>
+          <a class="route" href="https://www.google.com/maps/dir//919+09+Bohdanovce+nad+Trnavou/@48.4294618,17.5100154,13z" target="_blank" rel="noopener noreferrer">Nájsť trasu</a>
+        </address>
+        <div class="map-wrap">
+          <iframe title="Mapa — Bohdanovce nad Trnavou 465" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=17.46%2C48.405%2C17.56%2C48.455&amp;layer=mapnik&amp;marker=48.42946%2C17.51002"></iframe>
+        </div>
+      </div>
+
+      <ul class="reach">
+        <li>
+          <a href="tel:+421911651178"><span>Telefón</span>+421 911 651 178</a>
+        </li>
+        <li>
+          <a href="tel:+421905651178"><span>Telefón</span>+421 905 651 178</a>
+        </li>
+        <li>
+          <a href="mailto:roko@roko-tt.sk"><span>E-mail</span>roko@roko-tt.sk</a>
+        </li>
+      </ul>
+
+      <form class="note" id="sprava" novalidate>
+        <div class="letter-head">
+          <h3>Napíšte nám</h3>
+          <p class="note-hint">Správa sa otvorí vo Vašom e-mailovom programe, adresovaná na roko@roko-tt.sk.</p>
+        </div>
+        <div class="letter-fields">
+          <div>
+            <label for="your-email">Váš e-mail</label>
+            <input id="your-email" name="email" type="email" autocomplete="email" required>
+            <p class="err" id="err-email"></p>
+          </div>
+          <div>
+            <label for="your-message">Vaša správa</label>
+            <textarea id="your-message" name="message" rows="1" required></textarea>
+            <p class="err" id="err-message"></p>
+          </div>
+        </div>
+        <div class="letter-foot">
+          <div>
+            <label class="consent">
+              <input type="checkbox" id="gdpr" name="gdpr" required>
+              <span>Súhlasím so spracovaním <button type="button" class="textlink" id="open-privacy">osobných údajov</button>.</span>
+            </label>
+            <p class="err" id="err-gdpr"></p>
+          </div>
+          <button class="send" type="submit">Odoslať e-mailom</button>
+        </div>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>ROKO Kolena s.r.o. · Bohdanovce nad Trnavou 465 · 919 09</p>
+    <p><a href="mailto:roko@roko-tt.sk">roko@roko-tt.sk</a> · <button type="button" class="textlink" id="open-privacy-2">Ochrana osobných údajov</button></p>
+  </footer>
+
+  <dialog class="privacy" id="sukromie">
+    <form method="dialog">
+      <button class="textlink close-dialog" type="submit">Zavrieť</button>
+    </form>
+    <h2>Ochrana osobných údajov</h2>
+    <p>Prevádzkovateľom je ROKO Kolena s.r.o., Bohdanovce nad Trnavou 465, 919 09, IČO 43 976 450.</p>
+    <p>Ak nám napíšete, spracujeme e-mailovú adresu a text správy, aby sme Vás mohli kontaktovať späť. Poskytnutie údajov je dobrovoľné. Údaje nepredávame a nepoužívame ich na newsletter, pokiaľ o to sami nepožiadate.</p>
+    <p>Údaje uchovávame najviac 3 roky. Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a námietku. Žiadosť pošlite na <a href="mailto:roko@roko-tt.sk">roko@roko-tt.sk</a>. Sťažnosť môžete podať aj Úradu na ochranu osobných údajov Slovenskej republiky.</p>
+  </dialog>
+
+  <script src="js/site.js?v=19"></script>
+</body>
+</html>
