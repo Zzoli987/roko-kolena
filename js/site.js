@@ -3,7 +3,7 @@
   var toggle = document.querySelector(".nav-toggle");
   var menu = document.getElementById("menu");
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
-  var PROFILE_P = 0.62;
+  var PROFILE_P = 0.74;
   var sections = links
     .map(function (a) {
       var href = a.getAttribute("href") || "";
@@ -32,7 +32,7 @@
         p = Math.min(1, Math.max(0, (-run.getBoundingClientRect().top) / totalP));
       }
     }
-    if (run && p >= 0.18 && p <= 0.78) {
+    if (run && p >= 0.18 && p <= 0.82) {
       currentId = "profil";
     } else {
       sections.forEach(function (section) {
@@ -281,7 +281,7 @@
   function closeScene(p) {
     if (story) story.style.opacity = "1";
     if (!finale) return;
-    var fin = smooth((p - 0.76) / 0.1);
+    var fin = smooth((p - 0.82) / 0.1);
     finale.style.opacity = fin.toFixed(3);
     finale.style.transform = "translateY(" + ((1 - fin) * 16).toFixed(1) + "px)";
   }
@@ -296,7 +296,7 @@
 
   function gatherStory(p) {
     if (!story || storyCols.length < 2 || gatherShift < 0) return;
-    var t = smooth((p - 0.8) / 0.16);
+    var t = smooth((p - 0.58) / 0.16);
     var left = storyCols[0];
     var right = storyCols[1];
     var shift = gatherShift;
