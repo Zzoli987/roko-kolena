@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=46">
+  <link rel="stylesheet" href="css/site.css?v=47">
   <link rel="preload" as="image" href="frames/frame_0001.webp">
 </head>
 <body>
@@ -353,75 +353,64 @@
         </article>
       </div>
 
-      <article class="cap-feature" id="limigo">
-        <div class="cap-feature-copy">
-          <p class="kicker">Vlastná aplikácia</p>
-          <h3>LimiGo</h3>
-          <ul>
-            <li>offline režim — práca bez mobilného signálu</li>
-            <li>správa prostredia a dát, riadenie tímu a reporting</li>
-            <li>zákaznícke údaje: adresa, kontakt, GPS, fotodokumentácia</li>
-            <li>dokumenty k realizácii (PDF, video, obrázok, Excel), mailové notifikácie a vstup oprávnenej osoby zo strany zákazníka</li>
-            <li>scenáre návštev, monitoring, dotazníky a prehľad plánovaných aj hotových prác</li>
-          </ul>
-        </div>
-        <div class="cap-feature-visual limigo-stage" aria-hidden="true">
-          <img class="limigo-shot" src="images/limigo.jpg?v=3" alt="" width="1600" height="911" loading="lazy">
-        </div>
-      </article>
+      <div class="cap-show">
+        <article class="cap-panel" id="limigo">
+          <div class="cap-panel-copy">
+            <p class="kicker">Vlastná aplikácia</p>
+            <h3>LimiGo</h3>
+            <ul>
+              <li>offline režim — práca bez mobilného signálu</li>
+              <li>správa prostredia a dát, riadenie tímu a reporting</li>
+              <li>zákaznícke údaje: adresa, kontakt, GPS, fotodokumentácia</li>
+              <li>dokumenty, mailové notifikácie a vstup oprávnenej osoby zo strany zákazníka</li>
+              <li>scenáre návštev, monitoring a prehľad plánovaných aj hotových prác</li>
+            </ul>
+          </div>
+          <figure class="cap-panel-art">
+            <img src="images/limigo.jpg?v=5" alt="LimiGo na tablete a telefóne" width="1100" height="618" loading="lazy">
+          </figure>
+        </article>
 
-      <article class="cap-feature cap-feature-map" id="trasy">
-        <div class="cap-feature-copy">
-          <p class="kicker">Celé Slovensko</p>
-          <h3>Mapa trás a SLA</h3>
-          <ul>
-            <li>pravidelné trasy technikov pokrývajú v týždni celé územie SR</li>
-            <li>trasy sa upravujú flexibilne podľa požiadaviek klienta</li>
-            <li>realizácia požiadaviek v rozpätí 2–8 dní od doručenia objednávky</li>
-          </ul>
-          <p class="route-hint">Kliknite alebo prejdite myšou po dňoch — trasa sa zvýrazní.</p>
-        </div>
-        <div class="cap-feature-visual">
+        <article class="cap-panel cap-panel-map" id="trasy">
+          <div class="cap-panel-copy">
+            <p class="kicker">Celé Slovensko</p>
+            <h3>Mapa trás a SLA</h3>
+            <ul>
+              <li>pravidelné trasy pokrývajú v týždni celé územie SR</li>
+              <li>trasy sa upravujú flexibilne podľa požiadaviek</li>
+              <li>realizácia požiadaviek do 2–8 dní</li>
+            </ul>
+          </div>
           <div class="route-board" data-route-map>
-            <svg class="route-svg" viewBox="0 0 820 430" role="img" aria-label="Mapa pravidelných trás po Slovensku">
-              <defs>
-                <linearGradient id="skFill" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#efe6d7"/>
-                  <stop offset="100%" stop-color="#e2d5c2"/>
-                </linearGradient>
-                <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="2.2" result="b"/>
-                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-              </defs>
-              <path class="sk-land" fill="url(#skFill)" stroke="rgba(28,25,22,0.22)" stroke-width="2" d="M70 305 C 78 270 92 245 118 232 C 150 216 178 198 205 178 C 238 154 268 132 305 118 C 348 102 392 92 438 90 C 490 88 540 96 588 112 C 632 126 672 148 702 178 C 728 204 744 236 750 268 C 756 298 750 328 732 350 C 708 380 670 396 628 404 C 580 414 530 416 482 410 C 430 404 380 390 334 370 C 292 352 254 336 218 328 C 178 318 138 322 108 330 C 88 336 76 324 70 305 Z"/>
+            <svg class="route-svg" viewBox="0 0 820 360" role="img" aria-label="Mapa Slovenska s pravidelnými trasami">
+              <path class="sk-land" fill="#efe6d8" stroke="rgba(28,25,22,0.2)" stroke-width="1.6" d="M798.0 113.1 L766.8 180.3 L743.4 199.6 L737.6 232.3 L687.4 239.0 L646.1 201.0 L603.1 213.5 L561.0 199.7 L521.5 205.8 L496.1 249.5 L442.2 275.2 L400.6 258.6 L385.7 262.5 L374.0 282.9 L293.7 290.7 L280.7 302.6 L290.7 326.4 L273.9 335.8 L144.3 338.0 L89.2 297.8 L52.7 291.5 L22.0 234.7 L46.6 169.2 L66.0 149.7 L116.1 157.7 L142.3 149.1 L189.7 117.4 L201.3 81.0 L252.4 42.7 L306.5 38.8 L310.6 58.6 L335.0 57.7 L376.1 22.0 L401.1 56.4 L420.5 57.9 L422.8 93.2 L443.5 86.8 L458.8 95.7 L470.5 72.4 L495.2 58.2 L545.9 56.6 L577.2 75.6 L598.1 64.1 L595.5 54.2 L623.7 48.2 L699.9 60.6 L730.0 91.6 L798.0 113.1 Z"/>
               <g class="route-cities">
-                <circle cx="112" cy="318" r="4"/><text x="112" y="338" text-anchor="middle">Bratislava</text>
-                <circle cx="196" cy="248" r="4.5"/><text x="196" y="234" text-anchor="middle">Trnava</text>
-                <circle cx="268" cy="220" r="3.5"/><text x="286" y="216">Topoľčany</text>
-                <circle cx="336" cy="140" r="3.5"/><text x="336" y="126" text-anchor="middle">Žilina</text>
-                <circle cx="400" cy="246" r="3.5"/><text x="400" y="266" text-anchor="middle">Zvolen</text>
-                <circle cx="620" cy="168" r="3.5"/><text x="620" y="154" text-anchor="middle">Prešov</text>
-                <circle cx="658" cy="228" r="3.5"/><text x="676" y="232">Košice</text>
-                <circle cx="520" cy="300" r="3.5"/><text x="520" y="320" text-anchor="middle">Rimavská Sobota</text>
+                <circle cx="57.9" cy="272.1" r="3.2"/><text x="57.9" y="288" text-anchor="middle">Bratislava</text>
+                <circle cx="123.1" cy="232.7" r="3.8"/><text x="123.1" y="220" text-anchor="middle">Trnava</text>
+                <circle cx="203.4" cy="200.9" r="3"/><text x="218" y="198">Topoľčany</text>
+                <circle cx="280.2" cy="87.2" r="3"/><text x="280.2" y="76" text-anchor="middle">Žilina</text>
+                <circle cx="335.6" cy="198.7" r="3"/><text x="335.6" y="214" text-anchor="middle">Zvolen</text>
+                <circle cx="620.8" cy="125.8" r="3"/><text x="620.8" y="114" text-anchor="middle">Prešov</text>
+                <circle cx="623.8" cy="174.4" r="3"/><text x="640" y="178">Košice</text>
+                <circle cx="454.7" cy="231.8" r="3"/><text x="454.7" y="248" text-anchor="middle">Rimavská Sobota</text>
               </g>
-              <g class="route-lines" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)">
-                <path pathLength="100" data-route="mon" class="route-line is-on" stroke="#d97706" stroke-width="5" d="M196 248 C 224 238 246 228 268 220"/>
-                <path pathLength="100" data-route="tue" class="route-line" stroke="#9d1c2b" stroke-width="5" d="M196 248 C 245 205 290 155 336 140 C 430 132 540 148 620 168 C 590 210 550 265 520 300"/>
-                <path pathLength="100" data-route="thu" class="route-line" stroke="#3f7d4c" stroke-width="5" d="M196 248 C 265 246 330 246 400 246"/>
-                <path pathLength="100" data-route="fri" class="route-line" stroke="#2563eb" stroke-width="5" d="M196 248 C 165 272 138 296 112 318"/>
+              <g class="route-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="100" data-route="mon" class="route-line is-on" stroke="#d97706" stroke-width="4.5" d="M123.1 232.7 C 150 220 178 208 203.4 200.9"/>
+                <path pathLength="100" data-route="tue" class="route-line" stroke="#9d1c2b" stroke-width="4.5" d="M123.1 232.7 C 175 170 230 110 280.2 87.2 C 390 95 520 110 620.8 125.8 C 580 170 510 210 454.7 231.8"/>
+                <path pathLength="100" data-route="thu" class="route-line" stroke="#3f7d4c" stroke-width="4.5" d="M123.1 232.7 C 195 220 270 205 335.6 198.7"/>
+                <path pathLength="100" data-route="fri" class="route-line" stroke="#2563eb" stroke-width="4.5" d="M123.1 232.7 C 100 248 78 262 57.9 272.1"/>
               </g>
-              <circle class="hub" cx="196" cy="248" r="7" fill="#9d1c2b"/>
+              <circle class="hub" cx="123.1" cy="232.7" r="5.5" fill="#9d1c2b"/>
             </svg>
             <div class="route-legend" role="tablist" aria-label="Trasy podľa dní">
-              <button type="button" role="tab" aria-selected="true" data-route="mon"><span class="swatch swatch-mon"></span>Pondelok · Topoľčany</button>
-              <button type="button" role="tab" aria-selected="false" data-route="tue"><span class="swatch swatch-tue"></span>Utorok–streda · Žilina · Prešov · Rimavská Sobota</button>
-              <button type="button" role="tab" aria-selected="false" data-route="thu"><span class="swatch swatch-thu"></span>Štvrtok · Zvolen</button>
-              <button type="button" role="tab" aria-selected="false" data-route="fri"><span class="swatch swatch-fri"></span>Piatok · Bratislava</button>
+              <button type="button" role="tab" aria-selected="true" data-route="mon"><span class="swatch swatch-mon"></span>Po · Topoľčany</button>
+              <button type="button" role="tab" aria-selected="false" data-route="tue"><span class="swatch swatch-tue"></span>Ut–St · Žilina · Prešov · R. Sobota</button>
+              <button type="button" role="tab" aria-selected="false" data-route="thu"><span class="swatch swatch-thu"></span>Št · Zvolen</button>
+              <button type="button" role="tab" aria-selected="false" data-route="fri"><span class="swatch swatch-fri"></span>Pi · Bratislava</button>
             </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </section>
 
     <section class="park" id="referencie">
@@ -573,6 +562,6 @@
     <p>Údaje uchovávame najviac 3 roky. Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a námietku. Žiadosť pošlite na <a href="mailto:roko@roko-tt.sk">roko@roko-tt.sk</a>. Sťažnosť môžete podať aj Úradu na ochranu osobných údajov Slovenskej republiky.</p>
   </dialog>
 
-  <script src="js/site.js?v=30"></script>
+  <script src="js/site.js?v=31"></script>
 </body>
 </html>

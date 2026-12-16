@@ -956,7 +956,7 @@ h2 {
 }
 
 .cap-card h3,
-.cap-feature-copy h3 {
+.cap-panel-copy h3 {
   margin: 0 0 0.85rem;
   font-family: var(--serif);
   font-weight: 560;
@@ -966,7 +966,7 @@ h2 {
 }
 
 .cap-card ul,
-.cap-feature-copy ul {
+.cap-panel-copy ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -975,7 +975,7 @@ h2 {
 }
 
 .cap-card li,
-.cap-feature-copy li {
+.cap-panel-copy li {
   position: relative;
   padding-left: 1rem;
   color: var(--soft);
@@ -984,7 +984,7 @@ h2 {
 }
 
 .cap-card li::before,
-.cap-feature-copy li::before {
+.cap-panel-copy li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -995,117 +995,93 @@ h2 {
   background: var(--red);
 }
 
-.cap-feature {
+.cap-show {
   display: grid;
-  grid-template-columns: minmax(16rem, 0.9fr) minmax(20rem, 1.2fr);
-  gap: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
   margin-top: 0.9rem;
-  overflow: hidden;
+}
+
+.cap-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.2rem 1.2rem;
   background: var(--sheet);
   border: 1px solid var(--line);
 }
 
-.cap-feature-map {
-  grid-template-columns: minmax(16rem, 0.82fr) minmax(22rem, 1.28fr);
+.cap-panel-copy .kicker {
+  margin-bottom: 0.4rem;
 }
 
-.cap-feature-copy {
-  padding: 1.5rem 1.4rem 1.55rem;
-}
-
-.cap-feature-copy .kicker {
-  margin-bottom: 0.45rem;
-}
-
-.route-hint {
-  margin: 1rem 0 0;
-  color: var(--soft);
-  font-size: 0.88rem;
-}
-
-.cap-feature-visual {
-  position: relative;
-  min-height: 18rem;
-  background: #1c1916;
-}
-
-.limigo-stage {
+.cap-panel-art {
+  margin: 0;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 30% 40%, rgba(96, 170, 58, 0.45), transparent 55%),
-    linear-gradient(145deg, #1f3d18, #0f1a0c 70%);
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
 }
 
-.limigo-shot {
+.cap-panel-art img {
   display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 20rem;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  max-height: 8.2rem;
+  margin-inline: auto;
+  object-fit: contain;
   object-position: center;
-  transform: scale(1.04);
-  animation: limigo-drift 10s ease-in-out infinite alternate;
-}
-
-@keyframes limigo-drift {
-  from { transform: scale(1.03) translate3d(-1.2%, 0.6%, 0); }
-  to { transform: scale(1.08) translate3d(1.4%, -0.8%, 0); }
+  background: transparent;
 }
 
 .route-board {
-  height: 100%;
-  min-height: 22rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.8rem;
-  padding: 1rem 1rem 1.05rem;
-  background:
-    radial-gradient(circle at 70% 20%, rgba(157, 28, 43, 0.18), transparent 40%),
-    linear-gradient(160deg, #2a241f, #171411 65%);
+  gap: 0.7rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
 }
 
 .route-svg {
   width: 100%;
-  flex: 1 1 auto;
-  min-height: 16rem;
+  height: auto;
+  max-height: 13.5rem;
+  display: block;
 }
 
 .route-cities text {
-  font-size: 12px;
-  font-weight: 600;
-  fill: #1c1916;
+  font-size: 11px;
+  font-weight: 500;
+  fill: #3a3530;
   font-family: var(--sans);
 }
 
 .route-cities circle {
-  fill: #1c1916;
-  stroke: #f6efe6;
-  stroke-width: 1.5;
+  fill: var(--ink);
 }
 
 .route-line {
-  opacity: 0.3;
-  stroke-dasharray: 5 8;
-  transition: opacity 0.35s ease, stroke-width 0.35s ease;
+  opacity: 0.22;
+  stroke-dasharray: 4 7;
+  transition: opacity 0.3s ease, stroke-width 0.3s ease;
 }
 
 .route-board.is-ready .route-line:not(.is-on) {
-  animation: route-dash 18s linear infinite;
+  animation: route-dash 16s linear infinite;
 }
 
 .route-line.is-on {
   opacity: 1;
-  stroke-width: 6.5;
+  stroke-width: 5.5;
   stroke-dasharray: none;
 }
 
 .route-board.is-ready .route-line.is-on {
-  animation: route-draw 1.05s ease forwards, route-pulse 2.8s ease-in-out 1.05s infinite;
+  animation: route-draw 0.9s ease forwards;
 }
 
 @keyframes route-dash {
-  to { stroke-dashoffset: -160; }
+  to { stroke-dashoffset: -140; }
 }
 
 @keyframes route-draw {
@@ -1113,54 +1089,51 @@ h2 {
   to { stroke-dasharray: 100 0; stroke-dashoffset: 0; }
 }
 
-@keyframes route-pulse {
-  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
-  50% { filter: drop-shadow(0 0 6px rgba(251, 248, 242, 0.35)); }
-}
-
 .hub {
   transform-box: fill-box;
   transform-origin: center;
-  animation: hub-pulse 2.2s ease-in-out infinite;
+  animation: hub-pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes hub-pulse {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.28); opacity: 0.78; }
+  50% { transform: scale(1.18); opacity: 0.82; }
 }
 
 .route-legend {
   display: grid;
-  gap: 0.4rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
 }
 
 .route-legend button {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
   width: 100%;
   margin: 0;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid rgba(246, 239, 230, 0.14);
-  background: rgba(251, 248, 242, 0.06);
-  color: rgba(246, 239, 230, 0.82);
+  padding: 0.42rem 0.5rem;
+  border: 1px solid var(--line);
+  background: rgba(243, 239, 230, 0.55);
+  color: var(--soft);
   text-align: left;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.72rem;
+  line-height: 1.25;
   cursor: pointer;
   transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .route-legend button:hover,
 .route-legend button[aria-selected="true"] {
-  background: rgba(251, 248, 242, 0.14);
-  border-color: rgba(246, 239, 230, 0.34);
-  color: #fbf8f2;
+  background: #fffdf8;
+  border-color: rgba(157, 28, 43, 0.35);
+  color: var(--ink);
 }
 
 .swatch {
-  width: 0.7rem;
-  height: 0.7rem;
+  width: 0.55rem;
+  height: 0.55rem;
   border-radius: 50%;
   flex: 0 0 auto;
 }
@@ -1171,7 +1144,6 @@ h2 {
 .swatch-fri { background: #2563eb; }
 
 @media (prefers-reduced-motion: reduce) {
-  .limigo-shot,
   .route-line,
   .hub,
   .route-board.is-ready .route-line.is-on {
@@ -1638,14 +1610,13 @@ h2 {
   .visit,
   .letter-fields,
   .cap-grid,
-  .cap-feature,
-  .cap-feature-map {
+  .cap-show {
     grid-template-columns: 1fr;
   }
 
-  .limigo-shot { min-height: 15rem; }
-  .route-board { min-height: 0; }
-  .route-svg { min-height: 14rem; }
+  .route-legend { grid-template-columns: 1fr 1fr; }
+  .cap-panel-art img { max-height: 9rem; }
+  .route-svg { max-height: 14rem; }
   .board { display: block; }
 
   .tap-copy { max-width: 46vw; }
