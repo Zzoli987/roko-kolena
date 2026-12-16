@@ -3,10 +3,12 @@
   var toggle = document.querySelector(".nav-toggle");
   var menu = document.getElementById("menu");
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var PROFILE_P = 0.62;
   var sections = links
     .map(function (a) {
       var href = a.getAttribute("href") || "";
       if (href.charAt(0) !== "#") return null;
+      if (href === "#profil") return null;
       return document.querySelector(href);
     })
     .filter(Boolean);
@@ -22,12 +24,24 @@
   function onScroll() {
     nav.classList.toggle("is-stuck", window.scrollY > 8);
     var mark = window.scrollY + 140;
-    var current = null;
-    sections.forEach(function (section) {
-      if (section.offsetTop <= mark) current = section;
-    });
+    var currentId = null;
+    var p = 0;
+    if (run) {
+      var totalP = run.offsetHeight - window.innerHeight;
+      if (totalP > 0) {
+        p = Math.min(1, Math.max(0, (-run.getBoundingClientRect().top) / totalP));
+      }
+    }
+    if (run && p >= 0.18 && p <= 0.78) {
+      currentId = "profil";
+    } else {
+      sections.forEach(function (section) {
+        if (section.offsetTop <= mark) currentId = section.id;
+      });
+    }
     links.forEach(function (a) {
-      a.classList.toggle("is-current", current && a.getAttribute("href") === "#" + current.id);
+      var href = a.getAttribute("href") || "";
+      a.classList.toggle("is-current", currentId && href === "#" + currentId);
     });
     tapFromScroll();
     updateTop();
@@ -566,12 +580,37 @@
     toggle.textContent = open ? "Zavrieť" : "Menu";
   });
 
+  function scrollToProfil(doSmooth) {
+    if (!run) return;
+    stopPlay();
+    var total = Math.max(run.offsetHeight - window.innerHeight, 0);
+    var y = run.offsetTop + total * PROFILE_P;
+    window.scrollTo({
+      top: y,
+      behavior: doSmooth && !reduce ? "smooth" : "auto"
+    });
+    applyTap(PROFILE_P);
+  }
+
   links.forEach(function (a) {
-    a.addEventListener("click", function () {
+    a.addEventListener("click", function (event) {
       nav.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
       toggle.textContent = "Menu";
+      if ((a.getAttribute("href") || "") === "#profil") {
+        event.preventDefault();
+        if (history.pushState) history.pushState(null, "", "#profil");
+        else location.hash = "profil";
+        scrollToProfil(true);
+      }
     });
+  });
+
+  if (location.hash === "#profil") {
+    requestAnimationFrame(function () { scrollToProfil(false); });
+  }
+  window.addEventListener("hashchange", function () {
+    if (location.hash === "#profil") scrollToProfil(true);
   });
 
   document.addEventListener("keydown", function (event) {
