@@ -1,0 +1,13 @@
+# Exohosting / Apache
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# PHP mail endpoint only via POST from the site (browser still needs CORS-free same-origin)
+<Files "send.php">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+</Files>

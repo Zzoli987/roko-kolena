@@ -725,16 +725,28 @@
 
   initRouteMap();
 
+  var sendBtn = form.querySelector(".send");
+  var company = document.getElementById("your-company");
+
+  function mailtoFallback(mail, text) {
+    var body = "E-mail: " + mail + "\n\n" + text;
+    window.location.href = "mailto:roko@roko-tt.sk?subject=" +
+      encodeURIComponent("Správa z webu ROKO") +
+      "&body=" + encodeURIComponent(body);
+    status.textContent = "Server momentálne neodpovedá — otvorili sme e-mailový program. Alebo napíšte priamo na roko@roko-tt.sk.";
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var ok = true;
     var mail = email.value.trim();
+    var text = message.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
       setErr("err-email", email, "Napíšte platný e-mail.");
       ok = false;
     } else setErr("err-email", email, "");
 
-    if (message.value.trim().length < 2) {
+    if (text.length < 2) {
       setErr("err-message", message, "Správa je prázdna.");
       ok = false;
     } else setErr("err-message", message, "");
@@ -746,10 +758,40 @@
 
     if (!ok) return;
 
-    var body = "E-mail: " + mail + "\n\n" + message.value.trim();
-    window.location.href = "mailto:roko@roko-tt.sk?subject=" +
-      encodeURIComponent("Správa z webu ROKO") +
-      "&body=" + encodeURIComponent(body);
-    status.textContent = "Otvorili sme e-mail. Ak sa nič nestalo, napíšte priamo na roko@roko-tt.sk.";
+    status.textContent = "Odosielame…";
+    if (sendBtn) sendBtn.disabled = true;
+
+    var payload = {
+      email: mail,
+      message: text,
+      gdpr: true,
+      company: company ? company.value : ""
+    };
+
+    fetch("send.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "same-origin"
+    }).then(function (res) {
+      return res.json().catch(function () { return { ok: false }; }).then(function (data) {
+        return { res: res, data: data };
+      });
+    }).then(function (out) {
+      if (out.res.ok && out.data && out.data.ok) {
+        form.reset();
+        status.textContent = "Ďakujeme. Správa bola odoslaná na roko@roko-tt.sk.";
+        return;
+      }
+      if (out.res.status === 404 || out.res.status === 405) {
+        mailtoFallback(mail, text);
+        return;
+      }
+      status.textContent = "Odoslanie zlyhalo. Skúste znova alebo napíšte na roko@roko-tt.sk.";
+    }).catch(function () {
+      mailtoFallback(mail, text);
+    }).finally(function () {
+      if (sendBtn) sendBtn.disabled = false;
+    });
   });
 })();
