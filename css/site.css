@@ -514,6 +514,10 @@ h1 .red {
   margin-bottom: 2.2rem;
 }
 
+.sec-head-solo {
+  grid-template-columns: 1fr;
+}
+
 .index-no {
   font-size: 0.78rem;
   letter-spacing: 0.14em;
