@@ -958,24 +958,34 @@ h2 {
 .cap-card-media {
   display: flex;
   flex-direction: column;
-  padding-top: 0.85rem;
+}
+
+.cap-card-media .cap-media {
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 .cap-media {
-  margin: 0 0 1rem;
+  margin: 0;
   overflow: hidden;
-  border-radius: 0.85rem;
-  background: #e7e1d6;
+  border-radius: 0.7rem;
+  background: var(--cream);
   border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 9.5rem;
+  max-height: 11.5rem;
 }
 
 .cap-media img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: 11rem;
+  max-height: 11rem;
+  object-fit: contain;
   object-position: center;
+  background: var(--cream);
 }
 
 .cap-no {
