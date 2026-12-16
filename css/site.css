@@ -997,18 +997,22 @@ h2 {
 
 .cap-show {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
   margin-top: 0.9rem;
 }
 
-.cap-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.25rem 1.2rem 1.2rem;
+.cap-spotlight {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.92fr) minmax(17rem, 1.18fr);
+  gap: 1.4rem 1.6rem;
+  align-items: center;
+  padding: 1.35rem 1.4rem 1.4rem;
   background: var(--sheet);
   border: 1px solid var(--line);
+}
+
+.cap-spotlight-map {
+  grid-template-columns: minmax(14rem, 0.78fr) minmax(20rem, 1.32fr);
 }
 
 .cap-panel-copy .kicker {
@@ -1017,35 +1021,32 @@ h2 {
 
 .cap-panel-art {
   margin: 0;
-  overflow: hidden;
-  border-top: 1px solid var(--line);
-  padding-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cap-panel-art img {
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: 8.2rem;
-  margin-inline: auto;
+  max-height: 11rem;
   object-fit: contain;
   object-position: center;
   background: transparent;
+  filter: drop-shadow(0 10px 24px rgba(28, 25, 22, 0.12));
 }
 
 .route-board {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  margin-top: auto;
-  padding-top: 0.35rem;
-  border-top: 1px solid var(--line);
+  gap: 0.75rem;
 }
 
 .route-svg {
   width: 100%;
   height: auto;
-  max-height: 13.5rem;
+  max-height: 16.5rem;
   display: block;
 }
 
@@ -1101,34 +1102,34 @@ h2 {
 }
 
 .route-legend {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
 }
 
 .route-legend button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  width: 100%;
+  gap: 0.4rem;
+  width: auto;
   margin: 0;
-  padding: 0.42rem 0.5rem;
-  border: 1px solid var(--line);
-  background: rgba(243, 239, 230, 0.55);
+  padding: 0.15rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
   color: var(--soft);
   text-align: left;
   font: inherit;
-  font-size: 0.72rem;
-  line-height: 1.25;
+  font-size: 0.78rem;
+  line-height: 1.3;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .route-legend button:hover,
 .route-legend button[aria-selected="true"] {
-  background: #fffdf8;
-  border-color: rgba(157, 28, 43, 0.35);
   color: var(--ink);
+  border-bottom-color: var(--red);
 }
 
 .swatch {
@@ -1610,13 +1611,13 @@ h2 {
   .visit,
   .letter-fields,
   .cap-grid,
-  .cap-show {
+  .cap-spotlight,
+  .cap-spotlight-map {
     grid-template-columns: 1fr;
   }
 
-  .route-legend { grid-template-columns: 1fr 1fr; }
-  .cap-panel-art img { max-height: 9rem; }
-  .route-svg { max-height: 14rem; }
+  .cap-panel-art img { max-height: 10rem; }
+  .route-svg { max-height: 15rem; }
   .board { display: block; }
 
   .tap-copy { max-width: 46vw; }
