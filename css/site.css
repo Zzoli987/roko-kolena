@@ -1350,6 +1350,7 @@ h2 {
 }
 
 .note {
+  position: relative;
   margin-top: 0.9rem;
   padding: 1.45rem 1.5rem 1.15rem;
   background: var(--ink);
@@ -1474,6 +1475,14 @@ h2 {
 .send:hover { background: var(--red-deep); }
 
 .note .form-status { color: rgba(246, 239, 230, 0.8); }
+
+.note .hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
 .form-status {
   min-height: 1.4rem;
