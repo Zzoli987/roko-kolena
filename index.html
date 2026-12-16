@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=45">
+  <link rel="stylesheet" href="css/site.css?v=46">
   <link rel="preload" as="image" href="frames/frame_0001.webp">
 </head>
 <body>
@@ -351,9 +351,12 @@
             <li>opravy, repas a evidencia materiálu počas celej životnosti</li>
           </ul>
         </article>
+      </div>
 
-        <article class="cap-card cap-card-media">
-          <h3>Aplikácia LimiGo</h3>
+      <article class="cap-feature" id="limigo">
+        <div class="cap-feature-copy">
+          <p class="kicker">Vlastná aplikácia</p>
+          <h3>LimiGo</h3>
           <ul>
             <li>offline režim — práca bez mobilného signálu</li>
             <li>správa prostredia a dát, riadenie tímu a reporting</li>
@@ -361,23 +364,64 @@
             <li>dokumenty k realizácii (PDF, video, obrázok, Excel), mailové notifikácie a vstup oprávnenej osoby zo strany zákazníka</li>
             <li>scenáre návštev, monitoring, dotazníky a prehľad plánovaných aj hotových prác</li>
           </ul>
-          <figure class="cap-media">
-            <img src="images/limigo.jpg?v=2" alt="Aplikácia LimiGo na tablete a telefóne s reportingovými panelmi" width="1400" height="815" loading="lazy">
-          </figure>
-        </article>
+        </div>
+        <div class="cap-feature-visual limigo-stage" aria-hidden="true">
+          <img class="limigo-shot" src="images/limigo.jpg?v=3" alt="" width="1600" height="911" loading="lazy">
+        </div>
+      </article>
 
-        <article class="cap-card cap-card-media">
+      <article class="cap-feature cap-feature-map" id="trasy">
+        <div class="cap-feature-copy">
+          <p class="kicker">Celé Slovensko</p>
           <h3>Mapa trás a SLA</h3>
           <ul>
             <li>pravidelné trasy technikov pokrývajú v týždni celé územie SR</li>
             <li>trasy sa upravujú flexibilne podľa požiadaviek klienta</li>
             <li>realizácia požiadaviek v rozpätí 2–8 dní od doručenia objednávky</li>
           </ul>
-          <figure class="cap-media">
-            <img src="images/mapa-tras.jpg?v=2" alt="Mapa pravidelných trás technikov po Slovensku podľa dní v týždni" width="1400" height="924" loading="lazy">
-          </figure>
-        </article>
-      </div>
+          <p class="route-hint">Kliknite alebo prejdite myšou po dňoch — trasa sa zvýrazní.</p>
+        </div>
+        <div class="cap-feature-visual">
+          <div class="route-board" data-route-map>
+            <svg class="route-svg" viewBox="0 0 820 430" role="img" aria-label="Mapa pravidelných trás po Slovensku">
+              <defs>
+                <linearGradient id="skFill" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#efe6d7"/>
+                  <stop offset="100%" stop-color="#e2d5c2"/>
+                </linearGradient>
+                <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2.2" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <path class="sk-land" fill="url(#skFill)" stroke="rgba(28,25,22,0.22)" stroke-width="2" d="M70 305 C 78 270 92 245 118 232 C 150 216 178 198 205 178 C 238 154 268 132 305 118 C 348 102 392 92 438 90 C 490 88 540 96 588 112 C 632 126 672 148 702 178 C 728 204 744 236 750 268 C 756 298 750 328 732 350 C 708 380 670 396 628 404 C 580 414 530 416 482 410 C 430 404 380 390 334 370 C 292 352 254 336 218 328 C 178 318 138 322 108 330 C 88 336 76 324 70 305 Z"/>
+              <g class="route-cities">
+                <circle cx="112" cy="318" r="4"/><text x="112" y="338" text-anchor="middle">Bratislava</text>
+                <circle cx="196" cy="248" r="4.5"/><text x="196" y="234" text-anchor="middle">Trnava</text>
+                <circle cx="268" cy="220" r="3.5"/><text x="286" y="216">Topoľčany</text>
+                <circle cx="336" cy="140" r="3.5"/><text x="336" y="126" text-anchor="middle">Žilina</text>
+                <circle cx="400" cy="246" r="3.5"/><text x="400" y="266" text-anchor="middle">Zvolen</text>
+                <circle cx="620" cy="168" r="3.5"/><text x="620" y="154" text-anchor="middle">Prešov</text>
+                <circle cx="658" cy="228" r="3.5"/><text x="676" y="232">Košice</text>
+                <circle cx="520" cy="300" r="3.5"/><text x="520" y="320" text-anchor="middle">Rimavská Sobota</text>
+              </g>
+              <g class="route-lines" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)">
+                <path pathLength="100" data-route="mon" class="route-line is-on" stroke="#d97706" stroke-width="5" d="M196 248 C 224 238 246 228 268 220"/>
+                <path pathLength="100" data-route="tue" class="route-line" stroke="#9d1c2b" stroke-width="5" d="M196 248 C 245 205 290 155 336 140 C 430 132 540 148 620 168 C 590 210 550 265 520 300"/>
+                <path pathLength="100" data-route="thu" class="route-line" stroke="#3f7d4c" stroke-width="5" d="M196 248 C 265 246 330 246 400 246"/>
+                <path pathLength="100" data-route="fri" class="route-line" stroke="#2563eb" stroke-width="5" d="M196 248 C 165 272 138 296 112 318"/>
+              </g>
+              <circle class="hub" cx="196" cy="248" r="7" fill="#9d1c2b"/>
+            </svg>
+            <div class="route-legend" role="tablist" aria-label="Trasy podľa dní">
+              <button type="button" role="tab" aria-selected="true" data-route="mon"><span class="swatch swatch-mon"></span>Pondelok · Topoľčany</button>
+              <button type="button" role="tab" aria-selected="false" data-route="tue"><span class="swatch swatch-tue"></span>Utorok–streda · Žilina · Prešov · Rimavská Sobota</button>
+              <button type="button" role="tab" aria-selected="false" data-route="thu"><span class="swatch swatch-thu"></span>Štvrtok · Zvolen</button>
+              <button type="button" role="tab" aria-selected="false" data-route="fri"><span class="swatch swatch-fri"></span>Piatok · Bratislava</button>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="park" id="referencie">
@@ -529,6 +573,6 @@
     <p>Údaje uchovávame najviac 3 roky. Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a námietku. Žiadosť pošlite na <a href="mailto:roko@roko-tt.sk">roko@roko-tt.sk</a>. Sťažnosť môžete podať aj Úradu na ochranu osobných údajov Slovenskej republiky.</p>
   </dialog>
 
-  <script src="js/site.js?v=29"></script>
+  <script src="js/site.js?v=30"></script>
 </body>
 </html>

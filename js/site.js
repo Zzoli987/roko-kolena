@@ -679,6 +679,52 @@
     else input.removeAttribute("aria-invalid");
   }
 
+  function initRouteMap() {
+    var board = document.querySelector("[data-route-map]");
+    if (!board) return;
+    var lines = Array.prototype.slice.call(board.querySelectorAll(".route-line"));
+    var tabs = Array.prototype.slice.call(board.querySelectorAll(".route-legend button"));
+
+    function select(id) {
+      lines.forEach(function (line) {
+        var on = line.getAttribute("data-route") === id;
+        line.classList.remove("is-on");
+        if (on) {
+          void line.getBoundingClientRect();
+          line.classList.add("is-on");
+        }
+      });
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute("data-route") === id;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () { select(tab.getAttribute("data-route")); });
+      tab.addEventListener("mouseenter", function () {
+        if (fine) select(tab.getAttribute("data-route"));
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      var seen = false;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || seen) return;
+          seen = true;
+          board.classList.add("is-ready");
+          io.disconnect();
+        });
+      }, { threshold: 0.35 });
+      io.observe(board);
+    } else {
+      board.classList.add("is-ready");
+    }
+  }
+
+  initRouteMap();
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var ok = true;
