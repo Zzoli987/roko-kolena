@@ -253,7 +253,7 @@ a { color: inherit; }
   right: 0.9rem;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 1.2rem;
   pointer-events: none;
 }
@@ -263,6 +263,10 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+}
+
+.story-col-side {
+  justify-content: center;
 }
 
 .story-acts {
