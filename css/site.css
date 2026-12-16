@@ -1030,11 +1030,11 @@ h2 {
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: 11rem;
+  max-height: 12.5rem;
   object-fit: contain;
   object-position: center;
   background: transparent;
-  filter: drop-shadow(0 10px 24px rgba(28, 25, 22, 0.12));
+  filter: drop-shadow(0 12px 28px rgba(28, 25, 22, 0.14));
 }
 
 .route-board {
@@ -1051,9 +1051,9 @@ h2 {
 }
 
 .route-cities text {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  fill: #3a3530;
+  fill: #2a2622;
   font-family: var(--sans);
 }
 
