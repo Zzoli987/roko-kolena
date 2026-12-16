@@ -3,7 +3,7 @@
   var toggle = document.querySelector(".nav-toggle");
   var menu = document.getElementById("menu");
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
-  var PROFILE_P = 0.74;
+  var PROFILE_P = 0.9;
   var sections = links
     .map(function (a) {
       var href = a.getAttribute("href") || "";
@@ -32,7 +32,7 @@
         p = Math.min(1, Math.max(0, (-run.getBoundingClientRect().top) / totalP));
       }
     }
-    if (run && p >= 0.18 && p <= 0.82) {
+    if (run && p >= 0.18 && p <= 0.96) {
       currentId = "profil";
     } else {
       sections.forEach(function (section) {
