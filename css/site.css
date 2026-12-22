@@ -1885,12 +1885,38 @@ h2 {
   .finale { opacity: 1; }
 }
 
+.klima-page .brand { margin-right: 0.7rem; }
+
+.klima-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  margin-right: auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.45rem;
+  line-height: 1;
+  background: var(--sheet);
+}
+
+.klima-close:hover,
+.klima-close:focus-visible {
+  border-color: var(--red);
+  color: var(--red);
+  outline: none;
+}
+
 .klima-subnav {
   position: sticky;
   top: var(--nav);
   z-index: 30;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.35rem 1rem;
   padding: 0.7rem 4vw;
   background: rgba(243, 239, 230, 0.94);
@@ -2083,4 +2109,16 @@ h2 {
   }
 
   .klima-hero { padding-top: 1.5rem; }
+}
+
+@media (max-width: 720px) {
+  .klima-page .nav-toggle { margin-left: 0.45rem; }
+  .klima-subnav { justify-content: flex-end; }
+  .klima-close {
+    width: 2.35rem;
+    height: 2.35rem;
+    margin-left: auto;
+    margin-right: 0;
+    font-size: 1.4rem;
+  }
 }
