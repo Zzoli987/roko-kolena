@@ -2035,6 +2035,7 @@ h2 {
 .klima-hero .lede {
   color: rgba(246, 239, 230, 0.86);
   max-width: 32rem;
+  min-height: 4.8em;
 }
 
 .klima-season {
@@ -2359,6 +2360,7 @@ h2 {
 
   .klima-hero { min-height: calc(100svh - 9.6rem); }
   .klima-hero-copy { padding-top: 3.2rem; padding-bottom: 5.6rem; }
+  .klima-hero .lede { min-height: 6.6em; }
   .klima-hero-media img { object-position: 100% 0%; }
   .klima-hero-media img[data-season-img="zima"] { object-position: 92% 0%; }
 }
