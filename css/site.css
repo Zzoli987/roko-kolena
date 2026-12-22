@@ -136,6 +136,28 @@ a { color: inherit; }
   align-self: stretch;
 }
 
+.nav-klima > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.nav-klima > a::after {
+  content: "";
+  width: 0.38rem;
+  height: 0.38rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  transition: transform 0.18s ease;
+}
+
+.nav-klima:hover > a::after,
+.nav-klima.is-open > a::after,
+.nav-klima:focus-within > a::after {
+  transform: translateY(0.06rem) rotate(225deg);
+}
+
 .klima-drop {
   position: absolute;
   top: 100%;
@@ -1927,6 +1949,10 @@ h2 {
     flex-direction: column;
     align-items: center;
     gap: 0.15rem;
+  }
+  .nav-klima > a::after {
+    width: 0.52rem;
+    height: 0.52rem;
   }
   .klima-drop,
   .nav-klima:hover .klima-drop,
