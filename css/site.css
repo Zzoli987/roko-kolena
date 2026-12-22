@@ -2236,7 +2236,7 @@ h2 {
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   gap: 1.8rem 2.4rem;
-  align-items: stretch;
+  align-items: center;
 }
 
 .klima-service-copy {
@@ -2373,8 +2373,9 @@ h2 {
 
 .klima-service-photo {
   position: relative;
-  min-height: 28rem;
-  align-self: stretch;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  align-self: center;
 }
 
 .klima-service-photo img {
@@ -2383,7 +2384,11 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 46% 58%;
+  object-position: center 42%;
+}
+
+.klima-photo.klima-service-photo:hover img {
+  transform: none;
 }
 
 .klima-band h2,
