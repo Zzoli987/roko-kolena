@@ -97,23 +97,26 @@ a { color: inherit; }
   margin-right: auto;
 }
 
-.brand img { height: 46px; width: auto; }
-
-.brand span {
-  font-family: var(--serif);
-  font-weight: 620;
-  letter-spacing: 0.08em;
-  font-size: 1.15rem;
+.brand img {
+  height: 42px;
+  width: auto;
+  max-width: min(52vw, 12.5rem);
+  object-fit: contain;
 }
 
 .brand small {
-  display: block;
   font-family: var(--sans);
   font-weight: 500;
   letter-spacing: 0.16em;
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   color: var(--soft);
+}
+
+@media (max-width: 720px) {
+  .brand { gap: 0.45rem; }
+  .brand img { height: 34px; max-width: 9.2rem; }
+  .brand small { font-size: 0.64rem; }
 }
 
 .nav-links {
