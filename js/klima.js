@@ -55,6 +55,58 @@
     openPrivacy.addEventListener("click", function () { dialog.showModal(); });
   }
 
+  var hero = document.querySelector(".klima-hero");
+  var lede = document.getElementById("klima-hero-lede");
+  var seasonBtns = Array.prototype.slice.call(document.querySelectorAll(".klima-season button"));
+  var seasonImgs = Array.prototype.slice.call(document.querySelectorAll("[data-season-img]"));
+  var seasonCopy = {
+    leto: "V lete ochladí miestnosť rýchlo a pokojne. Navrhneme, namontujeme a servisujeme klimatizáciu pre byt, dom, kanceláriu aj prevádzku.",
+    zima: "V zime vie klimatizácia prikúriť, keď je vonku ešte chladno. Rovnaká jednotka, iná sezóna — stále jeden servisný partner."
+  };
+
+  function setSeason(id) {
+    if (hero) hero.setAttribute("data-season", id);
+    seasonBtns.forEach(function (btn) {
+      btn.setAttribute("aria-selected", btn.getAttribute("data-season") === id ? "true" : "false");
+    });
+    seasonImgs.forEach(function (img) {
+      img.classList.toggle("is-on", img.getAttribute("data-season-img") === id);
+    });
+    if (lede && seasonCopy[id]) lede.textContent = seasonCopy[id];
+  }
+
+  seasonBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () { setSeason(btn.getAttribute("data-season")); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".klima-card"), function (card) {
+    card.addEventListener("click", function () {
+      var open = card.getAttribute("aria-expanded") === "true";
+      Array.prototype.forEach.call(document.querySelectorAll(".klima-card"), function (other) {
+        other.setAttribute("aria-expanded", "false");
+        other.classList.remove("is-open");
+      });
+      if (!open) {
+        card.setAttribute("aria-expanded", "true");
+        card.classList.add("is-open");
+      }
+    });
+  });
+
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.16 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 })();

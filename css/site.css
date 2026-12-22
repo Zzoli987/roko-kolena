@@ -1935,39 +1935,97 @@ h2 {
   color: var(--red);
 }
 
+.klima-page { background: #efe6d6; }
+
 .klima-hero {
+  position: relative;
+  min-height: min(88vh, 46rem);
   display: grid;
-  grid-template-columns: minmax(16rem, 0.9fr) minmax(18rem, 1.1fr);
-  gap: 1.6rem 2rem;
-  align-items: center;
-  padding: 2.4rem 4vw 1.4rem;
+  align-items: end;
+  overflow: hidden;
+  color: #f6efe6;
 }
+
+.klima-hero-media,
+.klima-hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.klima-hero-media img {
+  opacity: 0;
+  transform: scale(1.06);
+  object-position: 62% 48%;
+  transition: opacity 0.7s ease, transform 6s ease;
+}
+
+.klima-hero-media img.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.klima-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(18, 12, 10, 0.82) 0%, rgba(18, 12, 10, 0.42) 48%, rgba(18, 12, 10, 0.18) 100%),
+    linear-gradient(180deg, rgba(18, 12, 10, 0.18), rgba(18, 12, 10, 0.55));
+}
+
+.klima-hero[data-season="zima"]::after {
+  background:
+    linear-gradient(90deg, rgba(42, 18, 12, 0.84) 0%, rgba(42, 18, 12, 0.4) 50%, rgba(42, 18, 12, 0.16) 100%),
+    linear-gradient(180deg, rgba(42, 18, 12, 0.12), rgba(42, 18, 12, 0.58));
+}
+
+.klima-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 4.5rem 4vw 3.2rem;
+  max-width: 40rem;
+}
+
+.klima-hero .kicker { color: #f0d3a4; }
 
 .klima-hero h1 {
   margin: 0;
   font-family: var(--serif);
   font-weight: 560;
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
-  line-height: 0.95;
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: 0.92;
   letter-spacing: -0.035em;
 }
 
-.klima-hero-art {
-  margin: 0;
+.klima-hero .lede {
+  color: rgba(246, 239, 230, 0.86);
+  max-width: 32rem;
 }
 
-.klima-hero-art img,
-.klima-split img,
-.klima-inline img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
+.klima-season {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.2rem;
 }
 
-.klima-hero-art img {
-  border-radius: 1.2rem;
-  box-shadow: 0 18px 40px rgba(28, 21, 16, 0.16);
+.klima-season button {
+  border: 1px solid rgba(246, 239, 230, 0.35);
+  background: rgba(18, 12, 10, 0.28);
+  color: #f6efe6;
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.klima-season button[aria-selected="true"] {
+  background: var(--red);
+  border-color: var(--red);
 }
 
 .klima-hero-actions {
@@ -1993,8 +2051,45 @@ h2 {
 }
 
 .klima-ghost {
-  border: 1px solid var(--line);
-  color: var(--ink);
+  border: 1px solid rgba(246, 239, 230, 0.4);
+  color: #f6efe6;
+}
+
+.klima-band { padding: 4.4rem 0 3.6rem; }
+
+.klima-band-inner { padding: 0 4vw; }
+
+.klima-band-ink {
+  background: #1c1916;
+  color: #f6efe6;
+}
+
+.klima-band-ink .kicker,
+.klima-band-red .kicker { color: #f0d3a4; }
+
+.klima-band-ink h2,
+.klima-band-red h2,
+.klima-band-ink p,
+.klima-band-red p { color: inherit; }
+
+.klima-band-ink .klima-points li { border-top-color: rgba(246, 239, 230, 0.16); }
+
+.klima-band-red {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(240, 211, 164, 0.18), transparent 28%),
+    var(--red);
+  color: #f6efe6;
+}
+
+.klima-band-cream { background: #f6efe6; }
+
+.klima-band h2,
+.klima-note h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  letter-spacing: -0.03em;
 }
 
 .klima-split {
@@ -2004,9 +2099,24 @@ h2 {
   align-items: start;
 }
 
-.klima-split img {
-  border-radius: 1rem;
+.klima-photo,
+.klima-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.1rem;
 }
+
+.klima-photo img,
+.klima-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.klima-photo:hover img,
+.klima-gallery figure:hover img { transform: scale(1.05); }
 
 .klima-points {
   margin: 1rem 0 0;
@@ -2016,7 +2126,7 @@ h2 {
 
 .klima-points li {
   position: relative;
-  padding: 0.45rem 0 0.45rem 1rem;
+  padding: 0.55rem 0 0.55rem 1rem;
   border-top: 1px solid var(--line);
 }
 
@@ -2024,45 +2134,106 @@ h2 {
   content: "";
   position: absolute;
   left: 0;
-  top: 1rem;
+  top: 1.05rem;
   width: 0.45rem;
   height: 1px;
   background: var(--brass);
 }
 
+.klima-hint {
+  margin: 0 0 1rem;
+  color: #f0d3a4;
+  font-size: 0.86rem;
+}
+
 .klima-cards,
-.klima-steps {
+.klima-steps,
+.klima-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
 }
 
-.klima-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.klima-steps,
+.klima-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-.klima-cards article,
+.klima-card,
 .klima-steps article,
 .klima-faq details {
-  padding: 1.1rem 1.15rem 1.15rem;
-  background: var(--sheet);
-  border: 1px solid var(--line);
+  padding: 1.15rem 1.15rem 1.2rem;
+  background: rgba(251, 248, 242, 0.1);
+  border: 1px solid rgba(246, 239, 230, 0.16);
+  text-align: left;
+  color: inherit;
+  font: inherit;
 }
 
-.klima-cards h3,
+.klima-card {
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.klima-card:hover,
+.klima-card.is-open {
+  transform: translateY(-6px);
+  background: rgba(251, 248, 242, 0.16);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+}
+
+.klima-card-no {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #f0d3a4;
+  letter-spacing: 0.1em;
+  font-size: 0.74rem;
+}
+
+.klima-card h3,
 .klima-steps h3,
-.klima-split h3 {
-  margin: 0 0 0.45rem;
+.klima-note h3 {
+  margin: 0 0 0.4rem;
   font-family: var(--serif);
   font-weight: 560;
   font-size: 1.35rem;
-  letter-spacing: -0.03em;
 }
 
-.klima-cards p,
+.klima-card p,
 .klima-steps p,
 .klima-faq p,
+.klima-note p,
 .klima-split p {
   margin: 0;
-  color: var(--soft);
+  color: inherit;
+  opacity: 0.92;
+}
+
+.klima-band-red .klima-card p,
+.klima-band-red .klima-card-more {
+  color: #fff8f2;
+  opacity: 1;
+}
+
+.klima-card-more {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  transition: max-height 0.35s ease, opacity 0.35s ease, margin 0.35s ease;
+}
+
+.klima-card.is-open .klima-card-more {
+  max-height: 8rem;
+  opacity: 0.92;
+  margin-top: 0.7rem;
+}
+
+.klima-steps article,
+.klima-faq details,
+.klima-note {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  color: var(--ink);
 }
 
 .klima-steps span {
@@ -2073,42 +2244,59 @@ h2 {
   font-size: 0.78rem;
 }
 
-.klima-split-rev { margin-top: 1.6rem; }
+.klima-gallery { margin-top: 1.4rem; }
+.klima-gallery img { min-height: 16rem; }
 
-.klima-inline { margin: 1rem 0 0; }
-
-.klima-faq {
-  display: grid;
-  gap: 0.7rem;
+.klima-note {
+  margin-top: 1.2rem;
+  padding: 1.2rem 1.25rem;
 }
+
+.klima-faq { display: grid; gap: 0.7rem; }
 
 .klima-faq summary {
   cursor: pointer;
   font-weight: 500;
 }
 
+.klima-faq details[open] {
+  border-color: rgba(157, 28, 43, 0.35);
+  box-shadow: 0 10px 24px rgba(28, 21, 16, 0.08);
+}
+
 .klima-faq p { margin-top: 0.55rem; }
 
-.klima-back { margin: 1.4rem 0 2.4rem; }
-.klima-back a { color: var(--red); text-decoration: none; }
+.klima-band-ink .reach a {
+  background: rgba(246, 239, 230, 0.06);
+  color: #f6efe6;
+  border-color: rgba(246, 239, 230, 0.16);
+}
 
-.klima-page .block h2 {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 560;
-  font-size: clamp(2rem, 3.4vw, 3rem);
-  letter-spacing: -0.03em;
+.klima-back { margin: 1.4rem 0 0.4rem; }
+.klima-back a { color: #f0d3a4; text-decoration: none; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
 }
 
 @media (max-width: 980px) {
-  .klima-hero,
   .klima-split,
   .klima-cards,
-  .klima-steps {
+  .klima-steps,
+  .klima-gallery {
     grid-template-columns: 1fr;
   }
 
-  .klima-hero { padding-top: 1.5rem; }
+  .klima-hero { min-height: 78vh; }
+  .klima-hero-copy { padding-top: 3.2rem; }
+  .klima-hero-media img { object-position: 68% 42%; }
 }
 
 @media (max-width: 720px) {
@@ -2121,4 +2309,16 @@ h2 {
     margin-right: 0;
     font-size: 1.4rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .klima-hero-media img,
+  .klima-card,
+  .klima-card-more,
+  .reveal,
+  .klima-photo img,
+  .klima-gallery img {
+    transition: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }
