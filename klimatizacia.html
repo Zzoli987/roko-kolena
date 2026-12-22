@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klimatizácia — ROKO Kolena</title>
   <meta name="description" content="Montáž, servis a predaj klimatizácie pre domácnosti, kancelárie aj HoReCa. ROKO Kolena, pokrytie celej SR.">
-  <meta name="theme-color" content="#f3efe6">
+  <meta name="theme-color" content="#1a120c">
   <link rel="icon" href="images/logo-mark.png?v=1" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=59">
+  <link rel="stylesheet" href="css/site.css?v=60">
 </head>
 <body class="klima-page">
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -44,162 +44,190 @@
   </nav>
 
   <main id="obsah">
-    <section class="klima-hero">
+    <section class="klima-hero" data-season="leto">
+      <div class="klima-hero-media" aria-hidden="true">
+        <img class="is-on" data-season-img="leto" src="images/klima-hero.jpg" alt="" width="1280" height="720">
+        <img data-season-img="zima" src="images/klima-zima.jpg" alt="" width="1280" height="720">
+      </div>
       <div class="klima-hero-copy">
         <p class="kicker">Klimatizácia a chladenie</p>
         <h1>Príjemná teplota<br><span class="red">po celý rok.</span></h1>
-        <p class="lede">Navrhneme, namontujeme a servisujeme klimatizáciu pre byt, dom, kanceláriu aj prevádzku. Bez cenníka na webe — najprv si vypočujeme priestor a až potom pripravíme riešenie.</p>
+        <p class="lede" id="klima-hero-lede">V lete ochladí, v zime prikúri. Navrhneme, namontujeme a servisujeme klimatizáciu pre byt, dom, kanceláriu aj prevádzku.</p>
+        <div class="klima-season" role="tablist" aria-label="Režim">
+          <button type="button" role="tab" aria-selected="true" data-season="leto">Leto · chladenie</button>
+          <button type="button" role="tab" aria-selected="false" data-season="zima">Zima · kúrenie</button>
+        </div>
         <div class="klima-hero-actions">
           <a class="klima-cta" href="#dopyt">Nezáväzný dopyt</a>
           <a class="klima-ghost" href="tel:+421911651178">Zavolať</a>
         </div>
       </div>
-      <figure class="klima-hero-art">
-        <img src="images/klima-hero.jpg" alt="Nástenná klimatizácia v svetlej obývačke" width="1280" height="720">
-      </figure>
     </section>
 
-    <section class="block" id="sluzba">
-      <div class="sec-head sec-head-solo">
-        <div>
-          <p class="kicker">Čo pre Vás urobíme</p>
-          <h2>Od návrhu po servis</h2>
+    <section class="klima-band klima-band-ink reveal" id="sluzba">
+      <div class="klima-band-inner">
+        <div class="sec-head sec-head-solo">
+          <div>
+            <p class="kicker">Čo pre Vás urobíme</p>
+            <h2>Od návrhu po servis</h2>
+          </div>
         </div>
-      </div>
-      <div class="klima-split">
-        <div>
-          <p>Klimatizácia má zmysel vtedy, keď sedí k miestnosti, k spôsobu používania a k tomu, kto ju bude obsluhovať. Preto nezačíname značkou, ale priestorom: veľkosť, zasklenie, počet ľudí a či treba len chladiť, alebo aj prikurovať.</p>
-          <ul class="klima-points">
-            <li>obhliadka a návrh podľa bytu, domu, kancelárie alebo HoReCa prevádzky</li>
-            <li>predaj a montáž vnútornej aj vonkajšej jednotky</li>
-            <li>príprava rozvodov pri novostavbe alebo rekonštrukcii</li>
-            <li>uvedenie do prevádzky, zaškolenie a následný servis</li>
-          </ul>
-        </div>
-        <figure>
-          <img src="images/klima-montaz.jpg" alt="Technik montuje nástennú klimatizáciu" width="1152" height="864" loading="lazy">
-        </figure>
-      </div>
-    </section>
-
-    <section class="block" id="vyhody">
-      <div class="sec-head sec-head-solo">
-        <div>
-          <p class="kicker">Na čo sa môžete spoľahnúť</p>
-          <h2>Viac ako studený vzduch</h2>
-        </div>
-      </div>
-      <div class="klima-cards">
-        <article>
-          <h3>Chladenie aj kúrenie</h3>
-          <p>V lete ochladí, v prechodnom období vie prikúriť. Jedno zariadenie pokryje viac sezón, ak je správne zvolené.</p>
-        </article>
-        <article>
-          <h3>Tichší a čistejší chod</h3>
-          <p>Moderné jednotky pracujú pokojnejšie a filtre zachytávajú prach aj peľ. Podmienkou je pravidelné čistenie.</p>
-        </article>
-        <article>
-          <h3>Diskrétny vzhľad</h3>
-          <p>Vnútorná jednotka nemá pôsobiť ako technická krabica. Vyberáme tvar a umiestnenie tak, aby sadli do interiéru.</p>
-        </article>
-        <article>
-          <h3>Jednoduchá obsluha</h3>
-          <p>Po montáži ukážeme ovládanie, údržbu filtra a ako kúriť či chladiť bez zbytočnej spotreby.</p>
-        </article>
-        <article>
-          <h3>Pripravené na ovládanie</h3>
-          <p>Pri mnohých modeloch ide nastaviť režim z diaľkového ovládača aj z mobilu, podľa výbavy konkrétneho zariadenia.</p>
-        </article>
-        <article>
-          <h3>Poradíme aj neskôr</h3>
-          <p>Ak neviete, aký výkon alebo typ zvoliť, stačí opísať priestor. Vysvetlíme možnosti pokojne a bez nátlaku.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="block" id="montaz">
-      <div class="sec-head sec-head-solo">
-        <div>
-          <p class="kicker">Ako prebieha spolupráca</p>
-          <h2>Montáž a príprava</h2>
-        </div>
-      </div>
-      <div class="klima-steps">
-        <article>
-          <span>01</span>
-          <h3>Dopyt a priestor</h3>
-          <p>Napíšete alebo zavoláte, kde má klíma fungovať. Podľa toho navrhneme ďalší krok — obhliadku alebo predbežné odporúčanie.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Návrh bez cenníka na webe</h3>
-          <p>Cenu ovplyvňuje počet jednotiek, výkon, dĺžka trasy a spôsob montáže. Preto ju pripravíme až po zadaní, nie ako pevnú sumu na stránke.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>Montáž a upratanie</h3>
-          <p>Osadíme jednotky, prepojíme rozvody, skontrolujeme chod a po sebe upraceme. Vy sa venujete prevádzke, nie neporiadku.</p>
-        </article>
-        <article>
-          <span>04</span>
-          <h3>Zaškolenie a servis</h3>
-          <p>Ukážeme, ako zariadenie používať a kedy čistiť filter. Neskôr vieme prísť na údržbu alebo opravu.</p>
-        </article>
-      </div>
-      <div class="klima-split klima-split-rev">
-        <figure>
-          <img src="images/klima-vonku.jpg" alt="Vonkajšia jednotka klimatizácie na fasáde" width="1152" height="864" loading="lazy">
-        </figure>
-        <div>
-          <h3>Príprava pri stavbe</h3>
-          <p>Ak ste ešte v rekonštrukcii alebo vo výstavbe, vieme pripraviť trasy a prestupy skôr, ako budú steny hotové. Neskoršia montáž je potom čistejšia a kratšia.</p>
-          <figure class="klima-inline">
-            <img src="images/klima-horeca.jpg" alt="Klimatizovaný interiér reštaurácie" width="1152" height="864" loading="lazy">
+        <div class="klima-split">
+          <div>
+            <p>Klimatizácia má zmysel vtedy, keď sedí k miestnosti, k spôsobu používania a k tomu, kto ju bude obsluhovať. Preto začíname priestorom: veľkosť, zasklenie, počet ľudí a či treba len chladiť, alebo aj prikurovať.</p>
+            <ul class="klima-points">
+              <li>obhliadka a návrh podľa bytu, domu, kancelárie alebo HoReCa prevádzky</li>
+              <li>predaj a montáž vnútornej aj vonkajšej jednotky</li>
+              <li>príprava rozvodov pri novostavbe alebo rekonštrukcii</li>
+              <li>uvedenie do prevádzky, zaškolenie a následný servis</li>
+            </ul>
+          </div>
+          <figure class="klima-photo">
+            <img src="images/klima-montaz.jpg" alt="Technik montuje vonkajšiu jednotku klimatizácie" width="1152" height="864" loading="lazy">
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="block" id="otazky">
-      <div class="sec-head sec-head-solo">
-        <div>
-          <p class="kicker">Časté otázky</p>
-          <h2>Predtým, než sa ozvete</h2>
+    <section class="klima-band klima-band-red reveal" id="vyhody">
+      <div class="klima-band-inner">
+        <div class="sec-head sec-head-solo">
+          <div>
+            <p class="kicker">Na čo sa môžete spoľahnúť</p>
+            <h2>Viac ako studený vzduch</h2>
+          </div>
         </div>
-      </div>
-      <div class="klima-faq">
-        <details open>
-          <summary>Ako zistím, aká klíma sa hodí ku mne?</summary>
-          <p>Stačí napísať typ priestoru, približnú veľkosť a či potrebujete chladiť, kúriť, alebo oboje. Podľa toho odporučíme ďalší postup.</p>
-        </details>
-        <details>
-          <summary>Dá sa klimatizáciou kúriť?</summary>
-          <p>Áno. Pri správne zvolenom zariadení je kúrenie v prechodnom období praktické. Vhodnosť vždy posúdime podľa objektu, nie podľa všeobecného sľubu.</p>
-        </details>
-        <details>
-          <summary>Nie je klimatizácia hlučná alebo nepríjemná?</summary>
-          <p>Pri dobrom umiestnení a čistom filtri je chod pokojný. Nepríjemný prievan väčšinou vzniká zo zlého nastavenia alebo zaneseného filtra — to pri zaškolení prejdeme.</p>
-        </details>
-        <details>
-          <summary>Prečo na stránke nie sú ceny?</summary>
-          <p>Každá montáž je iná. Pevná suma na webe by klamala. Po dopyte pripravíme ponuku podľa skutočného rozsahu prác.</p>
-        </details>
+        <p class="klima-hint">Kliknite na kartu — ukáže sa viac.</p>
+        <div class="klima-cards">
+          <button class="klima-card" type="button" aria-expanded="false">
+            <span class="klima-card-no">01</span>
+            <h3>Chladenie aj kúrenie</h3>
+            <p>V lete ochladí, v prechodnom období vie prikúriť.</p>
+            <span class="klima-card-more">Jedno zariadenie pokryje viac sezón, ak je správne zvolené k priestoru a k tomu, ako ho budete používať.</span>
+          </button>
+          <button class="klima-card" type="button" aria-expanded="false">
+            <span class="klima-card-no">02</span>
+            <h3>Tichší a čistejší chod</h3>
+            <p>Moderné jednotky pracujú pokojnejšie a filtre zachytávajú prach aj peľ.</p>
+            <span class="klima-card-more">Podmienkou je pravidelné čistenie filtra. Pri zaškolení ukážeme, kedy a ako na to.</span>
+          </button>
+          <button class="klima-card" type="button" aria-expanded="false">
+            <span class="klima-card-no">03</span>
+            <h3>Diskrétny vzhľad</h3>
+            <p>Vnútorná jednotka nemá pôsobiť ako technická krabica.</p>
+            <span class="klima-card-more">Vyberáme tvar a umiestnenie tak, aby sadli do interiéru bytu, kancelárie aj reštaurácie.</span>
+          </button>
+          <button class="klima-card" type="button" aria-expanded="false">
+            <span class="klima-card-no">04</span>
+            <h3>Jednoduchá obsluha</h3>
+            <p>Po montáži ukážeme ovládanie a údržbu.</p>
+            <span class="klima-card-more">Vysvetlíme, ako chladiť či kúriť bez zbytočnej spotreby a ako spoznať, že filter treba vyčistiť.</span>
+          </button>
+          <button class="klima-card" type="button" aria-expanded="false">
+            <span class="klima-card-no">05</span>
+            <h3>Ovládanie podľa modelu</h3>
+            <p>Pri mnohých zariadeniach ide režim nastaviť aj z mobilu.</p>
+            <span class="klima-card-more">Záleží od výbavy konkrétneho modelu. Pri návrhu povieme, čo daná jednotka vie.</span>
+          </button>
+          <button class="klima-card" type="button" aria-expanded="false">
+            <span class="klima-card-no">06</span>
+            <h3>Poradíme aj neskôr</h3>
+            <p>Ak neviete, aký typ zvoliť, stačí opísať priestor.</p>
+            <span class="klima-card-more">Vysvetlíme možnosti pokojne a bez nátlaku. Najprv priestor, potom zariadenie.</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <section class="block kontakt" id="dopyt">
-      <div class="sec-head sec-head-solo">
-        <div>
-          <p class="kicker">Ozvite sa</p>
-          <h2>Dopyt na klimatizáciu</h2>
+    <section class="klima-band reveal" id="montaz">
+      <div class="klima-band-inner">
+        <div class="sec-head sec-head-solo">
+          <div>
+            <p class="kicker">Ako prebieha spolupráca</p>
+            <h2>Montáž a príprava</h2>
+          </div>
+        </div>
+        <div class="klima-steps">
+          <article>
+            <span>01</span>
+            <h3>Dopyt a priestor</h3>
+            <p>Napíšete alebo zavoláte, kde má klíma fungovať. Podľa toho navrhneme obhliadku alebo predbežné odporúčanie.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Návrh na mieru</h3>
+            <p>Podľa počtu miestností, výkonu a trasy montáže pripravíme konkrétne riešenie pre Váš priestor.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Montáž a upratanie</h3>
+            <p>Osadíme jednotky, prepojíme rozvody, skontrolujeme chod a po sebe upraceme.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Zaškolenie a servis</h3>
+            <p>Ukážeme, ako zariadenie používať a kedy čistiť filter. Neskôr vieme prísť na údržbu alebo opravu.</p>
+          </article>
+        </div>
+        <div class="klima-gallery">
+          <figure>
+            <img src="images/klima-detail.jpg" alt="Nástenná klimatizácia s prúdom chladného vzduchu" width="1152" height="864" loading="lazy">
+          </figure>
+          <figure>
+            <img src="images/klima-horeca.jpg" alt="Klimatizovaná reštaurácia večer" width="1152" height="864" loading="lazy">
+          </figure>
+        </div>
+        <div class="klima-note">
+          <h3>Príprava pri stavbe</h3>
+          <p>Ak ste ešte v rekonštrukcii alebo vo výstavbe, vieme pripraviť trasy a prestupy skôr, ako budú steny hotové. Neskoršia montáž je potom čistejšia a kratšia.</p>
         </div>
       </div>
-      <ul class="reach">
-        <li><a href="tel:+421911651178"><span>Telefón</span>+421 911 651 178</a></li>
-        <li><a href="tel:+421905651178"><span>Telefón</span>+421 905 651 178</a></li>
-        <li><a href="mailto:roko@roko-tt.sk"><span>E-mail</span>roko@roko-tt.sk</a></li>
-      </ul>
-      <p class="klima-back"><a href="index.html#ponuka">← Späť na ponuku ROKO</a></p>
+    </section>
+
+    <section class="klima-band klima-band-cream reveal" id="otazky">
+      <div class="klima-band-inner">
+        <div class="sec-head sec-head-solo">
+          <div>
+            <p class="kicker">Časté otázky</p>
+            <h2>Predtým, než sa ozvete</h2>
+          </div>
+        </div>
+        <div class="klima-faq">
+          <details open>
+            <summary>Ako zistím, aká klíma sa hodí ku mne?</summary>
+            <p>Stačí napísať typ priestoru, približnú veľkosť a či potrebujete chladiť, kúriť, alebo oboje. Podľa toho odporučíme ďalší postup.</p>
+          </details>
+          <details>
+            <summary>Dá sa klimatizáciou kúriť?</summary>
+            <p>Áno. Pri správne zvolenom zariadení je kúrenie v prechodnom období praktické. Vhodnosť vždy posúdime podľa objektu.</p>
+          </details>
+          <details>
+            <summary>Nie je klimatizácia hlučná alebo nepríjemná?</summary>
+            <p>Pri dobrom umiestnení a čistom filtri je chod pokojný. Nepríjemný prievan väčšinou vzniká zo zlého nastavenia alebo zaneseného filtra — to pri zaškolení prejdeme.</p>
+          </details>
+          <details>
+            <summary>Ako často treba čistiť filter?</summary>
+            <p>Záleží od prašnosti priestoru a od toho, ako často klíma beží. Pri odovzdaní ukážeme, ako filter vybrať a kedy ho skontrolovať.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="klima-band klima-band-ink" id="dopyt">
+      <div class="klima-band-inner">
+        <div class="sec-head sec-head-solo">
+          <div>
+            <p class="kicker">Ozvite sa</p>
+            <h2>Dopyt na klimatizáciu</h2>
+          </div>
+        </div>
+        <ul class="reach">
+          <li><a href="tel:+421911651178"><span>Telefón</span>+421 911 651 178</a></li>
+          <li><a href="tel:+421905651178"><span>Telefón</span>+421 905 651 178</a></li>
+          <li><a href="mailto:roko@roko-tt.sk"><span>E-mail</span>roko@roko-tt.sk</a></li>
+        </ul>
+        <p class="klima-back"><a href="index.html#ponuka">← Späť na ponuku ROKO</a></p>
+      </div>
     </section>
   </main>
 
@@ -229,6 +257,6 @@
     <p>Údaje uchovávame najviac 3 roky. Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a námietku. Žiadosť pošlite na <a href="mailto:roko@roko-tt.sk">roko@roko-tt.sk</a>. Sťažnosť môžete podať aj Úradu na ochranu osobných údajov Slovenskej republiky.</p>
   </dialog>
 
-  <script src="js/klima.js?v=1"></script>
+  <script src="js/klima.js?v=2"></script>
 </body>
 </html>
