@@ -2273,7 +2273,7 @@ h2 {
 }
 
 .klima-service h2 {
-  max-width: 11ch;
+  max-width: 12ch;
 }
 
 .klima-service-lead {
@@ -2294,21 +2294,7 @@ h2 {
 }
 
 .klima-service-list::before {
-  content: "";
-  position: absolute;
-  left: 1.08rem;
-  top: 1.1rem;
-  bottom: 1.1rem;
-  width: 1px;
-  background: linear-gradient(180deg, var(--red) 0%, rgba(166, 132, 72, 0.85) 100%);
-  transform: scaleY(0);
-  transform-origin: top center;
-  transition: transform 1.5s ease;
-}
-
-.klima-service-list.is-ready::before,
-.klima-service-list.is-static::before {
-  transform: scaleY(1);
+  content: none;
 }
 
 .klima-service-list li {
@@ -2335,20 +2321,25 @@ h2 {
 .klima-service-list span {
   position: relative;
   z-index: 1;
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2.35rem;
+  height: 2.35rem;
   display: grid;
   place-items: center;
-  border-radius: 999px;
-  background: #f7f1e6;
-  border: 1px solid rgba(157, 28, 43, 0.42);
-  box-shadow: 0 0 0 4px #f7f1e6;
-  font-family: var(--serif);
-  font-size: 0.78rem;
-  line-height: 1;
+  border-radius: 0.75rem;
+  background: rgba(157, 28, 43, 0.08);
+  border: 1px solid rgba(157, 28, 43, 0.18);
   color: var(--red);
-  letter-spacing: 0.04em;
-  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.klima-service-list span svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2364,7 +2355,6 @@ h2 {
     background: var(--red);
     border-color: var(--red);
     color: #f7f1e6;
-    box-shadow: 0 0 0 4px #f7f1e6, 0 6px 14px rgba(157, 28, 43, 0.22);
   }
 }
 
@@ -2378,7 +2368,6 @@ h2 {
   background: var(--red);
   border-color: var(--red);
   color: #f7f1e6;
-  box-shadow: 0 0 0 4px #f7f1e6, 0 6px 14px rgba(157, 28, 43, 0.22);
 }
 
 .klima-service-list strong {
@@ -2410,7 +2399,7 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 46%;
 }
 
 .klima-photo.klima-service-photo:hover img {
@@ -3140,7 +3129,7 @@ h2 {
   }
   .klima-service-photo img {
     position: absolute;
-    object-position: 50% 46%;
+    object-position: 50% 48%;
   }
 }
 
