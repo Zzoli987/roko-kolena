@@ -3546,30 +3546,40 @@ h2 {
   .klima-page .klima-hero {
     scroll-margin-top: calc(var(--nav) + 0.5rem);
   }
-  .klima-hero { align-items: start; min-height: min(90svh, 41rem); }
+  .klima-hero { align-items: start; min-height: min(90svh, 41rem); background: #140e0b; }
   .klima-hero-copy { padding: 1rem 5vw 5rem; max-width: 13.2rem; }
   .klima-hero h1 { font-size: 1.42rem; }
   .klima-hero .lede { max-width: 12.6rem; font-size: 0.84rem; min-height: 6.4em; }
   .klima-hero-actions { flex-direction: column; align-items: flex-start; margin-top: 0.7rem; }
+  .klima-hero-media {
+    inset: auto 0 0 0;
+    top: auto;
+    height: 52%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 100%);
+  }
   .klima-hero-media img {
     height: 100%;
     top: 0;
-    object-position: 70% 78%;
+    bottom: 0;
+    object-position: 60% 58%;
   }
   .klima-hero-media img[data-season-img="zima"] {
     height: 100%;
     top: 0;
-    object-position: 56% 50%;
+    bottom: 0;
+    object-position: 52% 64%;
   }
+  .klima-season { bottom: 0.65rem; }
   .klima-hero::after {
     background:
-      linear-gradient(90deg, rgba(18, 12, 10, 0.78) 0%, rgba(18, 12, 10, 0.42) 34%, rgba(18, 12, 10, 0.08) 62%, rgba(18, 12, 10, 0.12) 100%),
-      linear-gradient(180deg, rgba(18, 12, 10, 0.28), rgba(18, 12, 10, 0.08) 40%, rgba(18, 12, 10, 0.22));
+      linear-gradient(180deg, rgba(20, 14, 11, 0.18) 0%, rgba(20, 14, 11, 0.02) 42%, rgba(20, 14, 11, 0.08) 70%, rgba(20, 14, 11, 0.34) 100%),
+      linear-gradient(90deg, rgba(20, 14, 11, 0.28) 0%, rgba(20, 14, 11, 0.06) 46%, rgba(20, 14, 11, 0.02) 100%);
   }
   .klima-hero[data-season="zima"]::after {
     background:
-      linear-gradient(90deg, rgba(42, 18, 12, 0.8) 0%, rgba(42, 18, 12, 0.44) 34%, rgba(42, 18, 12, 0.08) 62%, rgba(42, 18, 12, 0.14) 100%),
-      linear-gradient(180deg, rgba(42, 18, 12, 0.3), rgba(42, 18, 12, 0.08) 40%, rgba(42, 18, 12, 0.24));
+      linear-gradient(180deg, rgba(28, 14, 10, 0.2) 0%, rgba(28, 14, 10, 0.02) 42%, rgba(28, 14, 10, 0.1) 70%, rgba(28, 14, 10, 0.36) 100%),
+      linear-gradient(90deg, rgba(28, 14, 10, 0.3) 0%, rgba(28, 14, 10, 0.06) 46%, rgba(28, 14, 10, 0.02) 100%);
   }
   .klima-service-photo {
     min-height: 0;
