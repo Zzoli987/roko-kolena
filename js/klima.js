@@ -149,6 +149,125 @@
     });
   }
 
+  var flow = document.getElementById("klima-flow");
+  if (flow) {
+    var flowTabs = Array.prototype.slice.call(flow.querySelectorAll('[role="tab"]'));
+    var flowImgs = Array.prototype.slice.call(flow.querySelectorAll("[data-flow-img]"));
+    var flowPanel = document.getElementById("flow-panel");
+    var flowKicker = document.getElementById("flow-kicker");
+    var flowTitle = document.getElementById("flow-title");
+    var flowText = document.getElementById("flow-text");
+    var flowCopy = [
+      ["01", "Dopyt a priestor", "Napíšete alebo zavoláte, kde má klíma fungovať. Podľa toho navrhneme obhliadku alebo predbežné odporúčanie."],
+      ["02", "Návrh na mieru", "Podľa počtu miestností, výkonu a trasy montáže pripravíme konkrétne riešenie pre Váš priestor."],
+      ["03", "Montáž a upratanie", "Osadíme jednotky, prepojíme rozvody, skontrolujeme chod a po sebe upraceme."],
+      ["04", "Zaškolenie a servis", "Ukážeme, ako zariadenie používať a kedy čistiť filter. Neskôr vieme prísť na údržbu alebo opravu."]
+    ];
+    var flowIndex = 0;
+    var flowTimers = [];
+    var flowTouched = false;
+
+    function clearFlowTimers() {
+      flowTimers.forEach(function (id) { window.clearTimeout(id); });
+      flowTimers = [];
+    }
+
+    function setFlow(index, focusTab) {
+      flowIndex = index;
+      flowTabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+      });
+      flowImgs.forEach(function (img) {
+        img.classList.toggle("is-on", img.getAttribute("data-flow-img") === String(index));
+      });
+      var copy = flowCopy[index];
+      if (flowKicker) flowKicker.textContent = copy[0];
+      if (flowTitle) flowTitle.textContent = copy[1];
+      if (flowText) flowText.textContent = copy[2];
+      if (flowPanel) flowPanel.setAttribute("aria-labelledby", flowTabs[index].id);
+      flow.style.setProperty("--flow-scale", String(index / Math.max(1, flowTabs.length - 1)));
+      if (focusTab) flowTabs[index].focus();
+    }
+
+    function revealFlowTabs() {
+      flowTabs.forEach(function (tab) { tab.classList.add("is-in"); });
+    }
+
+    function stopFlowTour() {
+      flowTouched = true;
+      clearFlowTimers();
+      revealFlowTabs();
+    }
+
+    flowTabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        stopFlowTour();
+        setFlow(index, false);
+        if (window.matchMedia("(max-width: 980px)").matches && flowPanel) {
+          flowPanel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        }
+      });
+      tab.addEventListener("mouseenter", function () {
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        stopFlowTour();
+        setFlow(index, false);
+      });
+      tab.addEventListener("keydown", function (event) {
+        var next = index;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % flowTabs.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + flowTabs.length) % flowTabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = flowTabs.length - 1;
+        else return;
+        event.preventDefault();
+        stopFlowTour();
+        setFlow(next, true);
+      });
+    });
+
+    function showFlow() {
+      flow.classList.add("is-static", "is-ready");
+      flowTabs.forEach(function (tab) { tab.classList.add("is-in"); });
+      setFlow(0, false);
+    }
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      showFlow();
+    } else {
+      flow.classList.add("is-armed");
+      var flowWatch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          flowWatch.disconnect();
+          flow.classList.add("is-ready");
+          flowTabs.forEach(function (tab, index) {
+            flowTimers.push(window.setTimeout(function () {
+              if (flowTouched) return;
+              tab.classList.add("is-in");
+              setFlow(index, false);
+            }, 180 + index * 700));
+          });
+          flowTimers.push(window.setTimeout(function () {
+            if (!flowTouched) setFlow(0, false);
+          }, 180 + flowTabs.length * 700 + 500));
+        });
+      }, { threshold: 0.35 });
+      flowWatch.observe(flow);
+    }
+  }
+
+  var prepToggle = document.querySelector(".klima-prep-toggle");
+  var prepBody = document.getElementById("klima-prep-body");
+  if (prepToggle && prepBody) {
+    prepToggle.addEventListener("click", function () {
+      var open = prepToggle.getAttribute("aria-expanded") === "true";
+      prepToggle.setAttribute("aria-expanded", open ? "false" : "true");
+      prepBody.hidden = open;
+    });
+  }
+
   var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   if (reduce || !("IntersectionObserver" in window)) {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
