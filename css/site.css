@@ -3154,7 +3154,7 @@ h2 {
 
 .klima-prep-body {
   display: grid;
-  grid-template-columns: 15.5rem minmax(0, 1fr);
+  grid-template-columns: 20rem minmax(0, 1fr);
   gap: 1rem 1.2rem;
   align-items: center;
   padding: 0 1.2rem 1.2rem;
@@ -3167,7 +3167,7 @@ h2 {
   overflow: hidden;
   border-radius: 0.85rem;
   aspect-ratio: 4 / 3;
-  width: 15.5rem;
+  width: 20rem;
   max-width: 100%;
 }
 
@@ -3457,7 +3457,7 @@ h2 {
   }
 
   .klima-prep-body figure {
-    width: 13.5rem;
+    width: 17rem;
   }
 
   .klima-map-stops {
