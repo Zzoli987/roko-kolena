@@ -1885,31 +1885,6 @@ h2 {
   .finale { opacity: 1; }
 }
 
-.klima-page .brand { margin-right: 0.7rem; }
-
-.klima-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.15rem;
-  height: 2.15rem;
-  margin-right: auto;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 1.45rem;
-  line-height: 1;
-  background: var(--sheet);
-}
-
-.klima-close:hover,
-.klima-close:focus-visible {
-  border-color: var(--red);
-  color: var(--red);
-  outline: none;
-}
-
 .klima-subnav {
   position: sticky;
   top: var(--nav);
@@ -1917,9 +1892,10 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
+  align-items: center;
   gap: 0.35rem 1rem;
   padding: 0.7rem 4vw;
-  background: rgba(243, 239, 230, 0.94);
+  background: rgba(243, 239, 230, 0.98);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1935,7 +1911,29 @@ h2 {
   color: var(--red);
 }
 
+.klima-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+  padding: 0.32rem 0.75rem;
+  border: 1px solid rgba(157, 28, 43, 0.35);
+  border-radius: 999px;
+  color: var(--red) !important;
+  font-weight: 500;
+}
+
+.klima-home:hover {
+  background: var(--red);
+  color: var(--sheet) !important;
+}
+
 .klima-page { background: #efe6d6; }
+
+.klima-page .klima-band,
+.klima-page .klima-hero {
+  scroll-margin-top: 7.6rem;
+}
 
 .klima-hero {
   position: relative;
@@ -2300,14 +2298,11 @@ h2 {
 }
 
 @media (max-width: 720px) {
-  .klima-page .nav-toggle { margin-left: 0.45rem; }
   .klima-subnav { justify-content: flex-end; }
-  .klima-close {
-    width: 2.35rem;
-    height: 2.35rem;
-    margin-left: auto;
-    margin-right: 0;
-    font-size: 1.4rem;
+  .klima-home { margin-left: 0; }
+  .klima-page .klima-band,
+  .klima-page .klima-hero {
+    scroll-margin-top: 9.6rem;
   }
 }
 
