@@ -2498,7 +2498,7 @@ h2 {
   z-index: 3;
 }
 
-.klima-service-list span {
+.klima-service-list li > span:first-child {
   position: relative;
   z-index: 3;
   width: 2.35rem;
@@ -2512,7 +2512,7 @@ h2 {
   transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
-.klima-service-list span svg {
+.klima-service-list li > span:first-child svg {
   width: 1.15rem;
   height: 1.15rem;
   fill: none;
@@ -2530,8 +2530,8 @@ h2 {
     box-shadow: 0 12px 24px rgba(28, 25, 22, 0.1);
   }
 
-  .klima-service-list li.is-in:hover span,
-  .klima-service-list.is-static li:hover span {
+  .klima-service-list li.is-in:hover > span:first-child,
+  .klima-service-list.is-static li:hover > span:first-child {
     background: var(--red);
     border-color: var(--red);
     color: #f7f1e6;
@@ -2544,7 +2544,7 @@ h2 {
   box-shadow: 0 12px 24px rgba(28, 25, 22, 0.1);
 }
 
-.klima-service-list li.is-hot span {
+.klima-service-list li.is-hot > span:first-child {
   background: var(--red);
   border-color: var(--red);
   color: #f7f1e6;
