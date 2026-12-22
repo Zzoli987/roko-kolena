@@ -2881,8 +2881,6 @@ h2 {
   transform: scale(1);
 }
 
-.klima-flow-photo img[data-flow-img="2"] { object-position: 50% 42%; }
-
 .klima-flow-copy {
   padding: 1.15rem 1.25rem 1.3rem;
 }
