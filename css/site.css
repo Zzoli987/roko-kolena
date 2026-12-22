@@ -2262,38 +2262,43 @@ h2 {
 }
 
 .klima-service {
-  display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  gap: 1.8rem 2.4rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 0.2rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .klima-service-copy {
   display: flex;
   flex-direction: column;
+  align-items: center;
   min-width: 0;
-  padding: 0.1rem 0 0.15rem;
+  padding: 0.1rem 0 0;
 }
 
 .klima-service h2 {
-  max-width: 12ch;
+  max-width: none;
 }
 
 .klima-service-lead {
-  margin: 1rem 0 0;
-  max-width: 34rem;
+  margin: 0.85rem 0 0;
+  max-width: 36rem;
   color: var(--soft);
 }
 
 .klima-service-list {
   position: relative;
   list-style: none;
-  flex: 1;
-  margin: 1.35rem 0 0;
+  width: 100%;
+  margin: 0.4rem 0 0;
   padding: 0;
   display: grid;
-  align-content: space-between;
-  gap: 0.35rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem 0.9rem;
+  text-align: left;
 }
 
 .klima-service-list::before {
@@ -2305,9 +2310,10 @@ h2 {
   grid-template-columns: 2.2rem 1fr;
   gap: 0.9rem;
   align-items: start;
-  padding: 0.5rem 0.7rem 0.85rem 0.35rem;
-  margin-left: -0.35rem;
-  border-radius: 0.85rem;
+  padding: 0.85rem 0.95rem 0.9rem 0.8rem;
+  margin-left: 0;
+  border-radius: 0.95rem;
+  background: rgba(255, 252, 247, 0.62);
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.45s ease, transform 0.45s ease, background 0.22s ease, box-shadow 0.22s ease;
@@ -2319,7 +2325,7 @@ h2 {
   transform: none;
 }
 
-.klima-service-list li:last-child { padding-bottom: 0.35rem; }
+.klima-service-list li:last-child { padding-bottom: 0.9rem; }
 
 .klima-service-list span {
   position: relative;
@@ -2391,7 +2397,8 @@ h2 {
 
 .klima-service-photo {
   position: relative;
-  margin: 0;
+  margin: 0.4rem 0 0.2rem;
+  width: min(46rem, 100%);
   min-height: 0;
   align-self: center;
   overflow: visible;
@@ -3270,11 +3277,12 @@ h2 {
   .klima-hero-actions { margin-top: 0.9rem; flex-direction: column; align-items: flex-start; }
   .klima-hero-media img { object-position: 38% 20%; }
   .klima-hero-media img[data-season-img="zima"] { object-position: 48% 4%; }
-  .klima-ask,
-  .klima-service { grid-template-columns: 1fr; }
+  .klima-ask { grid-template-columns: 1fr; }
+  .klima-service-list { grid-template-columns: 1fr; }
   .klima-form-row { grid-template-columns: 1fr; }
   .klima-form .send { width: calc(100% - 3.8rem); }
   .klima-service h2 { max-width: none; }
+  .klima-service-photo { width: min(34rem, 100%); }
   .klima-service-photo {
     min-height: 0;
   }
