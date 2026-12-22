@@ -392,7 +392,7 @@
         service.classList.add("is-thawing");
         thawTimer = window.setTimeout(function () {
           service.classList.remove("is-thawing");
-        }, reduce ? 0 : 900);
+        }, reduce ? 0 : 1100);
       }
     });
   }
