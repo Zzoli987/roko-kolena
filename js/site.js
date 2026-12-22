@@ -233,24 +233,27 @@
   }
 
   function playStride() {
-    if (playing) return narrow.matches ? 3 : 2;
-    return narrow.matches ? 2 : 1;
+    if (playing) return phone.matches ? 2 : (narrow.matches ? 3 : 2);
+    return phone.matches ? 1 : (narrow.matches ? 2 : 1);
   }
 
   function plan(index) {
     target = index;
     var stride = playStride();
     var behindN = playing ? 3 : 5;
-    var aheadN = playing ? (narrow.matches ? 16 : 24) : (narrow.matches ? 5 : 8);
+    var aheadN = playing ? (narrow.matches ? 16 : 24) : (phone.matches ? 10 : (narrow.matches ? 5 : 8));
     var keys = {};
     var from = Math.max(0, index - behindN * stride);
     var to = Math.min(COUNT - 1, index + aheadN * stride);
     for (var i = from; i <= to; i += stride) want(i);
     want(index);
-    if (!playing && !narrow.matches) {
-      for (var k = 0; k < COUNT; k += 18) {
-        keys[k] = true;
-        want(k);
+    if (!playing) {
+      var keyStep = phone.matches ? 12 : (narrow.matches ? 18 : 18);
+      if (!narrow.matches || phone.matches) {
+        for (var k = 0; k < COUNT; k += keyStep) {
+          keys[k] = true;
+          want(k);
+        }
       }
       keys[0] = true;
       keys[COUNT - 1] = true;
@@ -262,10 +265,10 @@
     drawNearest();
   }
 
-  if (pour && !reduce && !phone.matches) {
+  if (pour && !reduce) {
     ctx = pour.getContext("2d", { alpha: false });
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
+    ctx.imageSmoothingEnabled = !phone.matches;
+    ctx.imageSmoothingQuality = phone.matches ? "low" : "high";
     resizePour();
     plan(0);
     window.addEventListener("resize", resizePour);
@@ -338,10 +341,6 @@
       actions.style.pointerEvents = shown < 0.05 ? "none" : "auto";
     }
     showStory(p);
-    if (phone.matches) {
-      syncFilm(p);
-      return;
-    }
     if (!pour || reduce || !ctx) return;
     var stride = playStride();
     var slots = Math.floor((COUNT - 1) / stride);
@@ -349,12 +348,17 @@
     if (index !== target) plan(index);
   }
 
+  var tapRaf = 0;
   function tapFromScroll() {
-    if (!run || reduce) return;
-    var total = run.offsetHeight - window.innerHeight;
-    if (total <= 0) return;
-    var passed = Math.min(Math.max(-run.getBoundingClientRect().top, 0), total);
-    applyTap(passed / total);
+    if (tapRaf) return;
+    tapRaf = requestAnimationFrame(function () {
+      tapRaf = 0;
+      if (!run || reduce) return;
+      var total = run.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      var passed = Math.min(Math.max(-run.getBoundingClientRect().top, 0), total);
+      applyTap(passed / total);
+    });
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -425,10 +429,6 @@
       if (next) next.scrollIntoView();
       return;
     }
-    if (phone.matches && film) {
-      playFilm();
-      return;
-    }
     var total = run.offsetHeight - window.innerHeight;
     var startY = window.scrollY;
     var endY = run.offsetTop + Math.max(total, 0);
@@ -474,24 +474,6 @@
     document.documentElement.style.scrollBehavior = "auto";
     window.scrollTo(0, endOfTap());
     document.documentElement.style.scrollBehavior = "";
-    if (phone.matches && film) {
-      film.classList.add("is-on");
-      if (!film.getAttribute("src")) film.src = "pour-mobile.mp4?v=2";
-      var jumpEnd = function () {
-        if (film.duration) {
-          try { film.currentTime = Math.max(0, film.duration - 0.04); } catch (err) {}
-        }
-      };
-      if (film.readyState >= 1) jumpEnd();
-      else film.addEventListener("loadedmetadata", jumpEnd, { once: true });
-    }
-  }
-
-  if (phone.matches && film) {
-    film.muted = true;
-    film.playsInline = true;
-    film.preload = "auto";
-    film.src = "pour-mobile.mp4?v=2";
   }
 
   if (play) play.addEventListener("click", playTap);
