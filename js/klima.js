@@ -77,9 +77,25 @@
     if (lede && seasonCopy[id]) lede.textContent = seasonCopy[id];
   }
 
+  var seasonTimer = null;
+
+  function startSeasonTimer() {
+    if (reduce || seasonBtns.length < 2) return;
+    window.clearInterval(seasonTimer);
+    seasonTimer = window.setInterval(function () {
+      var current = hero ? hero.getAttribute("data-season") : "leto";
+      setSeason(current === "leto" ? "zima" : "leto");
+    }, 5000);
+  }
+
   seasonBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () { setSeason(btn.getAttribute("data-season")); });
+    btn.addEventListener("click", function () {
+      setSeason(btn.getAttribute("data-season"));
+      startSeasonTimer();
+    });
   });
+
+  startSeasonTimer();
 
   Array.prototype.forEach.call(document.querySelectorAll(".klima-card"), function (card) {
     card.addEventListener("click", function () {
