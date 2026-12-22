@@ -73,12 +73,14 @@
   var poster = document.querySelector(".pour-poster");
   var COUNT = 361;
   var bitmaps = new Array(COUNT);
+  var blobs = new Array(COUNT);
   var state = new Array(COUNT);
   var queue = [];
   var inflight = 0;
   var target = 0;
   var painted = -1;
   var ctx = null;
+  var scrollDir = 1;
 
   function frameSrc(i) {
     var n = String(i + 1);
@@ -87,7 +89,7 @@
   }
 
   function pump() {
-    var max = playing ? (narrow.matches ? 4 : 6) : (narrow.matches ? 3 : 4);
+    var max = playing ? (narrow.matches ? 5 : 6) : (phone.matches ? 5 : (narrow.matches ? 4 : 5));
     while (inflight < max && queue.length) {
       var best = 0;
       var bestD = 1e9;
@@ -129,15 +131,44 @@
     pump();
   }
 
+  function fetchBlob(i) {
+    if (blobs[i]) return Promise.resolve(blobs[i]);
+    return fetch(frameSrc(i)).then(function (res) {
+      if (!res.ok) throw new Error("frame");
+      return res.blob();
+    }).then(function (blob) {
+      blobs[i] = blob;
+      return blob;
+    });
+  }
+
+  function warmBlobs() {
+    var order = [];
+    for (var n = 0; n < COUNT; n++) order.push(n);
+    order.sort(function (a, b) { return Math.abs(a - target) - Math.abs(b - target); });
+    var active = 0;
+    function nextBlob() {
+      while (active < 3 && order.length) {
+        var i = order.shift();
+        if (blobs[i]) continue;
+        active++;
+        fetchBlob(i).then(function () {
+          active--;
+          nextBlob();
+        }).catch(function () {
+          active--;
+          nextBlob();
+        });
+      }
+    }
+    nextBlob();
+  }
+
   function loadFrame(i) {
     inflight++;
     state[i] = "loading";
     if (typeof createImageBitmap === "function") {
-      fetch(frameSrc(i))
-        .then(function (res) {
-          if (!res.ok) throw new Error("frame");
-          return res.blob();
-        })
+      fetchBlob(i)
         .then(function (blob) { return createImageBitmap(blob); })
         .then(function (bmp) { storeFrame(i, bmp); })
         .catch(function () {
@@ -210,6 +241,19 @@
       else if (painted >= 0 && painted <= target) draw(painted);
       return;
     }
+    if (painted >= 0) {
+      var step = target >= painted ? 1 : -1;
+      var cursor = painted;
+      var advanced = false;
+      while (cursor !== target) {
+        cursor += step;
+        if (bitmaps[cursor]) {
+          draw(cursor);
+          advanced = true;
+        } else break;
+      }
+      if (advanced || painted >= 0) return;
+    }
     var span = narrow.matches ? 40 : 24;
     for (var d = 1; d <= span; d++) {
       if (draw(target - d)) return;
@@ -240,8 +284,8 @@
   function plan(index) {
     target = index;
     var stride = playStride();
-    var behindN = playing ? 3 : 5;
-    var aheadN = playing ? (narrow.matches ? 16 : 24) : (phone.matches ? 10 : (narrow.matches ? 5 : 8));
+    var behindN = playing ? 4 : (scrollDir < 0 ? 16 : 6);
+    var aheadN = playing ? (narrow.matches ? 18 : 24) : (scrollDir < 0 ? 8 : (phone.matches ? 18 : 12));
     var keys = {};
     var from = Math.max(0, index - behindN * stride);
     var to = Math.min(COUNT - 1, index + aheadN * stride);
@@ -271,6 +315,7 @@
     ctx.imageSmoothingQuality = phone.matches ? "low" : "high";
     resizePour();
     plan(0);
+    warmBlobs();
     window.addEventListener("resize", resizePour);
   }
 
@@ -345,20 +390,35 @@
     var stride = playStride();
     var slots = Math.floor((COUNT - 1) / stride);
     var index = Math.round(clamp01(p) * slots) * stride;
-    if (index !== target) plan(index);
+    if (index !== target || !bitmaps[index]) plan(index);
   }
 
-  var tapRaf = 0;
+  var scrubRaf = 0;
+  var shownP = 0;
+  var lastScrubY = 0;
+  function readTapProgress() {
+    var total = run.offsetHeight - window.innerHeight;
+    if (total <= 0) return 0;
+    var passed = Math.min(Math.max(-run.getBoundingClientRect().top, 0), total);
+    return passed / total;
+  }
+  function scrubLoop() {
+    scrubRaf = 0;
+    if (!run || reduce) return;
+    var y = window.scrollY;
+    if (y !== lastScrubY) scrollDir = y > lastScrubY ? 1 : -1;
+    lastScrubY = y;
+    var targetP = readTapProgress();
+    if (playing || Math.abs(targetP - shownP) > 0.16) shownP = targetP;
+    else shownP += (targetP - shownP) * 0.42;
+    if (Math.abs(targetP - shownP) < 0.0007) shownP = targetP;
+    applyTap(shownP);
+    var rect = run.getBoundingClientRect();
+    var active = rect.bottom > 0 && rect.top < window.innerHeight;
+    if (active || shownP !== targetP) scrubRaf = requestAnimationFrame(scrubLoop);
+  }
   function tapFromScroll() {
-    if (tapRaf) return;
-    tapRaf = requestAnimationFrame(function () {
-      tapRaf = 0;
-      if (!run || reduce) return;
-      var total = run.offsetHeight - window.innerHeight;
-      if (total <= 0) return;
-      var passed = Math.min(Math.max(-run.getBoundingClientRect().top, 0), total);
-      applyTap(passed / total);
-    });
+    if (!scrubRaf) scrubRaf = requestAnimationFrame(scrubLoop);
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
