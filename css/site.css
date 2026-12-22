@@ -2121,6 +2121,10 @@ h2 {
   transform: scale(1);
 }
 
+.klima-hero-media img.klima-hero-shot {
+  display: none;
+}
+
 .klima-hero::after {
   content: "";
   position: absolute;
@@ -3460,8 +3464,8 @@ h2 {
     padding: 0.62rem 1rem;
     font-size: 0.92rem;
   }
-  .klima-hero-media img { object-position: 50% 0%; }
-  .klima-hero-media img[data-season-img="zima"] { object-position: 56% 4%; }
+  .klima-hero-media img { object-position: 84% 0%; }
+  .klima-hero-media img[data-season-img="zima"] { object-position: 78% 0%; }
 }
 
 @media (max-width: 980px) {
@@ -3522,13 +3526,45 @@ h2 {
     border-top: 2px dashed rgba(157, 28, 43, 0.82);
   }
 
-  .klima-hero { min-height: min(72svh, 40rem); }
-  .klima-hero-copy { padding-top: 1.45rem; padding-bottom: 5.4rem; max-width: 14.2rem; }
+  .klima-hero { min-height: min(86svh, 44rem); }
+  .klima-hero-copy { padding-top: 1.2rem; padding-bottom: 5.4rem; max-width: 16.5rem; }
   .klima-hero h1 { font-size: clamp(1.5rem, 2.7vw, 1.75rem); }
-  .klima-hero .lede { min-height: 0; max-width: 13.6rem; font-size: 0.92rem; }
+  .klima-hero .lede { min-height: 0; max-width: 15.6rem; font-size: 0.92rem; }
   .klima-hero-actions { margin-top: 0.9rem; flex-direction: column; align-items: flex-start; }
-  .klima-hero-media img { object-position: 38% 20%; }
-  .klima-hero-media img[data-season-img="zima"] { object-position: 48% 4%; }
+  .klima-hero-media { overflow: hidden; }
+  .klima-hero-media img.klima-hero-bg {
+    object-fit: cover;
+    object-position: 70% 18%;
+    filter: blur(12px) brightness(0.55) saturate(1.05);
+    transform: scale(1.14) !important;
+  }
+  .klima-hero-media img.klima-hero-bg[data-season-img="zima"] { object-position: 58% 16%; }
+  .klima-hero-media img.klima-hero-shot {
+    display: block;
+    filter: none;
+    width: 128%;
+    height: auto;
+    max-width: none;
+    inset: auto 0 0 auto;
+    top: auto;
+    left: auto;
+    right: 0;
+    bottom: 0;
+    object-fit: fill;
+    transform: none !important;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.45) 8%, #000 18%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.45) 8%, #000 18%, #000 100%);
+  }
+  .klima-hero::after {
+    background:
+      linear-gradient(180deg, rgba(18, 12, 10, 0.72) 0%, rgba(18, 12, 10, 0.28) 22%, rgba(18, 12, 10, 0.04) 42%, rgba(18, 12, 10, 0.08) 78%, rgba(18, 12, 10, 0.28) 100%),
+      linear-gradient(90deg, rgba(18, 12, 10, 0.55) 0%, rgba(18, 12, 10, 0.18) 28%, rgba(18, 12, 10, 0) 52%);
+  }
+  .klima-hero[data-season="zima"]::after {
+    background:
+      linear-gradient(180deg, rgba(42, 18, 12, 0.74) 0%, rgba(42, 18, 12, 0.3) 22%, rgba(42, 18, 12, 0.04) 42%, rgba(42, 18, 12, 0.08) 78%, rgba(42, 18, 12, 0.3) 100%),
+      linear-gradient(90deg, rgba(42, 18, 12, 0.58) 0%, rgba(42, 18, 12, 0.2) 28%, rgba(42, 18, 12, 0) 52%);
+  }
   .klima-ask { grid-template-columns: 1fr; }
   .klima-form-row { grid-template-columns: 1fr; }
   .klima-form .send { width: calc(100% - 3.8rem); }
@@ -3551,6 +3587,24 @@ h2 {
     padding: 0.58rem 5vw 5.1rem;
     max-width: none;
   }
+  .klima-hero-media img.klima-hero-bg {
+    object-position: 60% 22%;
+    filter: blur(10px) brightness(0.58) saturate(1.04);
+    transform: scale(1.12) !important;
+  }
+  .klima-hero-media img.klima-hero-bg[data-season-img="zima"] { object-position: 52% 24%; }
+  .klima-hero-media img.klima-hero-shot {
+    width: 176%;
+    left: auto;
+    right: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 6%, #000 15%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 6%, #000 15%, #000 100%);
+  }
+  .klima-hero-media img.klima-hero-shot[data-season-img="zima"] {
+    width: 182%;
+    left: auto;
+    right: 0;
+  }
   .klima-hero .kicker { font-size: 0.7rem; }
   .klima-hero h1 { font-size: 1.4rem; }
   .klima-hero .lede {
@@ -3572,8 +3626,6 @@ h2 {
     padding: 0.5rem 0.88rem;
     font-size: 0.86rem;
   }
-  .klima-hero-media img { object-position: 51% 42%; }
-  .klima-hero-media img[data-season-img="zima"] { object-position: 55% 40%; }
   .klima-season { bottom: 0.55rem; }
   .klima-hero::after {
     background:
@@ -3624,6 +3676,26 @@ h2 {
   }
   .klima-map-stop h3 { font-size: 1.2rem; }
   .klima-map-stop p { font-size: 0.92rem; }
+}
+
+@media (min-width: 861px) and (max-width: 980px) {
+  .klima-hero-media img.klima-hero-bg {
+    object-position: 92% 2%;
+    filter: none;
+    transform: none !important;
+  }
+  .klima-hero-media img.klima-hero-bg[data-season-img="zima"] { object-position: 86% 0%; }
+  .klima-hero-media img.klima-hero-shot { display: none; }
+  .klima-hero::after {
+    background:
+      linear-gradient(90deg, rgba(18, 12, 10, 0.8) 0%, rgba(18, 12, 10, 0.42) 26%, rgba(18, 12, 10, 0.1) 50%, rgba(18, 12, 10, 0.04) 68%, rgba(18, 12, 10, 0.1) 100%),
+      linear-gradient(180deg, rgba(18, 12, 10, 0.08), rgba(18, 12, 10, 0.24));
+  }
+  .klima-hero[data-season="zima"]::after {
+    background:
+      linear-gradient(90deg, rgba(42, 18, 12, 0.82) 0%, rgba(42, 18, 12, 0.44) 26%, rgba(42, 18, 12, 0.1) 50%, rgba(42, 18, 12, 0.04) 68%, rgba(42, 18, 12, 0.1) 100%),
+      linear-gradient(180deg, rgba(42, 18, 12, 0.08), rgba(42, 18, 12, 0.24));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
