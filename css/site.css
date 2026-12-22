@@ -2433,12 +2433,27 @@ h2 {
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
 }
 
-.klima-card-no {
+.klima-card-icon {
   display: block;
-  margin-bottom: 0.45rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-bottom: 0.65rem;
   color: #f0d3a4;
-  letter-spacing: 0.1em;
-  font-size: 0.74rem;
+}
+
+.klima-card-icon-pair {
+  width: 2.7rem;
+}
+
+.klima-card-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .klima-card h3,
