@@ -4,7 +4,9 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var topBtn = document.getElementById("to-top");
   var ring = document.querySelector(".ring-value");
-  var subLinks = Array.prototype.slice.call(document.querySelectorAll(".klima-subnav a"));
+  var subLinks = Array.prototype.slice.call(document.querySelectorAll(".klima-subnav a")).filter(function (a) {
+    return (a.getAttribute("href") || "").charAt(0) === "#";
+  });
   var sections = subLinks
     .map(function (a) { return document.querySelector(a.getAttribute("href")); })
     .filter(Boolean);
