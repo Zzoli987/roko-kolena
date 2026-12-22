@@ -3546,40 +3546,44 @@ h2 {
   .klima-page .klima-hero {
     scroll-margin-top: calc(var(--nav) + 0.5rem);
   }
-  .klima-hero { align-items: start; min-height: min(90svh, 41rem); background: #140e0b; }
-  .klima-hero-copy { padding: 1rem 5vw 5rem; max-width: 13.2rem; }
-  .klima-hero h1 { font-size: 1.42rem; }
-  .klima-hero .lede { max-width: 12.6rem; font-size: 0.84rem; min-height: 6.4em; }
-  .klima-hero-actions { flex-direction: column; align-items: flex-start; margin-top: 0.7rem; }
-  .klima-hero-media {
-    inset: auto 0 0 0;
-    top: auto;
-    height: 52%;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 100%);
+  .klima-hero { align-items: start; min-height: min(90svh, 41rem); }
+  .klima-hero-copy {
+    padding: 0.58rem 5vw 5.1rem;
+    max-width: none;
   }
-  .klima-hero-media img {
-    height: 100%;
-    top: 0;
-    bottom: 0;
-    object-position: 60% 58%;
+  .klima-hero .kicker { font-size: 0.7rem; }
+  .klima-hero h1 { font-size: 1.4rem; }
+  .klima-hero .lede {
+    max-width: 22.4rem;
+    margin-top: 0.3rem;
+    font-size: 0.86rem;
+    line-height: 1.32;
+    min-height: 0;
   }
-  .klima-hero-media img[data-season-img="zima"] {
-    height: 100%;
-    top: 0;
-    bottom: 0;
-    object-position: 52% 64%;
+  .klima-hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+    margin-top: 0.58rem;
   }
-  .klima-season { bottom: 0.65rem; }
+  .klima-cta,
+  .klima-ghost {
+    padding: 0.5rem 0.88rem;
+    font-size: 0.86rem;
+  }
+  .klima-hero-media img { object-position: 51% 42%; }
+  .klima-hero-media img[data-season-img="zima"] { object-position: 55% 40%; }
+  .klima-season { bottom: 0.55rem; }
   .klima-hero::after {
     background:
-      linear-gradient(180deg, rgba(20, 14, 11, 0.18) 0%, rgba(20, 14, 11, 0.02) 42%, rgba(20, 14, 11, 0.08) 70%, rgba(20, 14, 11, 0.34) 100%),
-      linear-gradient(90deg, rgba(20, 14, 11, 0.28) 0%, rgba(20, 14, 11, 0.06) 46%, rgba(20, 14, 11, 0.02) 100%);
+      linear-gradient(180deg, rgba(18, 12, 10, 0.76) 0%, rgba(18, 12, 10, 0.38) 16%, rgba(18, 12, 10, 0.06) 32%, rgba(18, 12, 10, 0.02) 68%, rgba(18, 12, 10, 0.32) 100%),
+      linear-gradient(90deg, rgba(18, 12, 10, 0.34) 0%, rgba(18, 12, 10, 0.1) 46%, rgba(18, 12, 10, 0) 70%);
   }
   .klima-hero[data-season="zima"]::after {
     background:
-      linear-gradient(180deg, rgba(28, 14, 10, 0.2) 0%, rgba(28, 14, 10, 0.02) 42%, rgba(28, 14, 10, 0.1) 70%, rgba(28, 14, 10, 0.36) 100%),
-      linear-gradient(90deg, rgba(28, 14, 10, 0.3) 0%, rgba(28, 14, 10, 0.06) 46%, rgba(28, 14, 10, 0.02) 100%);
+      linear-gradient(180deg, rgba(42, 18, 12, 0.78) 0%, rgba(42, 18, 12, 0.4) 16%, rgba(42, 18, 12, 0.06) 32%, rgba(42, 18, 12, 0.02) 68%, rgba(42, 18, 12, 0.34) 100%),
+      linear-gradient(90deg, rgba(42, 18, 12, 0.38) 0%, rgba(42, 18, 12, 0.12) 46%, rgba(42, 18, 12, 0) 70%);
   }
   .klima-service-photo {
     min-height: 0;
