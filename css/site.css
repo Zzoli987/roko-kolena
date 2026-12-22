@@ -2275,6 +2275,14 @@ h2 {
   bottom: 1.1rem;
   width: 1px;
   background: linear-gradient(180deg, var(--red) 0%, rgba(166, 132, 72, 0.85) 100%);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 1.5s ease;
+}
+
+.klima-service-list.is-ready::before,
+.klima-service-list.is-static::before {
+  transform: scaleY(1);
 }
 
 .klima-service-list li {
@@ -2282,10 +2290,21 @@ h2 {
   grid-template-columns: 2.2rem 1fr;
   gap: 0.9rem;
   align-items: start;
-  padding: 0.42rem 0 0.95rem;
+  padding: 0.5rem 0.7rem 0.85rem 0.35rem;
+  margin-left: -0.35rem;
+  border-radius: 0.85rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease, background 0.22s ease, box-shadow 0.22s ease;
 }
 
-.klima-service-list li:last-child { padding-bottom: 0.1rem; }
+.klima-service-list li.is-in,
+.klima-service-list.is-static li {
+  opacity: 1;
+  transform: none;
+}
+
+.klima-service-list li:last-child { padding-bottom: 0.35rem; }
 
 .klima-service-list span {
   position: relative;
@@ -2303,6 +2322,37 @@ h2 {
   line-height: 1;
   color: var(--red);
   letter-spacing: 0.04em;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .klima-service-list li.is-in:hover,
+  .klima-service-list.is-static li:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 252, 247, 0.88);
+    box-shadow: 0 12px 24px rgba(28, 25, 22, 0.1);
+  }
+
+  .klima-service-list li.is-in:hover span,
+  .klima-service-list.is-static li:hover span {
+    background: var(--red);
+    border-color: var(--red);
+    color: #f7f1e6;
+    box-shadow: 0 0 0 4px #f7f1e6, 0 6px 14px rgba(157, 28, 43, 0.22);
+  }
+}
+
+.klima-service-list li.is-hot {
+  transform: translateY(-4px);
+  background: rgba(255, 252, 247, 0.88);
+  box-shadow: 0 12px 24px rgba(28, 25, 22, 0.1);
+}
+
+.klima-service-list li.is-hot span {
+  background: var(--red);
+  border-color: var(--red);
+  color: #f7f1e6;
+  box-shadow: 0 0 0 4px #f7f1e6, 0 6px 14px rgba(157, 28, 43, 0.22);
 }
 
 .klima-service-list strong {
@@ -2649,8 +2699,13 @@ h2 {
   .klima-card-more,
   .reveal,
   .klima-photo img,
-  .klima-gallery img {
+  .klima-gallery img,
+  .klima-service-list::before,
+  .klima-service-list li,
+  .klima-service-list span {
     transition: none !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .klima-service-list::before { transform: none; }
+  .klima-service-list li { opacity: 1; transform: none; }
 }

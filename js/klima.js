@@ -111,6 +111,41 @@
     });
   });
 
+  var steps = document.querySelector(".klima-service-list");
+  if (steps) {
+    var stepItems = Array.prototype.slice.call(steps.querySelectorAll("li"));
+    function showSteps() {
+      steps.classList.add("is-static", "is-ready");
+      stepItems.forEach(function (item) { item.classList.add("is-in"); });
+    }
+    if (reduce || !("IntersectionObserver" in window)) {
+      showSteps();
+    } else {
+      var stepWatch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          stepWatch.disconnect();
+          steps.classList.add("is-ready");
+          stepItems.forEach(function (item, index) {
+            window.setTimeout(function () {
+              item.classList.add("is-in");
+            }, 160 + index * 420);
+          });
+        });
+      }, { threshold: 0.4 });
+      stepWatch.observe(steps);
+    }
+
+    stepItems.forEach(function (item) {
+      item.addEventListener("click", function () {
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        var on = item.classList.contains("is-hot");
+        stepItems.forEach(function (other) { other.classList.remove("is-hot"); });
+        if (!on) item.classList.add("is-hot");
+      });
+    });
+  }
+
   var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   if (reduce || !("IntersectionObserver" in window)) {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
