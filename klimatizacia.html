@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=79">
+  <link rel="stylesheet" href="css/site.css?v=80">
 </head>
 <body class="klima-page">
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -259,23 +259,52 @@
             <h2>Predtým, než sa ozvete</h2>
           </div>
         </div>
-        <div class="klima-faq">
-          <details open>
-            <summary>Ako zistím, aká klíma sa hodí ku mne?</summary>
-            <p>Stačí napísať typ priestoru, približnú veľkosť a či potrebujete chladiť, kúriť, alebo oboje. Podľa toho odporučíme ďalší postup.</p>
-          </details>
-          <details>
-            <summary>Dá sa klimatizáciou kúriť?</summary>
-            <p>Áno. Pri správne zvolenom zariadení je kúrenie v prechodnom období praktické. Vhodnosť vždy posúdime podľa objektu.</p>
-          </details>
-          <details>
-            <summary>Nie je klimatizácia hlučná alebo nepríjemná?</summary>
-            <p>Pri dobrom umiestnení a čistom filtri je chod pokojný. Nepríjemný prievan väčšinou vzniká zo zlého nastavenia alebo zaneseného filtra — to pri zaškolení prejdeme.</p>
-          </details>
-          <details>
-            <summary>Ako často treba čistiť filter?</summary>
-            <p>Záleží od prašnosti priestoru a od toho, ako často klíma beží. Pri odovzdaní ukážeme, ako filter vybrať a kedy ho skontrolovať.</p>
-          </details>
+        <div class="klima-ask">
+          <div class="klima-faq">
+            <details open>
+              <summary>Ako zistím, aká klíma sa hodí ku mne?</summary>
+              <p>Stačí napísať typ priestoru, približnú veľkosť a či potrebujete chladiť, kúriť, alebo oboje. Podľa toho odporučíme ďalší postup.</p>
+            </details>
+            <details>
+              <summary>Dá sa klimatizáciou kúriť?</summary>
+              <p>Áno. Pri správne zvolenom zariadení je kúrenie v prechodnom období praktické. Vhodnosť vždy posúdime podľa objektu.</p>
+            </details>
+            <details>
+              <summary>Nie je klimatizácia hlučná alebo nepríjemná?</summary>
+              <p>Pri dobrom umiestnení a čistom filtri je chod pokojný. Nepríjemný prievan väčšinou vzniká zo zlého nastavenia alebo zaneseného filtra — to pri zaškolení prejdeme.</p>
+            </details>
+            <details>
+              <summary>Ako často treba čistiť filter?</summary>
+              <p>Záleží od prašnosti priestoru a od toho, ako často klíma beží. Pri odovzdaní ukážeme, ako filter vybrať a kedy ho skontrolovať.</p>
+            </details>
+          </div>
+          <form class="klima-form" id="klima-sprava" action="send.php" method="post" novalidate>
+            <h3>Napíšte nám</h3>
+            <p class="klima-form-hint">Správu odošleme na roko@roko-tt.sk.</p>
+            <label for="klima-name">Meno</label>
+            <input id="klima-name" name="name" type="text" autocomplete="name" required>
+            <p class="err" id="klima-err-name"></p>
+            <label for="klima-email">E-mail</label>
+            <input id="klima-email" name="email" type="email" autocomplete="email" required>
+            <p class="err" id="klima-err-email"></p>
+            <label for="klima-phone">Telefón <span>nepovinné</span></label>
+            <input id="klima-phone" name="phone" type="tel" autocomplete="tel">
+            <p class="err" id="klima-err-phone"></p>
+            <label for="klima-message">Správa</label>
+            <textarea id="klima-message" name="message" rows="5" required></textarea>
+            <p class="err" id="klima-err-message"></p>
+            <div class="hp" aria-hidden="true">
+              <label for="klima-company">Firma</label>
+              <input id="klima-company" name="company" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="consent">
+              <input type="checkbox" id="klima-gdpr" name="gdpr" required>
+              <span>Súhlasím so spracovaním <button type="button" class="textlink" id="open-privacy">osobných údajov</button>.</span>
+            </label>
+            <p class="err" id="klima-err-gdpr"></p>
+            <button class="send" type="submit">Odoslať</button>
+            <p class="form-status" id="klima-form-status" role="status"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -320,11 +349,11 @@
     </form>
     <h2>Ochrana osobných údajov</h2>
     <p>Prevádzkovateľom je ROKO Kolena s.r.o., Trstínska cesta 9, 917 01 Trnava, IČO 43 976 450, DIČ 2022547901, IČ DPH SK2022547901.</p>
-    <p>Ak nám napíšete, spracujeme e-mailovú adresu a text správy, aby sme Vás mohli kontaktovať späť. Poskytnutie údajov je dobrovoľné. Údaje nepredávame a nepoužívame ich na newsletter, pokiaľ o to sami nepožiadate.</p>
+    <p>Ak nám napíšete, spracujeme meno, e-mailovú adresu, telefónne číslo a text správy, aby sme Vás mohli kontaktovať späť. Poskytnutie údajov je dobrovoľné. Údaje nepredávame a nepoužívame ich na newsletter, pokiaľ o to sami nepožiadate.</p>
     <p>Údaje uchovávame najviac 3 roky. Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a námietku. Žiadosť pošlite na <a href="mailto:roko@roko-tt.sk">roko@roko-tt.sk</a>. Sťažnosť môžete podať aj Úradu na ochranu osobných údajov Slovenskej republiky.</p>
   </dialog>
 
   <script src="js/klima-nav.js?v=2"></script>
-  <script src="js/klima.js?v=6"></script>
+  <script src="js/klima.js?v=7"></script>
 </body>
 </html>

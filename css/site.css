@@ -2589,6 +2589,103 @@ h2 {
 
 .klima-faq p { margin-top: 0.55rem; }
 
+.klima-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
+  gap: 1.2rem 1.6rem;
+  align-items: start;
+}
+
+.klima-form {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.3rem;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.klima-form h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+
+.klima-form-hint {
+  margin: 0.35rem 0 0.2rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.klima-form label {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.klima-form label span {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--soft);
+}
+
+.klima-form input[type="text"],
+.klima-form input[type="email"],
+.klima-form input[type="tel"],
+.klima-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.28rem;
+  padding: 0.55rem 0.7rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font: inherit;
+  color: var(--ink);
+}
+
+.klima-form textarea {
+  min-height: 7.2rem;
+  resize: vertical;
+}
+
+.klima-form input:focus,
+.klima-form textarea:focus {
+  outline: 2px solid rgba(157, 28, 43, 0.35);
+  outline-offset: 1px;
+  border-color: rgba(157, 28, 43, 0.45);
+}
+
+.klima-form .consent {
+  margin-top: 0.9rem !important;
+  color: var(--ink);
+}
+
+.klima-form .send {
+  margin-top: 0.35rem;
+}
+
+.klima-form .send:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.klima-form .hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.klima-form .form-status {
+  color: var(--ink);
+}
+
 .klima-band-ink .reach a {
   background: rgba(246, 239, 230, 0.06);
   color: #f6efe6;
@@ -2649,6 +2746,7 @@ h2 {
   .klima-hero-actions { margin-top: 0.9rem; flex-direction: column; align-items: flex-start; }
   .klima-hero-media img { object-position: 38% 20%; }
   .klima-hero-media img[data-season-img="zima"] { object-position: 48% 4%; }
+  .klima-ask,
   .klima-service { grid-template-columns: 1fr; }
   .klima-service h2 { max-width: none; }
   .klima-service-photo {

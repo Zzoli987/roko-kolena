@@ -52,10 +52,13 @@
   }
 
   var dialog = document.getElementById("sukromie");
-  var openPrivacy = document.getElementById("open-privacy-2");
-  if (dialog && openPrivacy) {
-    openPrivacy.addEventListener("click", function () { dialog.showModal(); });
+  function openPrivacyDialog() {
+    if (dialog) dialog.showModal();
   }
+  ["open-privacy", "open-privacy-2"].forEach(function (id) {
+    var btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", openPrivacyDialog);
+  });
 
   var hero = document.querySelector(".klima-hero");
   var lede = document.getElementById("klima-hero-lede");
@@ -158,6 +161,98 @@
       });
     }, { threshold: 0.16 });
     reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  var klimaForm = document.getElementById("klima-sprava");
+  if (klimaForm) {
+    var klimaName = document.getElementById("klima-name");
+    var klimaEmail = document.getElementById("klima-email");
+    var klimaPhone = document.getElementById("klima-phone");
+    var klimaMessage = document.getElementById("klima-message");
+    var klimaGdpr = document.getElementById("klima-gdpr");
+    var klimaCompany = document.getElementById("klima-company");
+    var klimaStatus = document.getElementById("klima-form-status");
+    var klimaSend = klimaForm.querySelector(".send");
+
+    function setKlimaErr(id, input, text) {
+      var node = document.getElementById(id);
+      if (node) node.textContent = text;
+      if (!input) return;
+      if (text) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+
+    klimaForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var ok = true;
+      var name = klimaName.value.trim();
+      var mail = klimaEmail.value.trim();
+      var phone = klimaPhone.value.trim();
+      var text = klimaMessage.value.trim();
+
+      if (name.length < 2) {
+        setKlimaErr("klima-err-name", klimaName, "Napíšte meno.");
+        ok = false;
+      } else setKlimaErr("klima-err-name", klimaName, "");
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+        setKlimaErr("klima-err-email", klimaEmail, "Napíšte platný e-mail.");
+        ok = false;
+      } else setKlimaErr("klima-err-email", klimaEmail, "");
+
+      if (phone && !/^[0-9+()\/ .-]{6,40}$/.test(phone)) {
+        setKlimaErr("klima-err-phone", klimaPhone, "Napíšte platné telefónne číslo.");
+        ok = false;
+      } else setKlimaErr("klima-err-phone", klimaPhone, "");
+
+      if (text.length < 2) {
+        setKlimaErr("klima-err-message", klimaMessage, "Správa je prázdna.");
+        ok = false;
+      } else setKlimaErr("klima-err-message", klimaMessage, "");
+
+      if (!klimaGdpr.checked) {
+        setKlimaErr("klima-err-gdpr", klimaGdpr, "Pred odoslaním potrebujeme súhlas.");
+        ok = false;
+      } else setKlimaErr("klima-err-gdpr", klimaGdpr, "");
+
+      if (!ok) {
+        klimaStatus.textContent = "";
+        return;
+      }
+
+      klimaStatus.textContent = "Odosielame…";
+      if (klimaSend) klimaSend.disabled = true;
+
+      fetch("send.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: name,
+          email: mail,
+          phone: phone,
+          message: text,
+          gdpr: true,
+          company: klimaCompany ? klimaCompany.value : "",
+          source: "klimatizacia"
+        }),
+        credentials: "same-origin"
+      }).then(function (res) {
+        return res.json().catch(function () { return { ok: false }; }).then(function (data) {
+          return { res: res, data: data };
+        });
+      }).then(function (out) {
+        if (out.res.ok && out.data && out.data.ok) {
+          klimaForm.reset();
+          klimaStatus.textContent = "Ďakujeme. Správa bola odoslaná na roko@roko-tt.sk.";
+          return;
+        }
+        klimaStatus.textContent = "Správa sa nepodarilo odoslať. Skúste to znova.";
+      }).catch(function () {
+        klimaStatus.textContent = "Správa sa nepodarilo odoslať. Skúste to znova.";
+      }).finally(function () {
+        if (klimaSend) klimaSend.disabled = false;
+      });
+    });
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
