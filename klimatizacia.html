@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=82">
+  <link rel="stylesheet" href="css/site.css?v=83">
 </head>
 <body class="klima-page">
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -214,39 +214,53 @@
             <h2>Montáž a príprava</h2>
           </div>
         </div>
-        <div class="klima-steps">
-          <article>
-            <span>01</span>
-            <h3>Dopyt a priestor</h3>
-            <p>Napíšete alebo zavoláte, kde má klíma fungovať. Podľa toho navrhneme obhliadku alebo predbežné odporúčanie.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Návrh na mieru</h3>
-            <p>Podľa počtu miestností, výkonu a trasy montáže pripravíme konkrétne riešenie pre Váš priestor.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Montáž a upratanie</h3>
-            <p>Osadíme jednotky, prepojíme rozvody, skontrolujeme chod a po sebe upraceme.</p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>Zaškolenie a servis</h3>
-            <p>Ukážeme, ako zariadenie používať a kedy čistiť filter. Neskôr vieme prísť na údržbu alebo opravu.</p>
-          </article>
+        <div class="klima-flow" id="klima-flow">
+          <div class="klima-flow-nav" role="tablist" aria-label="Kroky montáže">
+            <button type="button" role="tab" id="flow-tab-1" aria-controls="flow-panel" aria-selected="true" data-step="0">
+              <span class="klima-flow-num">01</span>
+              <span class="klima-flow-label">Dopyt a priestor</span>
+            </button>
+            <button type="button" role="tab" id="flow-tab-2" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-step="1">
+              <span class="klima-flow-num">02</span>
+              <span class="klima-flow-label">Návrh na mieru</span>
+            </button>
+            <button type="button" role="tab" id="flow-tab-3" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-step="2">
+              <span class="klima-flow-num">03</span>
+              <span class="klima-flow-label">Montáž a upratanie</span>
+            </button>
+            <button type="button" role="tab" id="flow-tab-4" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-step="3">
+              <span class="klima-flow-num">04</span>
+              <span class="klima-flow-label">Zaškolenie a servis</span>
+            </button>
+          </div>
+          <div class="klima-flow-stage" id="flow-panel" role="tabpanel" aria-labelledby="flow-tab-1">
+            <figure class="klima-flow-photo">
+              <img class="is-on" data-flow-img="0" src="images/klima-horeca.jpg" alt="Klimatizovaná reštaurácia večer" width="1152" height="864">
+              <img data-flow-img="1" src="images/klima-detail.jpg" alt="Nástenná klimatizácia s prúdom chladného vzduchu" width="1152" height="864" loading="lazy">
+              <img data-flow-img="2" src="images/klima-montaz.jpg?v=2" alt="Technik montuje vonkajšiu jednotku, vedľa rebríka je servisná taška" width="1152" height="864" loading="lazy">
+              <img data-flow-img="3" src="images/klima-vonku.jpg" alt="Vonkajšia jednotka klimatizácie na stene domu" width="1152" height="864" loading="lazy">
+            </figure>
+            <div class="klima-flow-copy">
+              <p class="klima-flow-kicker" id="flow-kicker">01</p>
+              <h3 id="flow-title">Dopyt a priestor</h3>
+              <p id="flow-text">Napíšete alebo zavoláte, kde má klíma fungovať. Podľa toho navrhneme obhliadku alebo predbežné odporúčanie.</p>
+            </div>
+          </div>
         </div>
-        <div class="klima-gallery">
-          <figure>
-            <img src="images/klima-detail.jpg" alt="Nástenná klimatizácia s prúdom chladného vzduchu" width="1152" height="864" loading="lazy">
-          </figure>
-          <figure>
-            <img src="images/klima-horeca.jpg" alt="Klimatizovaná reštaurácia večer" width="1152" height="864" loading="lazy">
-          </figure>
-        </div>
-        <div class="klima-note">
-          <h3>Príprava pri stavbe</h3>
-          <p>Ak ste ešte v rekonštrukcii alebo vo výstavbe, vieme pripraviť trasy a prestupy skôr, ako budú steny hotové. Neskoršia montáž je potom čistejšia a kratšia.</p>
+        <div class="klima-prep">
+          <button class="klima-prep-toggle" type="button" aria-expanded="false" aria-controls="klima-prep-body">
+            <span class="klima-prep-copy">
+              <strong>Príprava pri stavbe</strong>
+              <em>Staviate alebo rekonštruujete?</em>
+            </span>
+            <span class="klima-prep-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="klima-prep-body" id="klima-prep-body" hidden>
+            <figure>
+              <img src="images/klima-vonku.jpg" alt="Vonkajšia jednotka pripravená na stene domu" width="1152" height="864" loading="lazy">
+            </figure>
+            <p>Ak ste ešte v rekonštrukcii alebo vo výstavbe, vieme pripraviť trasy a prestupy skôr, ako budú steny hotové. Neskoršia montáž je potom čistejšia a kratšia.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -358,6 +372,6 @@
   </dialog>
 
   <script src="js/klima-nav.js?v=2"></script>
-  <script src="js/klima.js?v=8"></script>
+  <script src="js/klima.js?v=9"></script>
 </body>
 </html>
