@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=80">
+  <link rel="stylesheet" href="css/site.css?v=81">
 </head>
 <body class="klima-page">
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -279,19 +279,23 @@
             </details>
           </div>
           <form class="klima-form" id="klima-sprava" action="send.php" method="post" novalidate>
+            <p class="kicker">Dopyt</p>
             <h3>Napíšte nám</h3>
-            <p class="klima-form-hint">Správu odošleme na roko@roko-tt.sk.</p>
-            <label for="klima-name">Meno</label>
-            <input id="klima-name" name="name" type="text" autocomplete="name" required>
-            <p class="err" id="klima-err-name"></p>
-            <label for="klima-email">E-mail</label>
-            <input id="klima-email" name="email" type="email" autocomplete="email" required>
-            <p class="err" id="klima-err-email"></p>
-            <label for="klima-phone">Telefón <span>nepovinné</span></label>
-            <input id="klima-phone" name="phone" type="tel" autocomplete="tel">
-            <p class="err" id="klima-err-phone"></p>
+            <p class="klima-form-hint">Správu odošleme na roko@roko-tt.sk a odpovieme na Váš e-mail.</p>
+            <div class="klima-form-row">
+              <div>
+                <label for="klima-name">Meno</label>
+                <input id="klima-name" name="name" type="text" autocomplete="name" placeholder="Vaše meno" required>
+                <p class="err" id="klima-err-name"></p>
+              </div>
+              <div>
+                <label for="klima-email">E-mail</label>
+                <input id="klima-email" name="email" type="email" autocomplete="email" placeholder="vas@email.sk" required>
+                <p class="err" id="klima-err-email"></p>
+              </div>
+            </div>
             <label for="klima-message">Správa</label>
-            <textarea id="klima-message" name="message" rows="5" required></textarea>
+            <textarea id="klima-message" name="message" rows="4" placeholder="Typ priestoru, približná veľkosť a či treba chladiť alebo kúriť." required></textarea>
             <p class="err" id="klima-err-message"></p>
             <div class="hp" aria-hidden="true">
               <label for="klima-company">Firma</label>
@@ -302,7 +306,7 @@
               <span>Súhlasím so spracovaním <button type="button" class="textlink" id="open-privacy">osobných údajov</button>.</span>
             </label>
             <p class="err" id="klima-err-gdpr"></p>
-            <button class="send" type="submit">Odoslať</button>
+            <button class="send" type="submit">Odoslať správu</button>
             <p class="form-status" id="klima-form-status" role="status"></p>
           </form>
         </div>
@@ -349,11 +353,11 @@
     </form>
     <h2>Ochrana osobných údajov</h2>
     <p>Prevádzkovateľom je ROKO Kolena s.r.o., Trstínska cesta 9, 917 01 Trnava, IČO 43 976 450, DIČ 2022547901, IČ DPH SK2022547901.</p>
-    <p>Ak nám napíšete, spracujeme meno, e-mailovú adresu, telefónne číslo a text správy, aby sme Vás mohli kontaktovať späť. Poskytnutie údajov je dobrovoľné. Údaje nepredávame a nepoužívame ich na newsletter, pokiaľ o to sami nepožiadate.</p>
+    <p>Ak nám napíšete, spracujeme meno, e-mailovú adresu a text správy, aby sme Vás mohli kontaktovať späť. Poskytnutie údajov je dobrovoľné. Údaje nepredávame a nepoužívame ich na newsletter, pokiaľ o to sami nepožiadate.</p>
     <p>Údaje uchovávame najviac 3 roky. Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a námietku. Žiadosť pošlite na <a href="mailto:roko@roko-tt.sk">roko@roko-tt.sk</a>. Sťažnosť môžete podať aj Úradu na ochranu osobných údajov Slovenskej republiky.</p>
   </dialog>
 
   <script src="js/klima-nav.js?v=2"></script>
-  <script src="js/klima.js?v=7"></script>
+  <script src="js/klima.js?v=8"></script>
 </body>
 </html>
