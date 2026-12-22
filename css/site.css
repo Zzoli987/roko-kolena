@@ -121,10 +121,78 @@ a { color: inherit; }
 
 .nav-call { display: none; }
 
-.nav-links a.is-current,
-.nav-links a[aria-current="page"] {
+.nav-links > a.is-current,
+.nav-links > a[aria-current="page"],
+.nav-klima > a.is-current,
+.nav-klima > a[aria-current="page"] {
   color: var(--red);
   box-shadow: inset 0 -1px 0 var(--red);
+}
+
+.nav-klima {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
+.klima-drop {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 15.5rem;
+  padding: 0.85rem 0.7rem 0.7rem;
+  background: rgba(247, 241, 230, 0.98);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 28px rgba(28, 25, 22, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.klima-drop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.85rem;
+  height: 0.85rem;
+}
+
+.nav-klima:hover .klima-drop,
+.nav-klima:focus-within .klima-drop,
+.nav-klima.is-open .klima-drop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.klima-drop a {
+  display: block;
+  padding: 0.42rem 0.55rem;
+  color: var(--soft);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.klima-drop a.is-current,
+.klima-drop a:hover,
+.klima-drop a:focus-visible {
+  color: var(--red);
+}
+
+.klima-drop .klima-home {
+  margin: 0.35rem 0.15rem 0.1rem;
+  justify-content: center;
 }
 
 .nav-phone {
@@ -1855,6 +1923,40 @@ h2 {
     font-size: 2.4rem;
     letter-spacing: -0.03em;
   }
+  .nav-klima {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+  }
+  .klima-drop,
+  .nav-klima:hover .klima-drop,
+  .nav-klima:focus-within .klima-drop,
+  .nav-klima.is-open .klima-drop {
+    position: static;
+    left: auto;
+    min-width: 0;
+    padding: 0.15rem 0 0.35rem;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    align-items: center;
+  }
+  .klima-drop::before { display: none; }
+  .klima-drop a {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    padding: 0.18rem 0.4rem;
+    text-align: center;
+  }
+  .klima-drop .klima-home {
+    margin-top: 0.45rem;
+    font-size: 0.95rem;
+  }
   .nav-phone { font-size: 0.82rem; }
   .logos { grid-template-columns: 1fr 1fr; }
   .nav { background: #f3efe6; }
@@ -1915,32 +2017,6 @@ h2 {
   .finale { opacity: 1; }
 }
 
-.klima-subnav {
-  position: sticky;
-  top: var(--nav);
-  z-index: 30;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0.35rem 1rem;
-  padding: 0.7rem 4vw;
-  background: rgba(243, 239, 230, 0.98);
-  border-bottom: 1px solid var(--line);
-}
-
-.klima-subnav a {
-  text-decoration: none;
-  color: var(--soft);
-  font-size: 0.86rem;
-  letter-spacing: 0.04em;
-}
-
-.klima-subnav a.is-current,
-.klima-subnav a:hover {
-  color: var(--red);
-}
-
 .klima-home {
   display: inline-flex;
   align-items: center;
@@ -1962,12 +2038,12 @@ h2 {
 
 .klima-page .klima-band,
 .klima-page .klima-hero {
-  scroll-margin-top: 7.6rem;
+  scroll-margin-top: calc(var(--nav) + 0.6rem);
 }
 
 .klima-hero {
   position: relative;
-  min-height: calc(100svh - 7.6rem);
+  min-height: calc(100svh - var(--nav));
   display: grid;
   align-items: start;
   overflow: hidden;
@@ -2507,11 +2583,10 @@ h2 {
 }
 
 @media (max-width: 720px) {
-  .klima-subnav { justify-content: flex-end; }
   .klima-home { margin-left: 0; }
   .klima-page .klima-band,
   .klima-page .klima-hero {
-    scroll-margin-top: 9.6rem;
+    scroll-margin-top: calc(var(--nav) + 0.5rem);
   }
   .klima-hero { align-items: start; min-height: min(90svh, 41rem); }
   .klima-hero-copy { padding: 1rem 5vw 5rem; max-width: 13.2rem; }
