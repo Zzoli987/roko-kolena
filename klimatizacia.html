@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=95">
+  <link rel="stylesheet" href="css/site.css?v=98">
 </head>
 <body class="klima-page">
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -379,38 +379,59 @@
             <h2>Montáž a príprava</h2>
           </div>
         </div>
-        <div class="klima-flow" id="klima-flow">
-          <div class="klima-flow-nav" role="tablist" aria-label="Kroky montáže">
-            <button type="button" role="tab" id="flow-tab-1" aria-controls="flow-panel" aria-selected="true" data-step="0">
-              <span class="klima-flow-num">01</span>
-              <span class="klima-flow-label">Dopyt a priestor</span>
-            </button>
-            <button type="button" role="tab" id="flow-tab-2" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-step="1">
-              <span class="klima-flow-num">02</span>
-              <span class="klima-flow-label">Návrh na mieru</span>
-            </button>
-            <button type="button" role="tab" id="flow-tab-3" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-step="2">
-              <span class="klima-flow-num">03</span>
-              <span class="klima-flow-label">Montáž a upratanie</span>
-            </button>
-            <button type="button" role="tab" id="flow-tab-4" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-step="3">
-              <span class="klima-flow-num">04</span>
-              <span class="klima-flow-label">Zaškolenie a servis</span>
-            </button>
-          </div>
-          <div class="klima-flow-stage" id="flow-panel" role="tabpanel" aria-labelledby="flow-tab-1">
-            <figure class="klima-flow-photo">
-              <img class="is-on" data-flow-img="0" src="images/klima-dopyt.jpg?v=4" alt="Technik s majiteľom prezerá obývaciu izbu pred návrhom klimatizácie" width="1152" height="864">
-              <img data-flow-img="1" src="images/klima-navrh.jpg?v=4" alt="Technik meria stenu a pripravuje návrh montáže" width="1152" height="864" loading="lazy">
-              <img data-flow-img="2" src="images/klima-montaz.jpg?v=3" alt="Technik v obývačke montuje vnútornú klimatizačnú jednotku" width="1152" height="864" loading="lazy">
-              <img data-flow-img="3" src="images/klima-servis.jpg?v=3" alt="Technik ukazuje majiteľovi ovládanie a filter klimatizácie" width="1152" height="864" loading="lazy">
-            </figure>
-            <div class="klima-flow-copy">
-              <p class="klima-flow-kicker" id="flow-kicker">01</p>
-              <h3 id="flow-title">Dopyt a priestor</h3>
-              <p id="flow-text">Napíšete alebo zavoláte, kde má klíma fungovať. Podľa toho navrhneme obhliadku alebo predbežné odporúčanie.</p>
-            </div>
-          </div>
+        <div class="klima-map" id="klima-flow">
+          <svg class="klima-map-compass" viewBox="0 0 72 72" aria-hidden="true">
+            <circle cx="36" cy="36" r="22" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="36" cy="36" r="3.2" fill="currentColor"/>
+            <path d="M36 8v10M36 54v10M8 36h10M54 36h10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M36 16l5.2 20L36 56l-5.2-20Z" fill="#9d1c2b"/>
+            <path d="M16 36l20-5.2L56 36l-20 5.2Z" fill="#a68448"/>
+          </svg>
+          <svg class="klima-map-trail klima-map-trail-narrow" viewBox="0 0 80 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M40 20 C 18 140, 62 240, 40 360 C 16 500, 64 620, 40 740 C 22 840, 52 920, 40 980"/>
+          </svg>
+          <ol class="klima-map-stops">
+            <li>
+              <article class="klima-map-stop" tabindex="0">
+                <span class="klima-map-seal">01</span>
+                <figure>
+                  <img src="images/klima-dopyt.jpg?v=4" alt="Technik s majiteľom prezerá obývaciu izbu pred návrhom klimatizácie" width="1152" height="864">
+                </figure>
+                <h3>Dopyt a priestor</h3>
+                <p>Napíšete alebo zavoláte, kde má klíma fungovať. Podľa toho navrhneme obhliadku alebo predbežné odporúčanie.</p>
+              </article>
+            </li>
+            <li>
+              <article class="klima-map-stop" tabindex="0">
+                <span class="klima-map-seal">02</span>
+                <figure>
+                  <img src="images/klima-navrh.jpg?v=4" alt="Technik meria stenu a pripravuje návrh montáže" width="1152" height="864">
+                </figure>
+                <h3>Návrh na mieru</h3>
+                <p>Podľa počtu miestností, výkonu a trasy montáže pripravíme konkrétne riešenie pre Váš priestor.</p>
+              </article>
+            </li>
+            <li>
+              <article class="klima-map-stop" tabindex="0">
+                <span class="klima-map-seal">03</span>
+                <figure>
+                  <img src="images/klima-montaz.jpg?v=3" alt="Technik v obývačke montuje vnútornú klimatizačnú jednotku" width="1152" height="864">
+                </figure>
+                <h3>Montáž a upratanie</h3>
+                <p>Osadíme jednotky, prepojíme rozvody, skontrolujeme chod a po sebe upraceme.</p>
+              </article>
+            </li>
+            <li>
+              <article class="klima-map-stop" tabindex="0">
+                <span class="klima-map-seal">04</span>
+                <figure>
+                  <img src="images/klima-servis.jpg?v=3" alt="Technik ukazuje majiteľovi ovládanie a filter klimatizácie" width="1152" height="864">
+                </figure>
+                <h3>Zaškolenie a servis</h3>
+                <p>Ukážeme, ako zariadenie používať a kedy čistiť filter. Neskôr vieme prísť na údržbu alebo opravu.</p>
+              </article>
+            </li>
+          </ol>
         </div>
         <div class="klima-prep">
           <button class="klima-prep-toggle" type="button" aria-expanded="false" aria-controls="klima-prep-body">
@@ -537,6 +558,6 @@
   </dialog>
 
   <script src="js/klima-nav.js?v=2"></script>
-  <script src="js/klima.js?v=12"></script>
+  <script src="js/klima.js?v=13"></script>
 </body>
 </html>
