@@ -12,9 +12,7 @@
       return document.querySelector(href);
     })
     .filter(Boolean);
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".svc[data-svc]")).filter(function (tab) {
-    return tab.tagName === "BUTTON";
-  });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".svc[data-svc]"));
   var stages = Array.prototype.slice.call(document.querySelectorAll(".stage"));
   var live = document.getElementById("svc-live");
   var run = document.querySelector(".tap-run");
@@ -647,7 +645,13 @@
   }
 
   tabs.forEach(function (tab, index) {
-    tab.addEventListener("click", function () { select(tab.dataset.svc); });
+    tab.addEventListener("click", function () {
+      if (tab.dataset.page) {
+        window.location.href = tab.dataset.page;
+        return;
+      }
+      select(tab.dataset.svc);
+    });
     if (fine) {
       tab.addEventListener("mouseenter", function () { select(tab.dataset.svc); });
     }
