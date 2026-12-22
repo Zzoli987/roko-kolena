@@ -1986,12 +1986,12 @@ h2 {
 .klima-hero-media img {
   opacity: 0;
   transform: scale(1.06);
-  object-position: 68% 0%;
+  object-position: 58% 8%;
   transition: opacity 0.7s ease, transform 6s ease;
 }
 
 .klima-hero-media img[data-season-img="zima"] {
-  object-position: 74% 0%;
+  object-position: 62% 12%;
 }
 
 .klima-hero-media img.is-on {
@@ -2004,21 +2004,21 @@ h2 {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(18, 12, 10, 0.82) 0%, rgba(18, 12, 10, 0.42) 48%, rgba(18, 12, 10, 0.18) 100%),
-    linear-gradient(180deg, rgba(18, 12, 10, 0.18), rgba(18, 12, 10, 0.55));
+    linear-gradient(90deg, rgba(18, 12, 10, 0.86) 0%, rgba(18, 12, 10, 0.55) 22%, rgba(18, 12, 10, 0.16) 40%, rgba(18, 12, 10, 0.04) 58%, rgba(18, 12, 10, 0.12) 100%),
+    linear-gradient(180deg, rgba(18, 12, 10, 0.04), rgba(18, 12, 10, 0.28));
 }
 
 .klima-hero[data-season="zima"]::after {
   background:
-    linear-gradient(90deg, rgba(42, 18, 12, 0.84) 0%, rgba(42, 18, 12, 0.4) 50%, rgba(42, 18, 12, 0.16) 100%),
-    linear-gradient(180deg, rgba(42, 18, 12, 0.12), rgba(42, 18, 12, 0.58));
+    linear-gradient(90deg, rgba(42, 18, 12, 0.86) 0%, rgba(42, 18, 12, 0.52) 22%, rgba(42, 18, 12, 0.14) 42%, rgba(42, 18, 12, 0.04) 60%, rgba(42, 18, 12, 0.12) 100%),
+    linear-gradient(180deg, rgba(42, 18, 12, 0.04), rgba(42, 18, 12, 0.28));
 }
 
 .klima-hero-copy {
   position: relative;
   z-index: 1;
-  padding: 1.7rem 4vw 5.4rem;
-  max-width: 40rem;
+  padding: clamp(2.4rem, 6.5vh, 3.6rem) 4vw 5.2rem;
+  max-width: 28rem;
 }
 
 .klima-hero .kicker { color: #f0d3a4; }
@@ -2027,15 +2027,16 @@ h2 {
   margin: 0;
   font-family: var(--serif);
   font-weight: 560;
-  font-size: clamp(2.6rem, 6vw, 4.8rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.85rem, 2.35vw, 2.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 .klima-hero .lede {
   color: rgba(246, 239, 230, 0.86);
-  max-width: 32rem;
-  min-height: 4.8em;
+  max-width: 24rem;
+  font-size: 0.98rem;
+  min-height: 4.6em;
 }
 
 .klima-season {
@@ -2146,6 +2147,115 @@ h2 {
 }
 
 .klima-band-cream { background: #f6efe6; }
+
+.klima-band-sheet {
+  background: #f7f1e6;
+  color: var(--ink);
+}
+
+.klima-service {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 1.8rem 2.4rem;
+  align-items: stretch;
+}
+
+.klima-service-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.1rem 0 0.15rem;
+}
+
+.klima-service h2 {
+  max-width: 11ch;
+}
+
+.klima-service-lead {
+  margin: 1rem 0 0;
+  max-width: 34rem;
+  color: var(--soft);
+}
+
+.klima-service-list {
+  position: relative;
+  list-style: none;
+  flex: 1;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  display: grid;
+  align-content: space-between;
+  gap: 0.35rem;
+}
+
+.klima-service-list::before {
+  content: "";
+  position: absolute;
+  left: 1.08rem;
+  top: 1.1rem;
+  bottom: 1.1rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--red) 0%, rgba(166, 132, 72, 0.85) 100%);
+}
+
+.klima-service-list li {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  padding: 0.42rem 0 0.95rem;
+}
+
+.klima-service-list li:last-child { padding-bottom: 0.1rem; }
+
+.klima-service-list span {
+  position: relative;
+  z-index: 1;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #f7f1e6;
+  border: 1px solid rgba(157, 28, 43, 0.42);
+  box-shadow: 0 0 0 4px #f7f1e6;
+  font-family: var(--serif);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--red);
+  letter-spacing: 0.04em;
+}
+
+.klima-service-list strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.klima-service-list p {
+  margin: 0.18rem 0 0;
+  color: var(--soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.klima-service-photo {
+  position: relative;
+  min-height: 28rem;
+  align-self: stretch;
+}
+
+.klima-service-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 42%;
+}
 
 .klima-band h2,
 .klima-note h3 {
@@ -2350,6 +2460,25 @@ h2 {
   transform: none;
 }
 
+@media (max-width: 1200px) {
+  .klima-hero-copy {
+    max-width: 17.2rem;
+    padding-top: clamp(1.8rem, 4.5vh, 2.6rem);
+  }
+  .klima-hero h1 { font-size: clamp(1.7rem, 2.5vw, 2.05rem); }
+  .klima-hero .lede {
+    max-width: 16rem;
+    font-size: 0.94rem;
+  }
+  .klima-hero-actions {
+    margin-top: 0.95rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .klima-hero-media img { object-position: 50% 0%; }
+  .klima-hero-media img[data-season-img="zima"] { object-position: 56% 4%; }
+}
+
 @media (max-width: 980px) {
   .klima-split,
   .klima-cards,
@@ -2358,11 +2487,23 @@ h2 {
     grid-template-columns: 1fr;
   }
 
-  .klima-hero { min-height: calc(100svh - 9.6rem); }
-  .klima-hero-copy { padding-top: 1.7rem; padding-bottom: 5.6rem; }
-  .klima-hero .lede { min-height: 6.6em; }
-  .klima-hero-media img { object-position: 100% 0%; }
-  .klima-hero-media img[data-season-img="zima"] { object-position: 92% 0%; }
+  .klima-hero { min-height: min(72svh, 40rem); }
+  .klima-hero-copy { padding-top: 1.45rem; padding-bottom: 5.4rem; max-width: 14.2rem; }
+  .klima-hero h1 { font-size: clamp(1.5rem, 2.7vw, 1.75rem); }
+  .klima-hero .lede { min-height: 0; max-width: 13.6rem; font-size: 0.92rem; }
+  .klima-hero-actions { margin-top: 0.9rem; flex-direction: column; align-items: flex-start; }
+  .klima-hero-media img { object-position: 38% 20%; }
+  .klima-hero-media img[data-season-img="zima"] { object-position: 48% 4%; }
+  .klima-service { grid-template-columns: 1fr; }
+  .klima-service h2 { max-width: none; }
+  .klima-service-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .klima-service-photo img {
+    position: absolute;
+    object-position: 50% 46%;
+  }
 }
 
 @media (max-width: 720px) {
@@ -2372,8 +2513,35 @@ h2 {
   .klima-page .klima-hero {
     scroll-margin-top: 9.6rem;
   }
-  .klima-hero { align-items: end; }
-  .klima-hero-copy { padding-top: 3.2rem; }
+  .klima-hero { align-items: start; min-height: min(90svh, 41rem); }
+  .klima-hero-copy { padding: 1rem 5vw 5rem; max-width: 13.2rem; }
+  .klima-hero h1 { font-size: 1.42rem; }
+  .klima-hero .lede { max-width: 12.6rem; font-size: 0.84rem; min-height: 6.4em; }
+  .klima-hero-actions { flex-direction: column; align-items: flex-start; margin-top: 0.7rem; }
+  .klima-hero-media img {
+    height: 100%;
+    top: 0;
+    object-position: 70% 78%;
+  }
+  .klima-hero-media img[data-season-img="zima"] {
+    height: 100%;
+    top: 0;
+    object-position: 56% 50%;
+  }
+  .klima-hero::after {
+    background:
+      linear-gradient(90deg, rgba(18, 12, 10, 0.78) 0%, rgba(18, 12, 10, 0.42) 34%, rgba(18, 12, 10, 0.08) 62%, rgba(18, 12, 10, 0.12) 100%),
+      linear-gradient(180deg, rgba(18, 12, 10, 0.28), rgba(18, 12, 10, 0.08) 40%, rgba(18, 12, 10, 0.22));
+  }
+  .klima-hero[data-season="zima"]::after {
+    background:
+      linear-gradient(90deg, rgba(42, 18, 12, 0.8) 0%, rgba(42, 18, 12, 0.44) 34%, rgba(42, 18, 12, 0.08) 62%, rgba(42, 18, 12, 0.14) 100%),
+      linear-gradient(180deg, rgba(42, 18, 12, 0.3), rgba(42, 18, 12, 0.08) 40%, rgba(42, 18, 12, 0.24));
+  }
+  .klima-service-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
