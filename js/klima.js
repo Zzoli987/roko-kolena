@@ -372,6 +372,16 @@
     });
   }
 
+  var unit = document.getElementById("klima-unit");
+  if (unit) {
+    unit.addEventListener("click", function () {
+      var on = unit.getAttribute("aria-pressed") !== "true";
+      unit.classList.toggle("is-on", on);
+      unit.setAttribute("aria-pressed", on ? "true" : "false");
+      unit.setAttribute("aria-label", on ? "Vypnúť klimatizáciu" : "Zapnúť klimatizáciu");
+    });
+  }
+
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 })();
