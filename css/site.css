@@ -1969,7 +1969,7 @@ h2 {
   position: relative;
   min-height: calc(100svh - 7.6rem);
   display: grid;
-  align-items: end;
+  align-items: start;
   overflow: hidden;
   color: #f6efe6;
 }
@@ -2017,7 +2017,7 @@ h2 {
 .klima-hero-copy {
   position: relative;
   z-index: 1;
-  padding: 4.5rem 4vw 5.4rem;
+  padding: 1.7rem 4vw 5.4rem;
   max-width: 40rem;
 }
 
@@ -2359,7 +2359,7 @@ h2 {
   }
 
   .klima-hero { min-height: calc(100svh - 9.6rem); }
-  .klima-hero-copy { padding-top: 3.2rem; padding-bottom: 5.6rem; }
+  .klima-hero-copy { padding-top: 1.7rem; padding-bottom: 5.6rem; }
   .klima-hero .lede { min-height: 6.6em; }
   .klima-hero-media img { object-position: 100% 0%; }
   .klima-hero-media img[data-season-img="zima"] { object-position: 92% 0%; }
@@ -2372,6 +2372,8 @@ h2 {
   .klima-page .klima-hero {
     scroll-margin-top: 9.6rem;
   }
+  .klima-hero { align-items: end; }
+  .klima-hero-copy { padding-top: 3.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
