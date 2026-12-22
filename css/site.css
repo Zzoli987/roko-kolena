@@ -2289,15 +2289,25 @@ h2 {
   color: var(--soft);
 }
 
+.klima-service-board {
+  display: grid;
+  grid-template-columns: minmax(15.5rem, 18.6rem) minmax(22rem, 32rem) minmax(15.5rem, 18.6rem);
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.15rem;
+  width: 100%;
+  margin-top: 0.7rem;
+}
+
 .klima-service-list {
   position: relative;
   list-style: none;
   width: 100%;
-  margin: 0.4rem 0 0;
+  margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.7rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   text-align: left;
   align-items: stretch;
 }
@@ -2307,6 +2317,7 @@ h2 {
 }
 
 .klima-service-list li {
+  position: relative;
   display: grid;
   grid-template-columns: 2.2rem 1fr;
   gap: 0.9rem;
@@ -2317,7 +2328,74 @@ h2 {
   background: rgba(255, 252, 247, 0.62);
   opacity: 0;
   transform: translateY(14px);
+  overflow: hidden;
   transition: opacity 0.45s ease, transform 0.45s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.klima-frost {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 10% 16%, rgba(255, 255, 255, 0.98) 0 2px, transparent 3.2px),
+    radial-gradient(circle at 24% 68%, rgba(232, 248, 255, 0.95) 0 1.6px, transparent 2.8px),
+    radial-gradient(circle at 58% 22%, rgba(255, 255, 255, 0.96) 0 2.1px, transparent 3.4px),
+    radial-gradient(circle at 78% 54%, rgba(214, 242, 255, 0.94) 0 1.8px, transparent 3px),
+    radial-gradient(circle at 42% 84%, rgba(255, 255, 255, 0.95) 0 1.5px, transparent 2.6px),
+    radial-gradient(circle at 90% 18%, rgba(255, 255, 255, 0.9) 0 1.4px, transparent 2.4px),
+    linear-gradient(180deg, rgba(244, 252, 255, 0.55), rgba(176, 220, 238, 0.62) 48%, rgba(132, 196, 220, 0.72));
+  box-shadow:
+    inset 0 0 0 1.5px rgba(214, 242, 252, 0.95),
+    inset 0 10px 18px rgba(255, 255, 255, 0.45),
+    inset 0 -16px 22px rgba(120, 186, 214, 0.28);
+  clip-path: inset(0 0 100% 0);
+}
+
+.klima-frost::before,
+.klima-frost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 16% 28%, rgba(255, 255, 255, 0.92) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 70% 14%, rgba(255, 255, 255, 0.9) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 86% 76%, rgba(226, 246, 255, 0.92) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 34% 48%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.8px),
+    linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.55) 46%, transparent 58%);
+}
+
+.klima-frost::after {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 28%),
+    radial-gradient(ellipse at 18% 100%, rgba(255, 255, 255, 0.85) 0 7px, transparent 8px),
+    radial-gradient(ellipse at 46% 100%, rgba(236, 250, 255, 0.8) 0 9px, transparent 10px),
+    radial-gradient(ellipse at 74% 100%, rgba(255, 255, 255, 0.82) 0 6px, transparent 7px);
+}
+
+.klima-service.is-cooling .klima-frost {
+  animation: klima-freeze 0.85s ease 0.28s forwards;
+}
+
+.klima-service.is-thawing .klima-frost {
+  animation: klima-thaw 0.8s ease forwards;
+}
+
+.klima-service.is-cooling .klima-frost-card {
+  background: rgba(226, 244, 250, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(150, 206, 228, 0.85), 0 10px 22px rgba(70, 140, 168, 0.1);
+}
+
+@keyframes klima-freeze {
+  0% { opacity: 0; clip-path: inset(0 0 100% 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes klima-thaw {
+  0% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+  100% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateY(10px); }
 }
 
 .klima-service-list li.is-in,
@@ -2328,9 +2406,14 @@ h2 {
 
 .klima-service-list li:last-child { padding-bottom: 0.9rem; }
 
+.klima-service-list li > div {
+  position: relative;
+  z-index: 3;
+}
+
 .klima-service-list span {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   width: 2.35rem;
   height: 2.35rem;
   display: grid;
@@ -2398,8 +2481,8 @@ h2 {
 
 .klima-service-photo {
   position: relative;
-  margin: 0.4rem 0 0.2rem;
-  width: min(46rem, 100%);
+  margin: 0;
+  width: 100%;
   min-height: 0;
   align-self: center;
   overflow: visible;
@@ -3233,7 +3316,18 @@ h2 {
 
 @media (max-width: 1200px) {
   .klima-service { max-width: 62rem; }
-  .klima-service-list { grid-template-columns: 1fr 1fr; }
+  .klima-service-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem 0.9rem;
+  }
+  .klima-service-photo {
+    grid-column: 1 / -1;
+    width: min(34rem, 100%);
+    justify-self: center;
+    order: -1;
+  }
+  .klima-service-list { display: contents; }
   .klima-hero-copy {
     max-width: 17.2rem;
     padding-top: clamp(1.8rem, 4.5vh, 2.6rem);
@@ -3306,7 +3400,7 @@ h2 {
 }
 
 @media (max-width: 720px) {
-  .klima-service-list { grid-template-columns: 1fr; }
+  .klima-service-board { grid-template-columns: 1fr; }
   .klima-home { margin-left: 0; }
   .klima-page .klima-band,
   .klima-page .klima-hero {
@@ -3364,13 +3458,28 @@ h2 {
   .klima-unit-stage img,
   .klima-unit-on,
   .klima-unit-display,
-  .klima-unit-air {
+  .klima-unit-air,
+  .klima-frost {
     transition: none !important;
   }
 
   .klima-unit.is-on .klima-air-pulse path {
     animation: none;
     stroke-dasharray: none;
+    opacity: 0;
+  }
+
+  .klima-service.is-cooling .klima-frost,
+  .klima-service.is-thawing .klima-frost {
+    animation: none;
+  }
+
+  .klima-service.is-cooling .klima-frost {
+    opacity: 1;
+    clip-path: none;
+  }
+
+  .klima-service.is-thawing .klima-frost {
     opacity: 0;
   }
 

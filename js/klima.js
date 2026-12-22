@@ -114,11 +114,12 @@
     });
   });
 
-  var steps = document.querySelector(".klima-service-list");
+  var steps = document.querySelector(".klima-service-board") || document.querySelector(".klima-service-list");
   if (steps) {
+    var stepLists = Array.prototype.slice.call(document.querySelectorAll(".klima-service-list"));
     var stepItems = Array.prototype.slice.call(steps.querySelectorAll("li"));
     function showSteps() {
-      steps.classList.add("is-static", "is-ready");
+      stepLists.forEach(function (list) { list.classList.add("is-static", "is-ready"); });
       stepItems.forEach(function (item) { item.classList.add("is-in"); });
     }
     if (reduce || !("IntersectionObserver" in window)) {
@@ -128,7 +129,7 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           stepWatch.disconnect();
-          steps.classList.add("is-ready");
+          stepLists.forEach(function (list) { list.classList.add("is-ready"); });
           stepItems.forEach(function (item, index) {
             window.setTimeout(function () {
               item.classList.add("is-in");
@@ -373,12 +374,26 @@
   }
 
   var unit = document.getElementById("klima-unit");
+  var service = document.querySelector(".klima-service");
+  var thawTimer = 0;
   if (unit) {
     unit.addEventListener("click", function () {
       var on = unit.getAttribute("aria-pressed") !== "true";
       unit.classList.toggle("is-on", on);
       unit.setAttribute("aria-pressed", on ? "true" : "false");
       unit.setAttribute("aria-label", on ? "Vypnúť klimatizáciu" : "Zapnúť klimatizáciu");
+      if (!service) return;
+      window.clearTimeout(thawTimer);
+      if (on) {
+        service.classList.remove("is-thawing");
+        service.classList.add("is-cooling");
+      } else {
+        service.classList.remove("is-cooling");
+        service.classList.add("is-thawing");
+        thawTimer = window.setTimeout(function () {
+          service.classList.remove("is-thawing");
+        }, reduce ? 0 : 900);
+      }
     });
   }
 
