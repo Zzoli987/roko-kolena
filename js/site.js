@@ -12,7 +12,9 @@
       return document.querySelector(href);
     })
     .filter(Boolean);
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".svc"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".svc[data-svc]")).filter(function (tab) {
+    return tab.tagName === "BUTTON";
+  });
   var stages = Array.prototype.slice.call(document.querySelectorAll(".stage"));
   var live = document.getElementById("svc-live");
   var run = document.querySelector(".tap-run");
