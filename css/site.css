@@ -3154,7 +3154,7 @@ h2 {
 
 .klima-prep-body {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: 15.5rem minmax(0, 1fr);
   gap: 1rem 1.2rem;
   align-items: center;
   padding: 0 1.2rem 1.2rem;
@@ -3165,8 +3165,10 @@ h2 {
 .klima-prep-body figure {
   margin: 0;
   overflow: hidden;
-  border-radius: 1rem;
-  aspect-ratio: 16 / 10;
+  border-radius: 0.85rem;
+  aspect-ratio: 4 / 3;
+  width: 15.5rem;
+  max-width: 100%;
 }
 
 .klima-prep-body img {
@@ -3174,7 +3176,7 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% 48%;
+  object-position: 78% 28%;
 }
 
 .klima-prep-body p {
@@ -3452,6 +3454,10 @@ h2 {
   .klima-gallery,
   .klima-prep-body {
     grid-template-columns: 1fr;
+  }
+
+  .klima-prep-body figure {
+    width: 13.5rem;
   }
 
   .klima-map-stops {
