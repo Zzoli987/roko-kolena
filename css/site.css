@@ -783,8 +783,8 @@ h2 {
   white-space: nowrap;
 }
 
-.svc-has-page:hover,
-.svc-has-page:focus-visible {
+.svc-has-page:hover:not([aria-selected="true"]),
+.svc-has-page:focus-visible:not([aria-selected="true"]) {
   background: rgba(157, 28, 43, 0.12);
   outline: none;
 }
@@ -816,6 +816,11 @@ h2 {
 
 .svc[aria-selected="true"] .svc-no { color: #f0d3a4; }
 .svc[aria-selected="true"] .svc-name { transform: translateX(4px); }
+.svc[aria-selected="true"] .svc-note { color: #f6efe6; }
+.svc[aria-selected="true"] .svc-more {
+  background: #f6efe6;
+  color: var(--red);
+}
 .svc-name { transition: transform 0.25s ease; }
 
 .stage { display: none; }
