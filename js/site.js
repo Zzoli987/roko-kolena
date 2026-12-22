@@ -300,7 +300,7 @@
     var left = storyCols[0];
     var right = storyCols[1];
     var shift = gatherShift;
-    var drop = window.innerHeight * 0.045 * t;
+    var drop = (window.innerHeight <= 900 ? 0 : window.innerHeight * 0.045) * t;
     var rightActs = right.querySelector(".story-acts") || right;
     var vCenter = Math.max(0, (left.offsetHeight - rightActs.offsetHeight) / 2) * t;
     left.style.transform = "translate(" + (shift * t).toFixed(1) + "px," + drop.toFixed(1) + "px)";
