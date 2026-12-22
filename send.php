@@ -36,6 +36,9 @@ if (!$data) {
 
 $email = isset($data['email']) ? trim((string) $data['email']) : '';
 $message = isset($data['message']) ? trim((string) $data['message']) : '';
+$name = isset($data['name']) ? trim((string) $data['name']) : '';
+$phone = isset($data['phone']) ? trim((string) $data['phone']) : '';
+$source = isset($data['source']) ? trim((string) $data['source']) : '';
 $gdpr = !empty($data['gdpr']);
 $honeypot = isset($data['company']) ? trim((string) $data['company']) : '';
 
@@ -63,11 +66,40 @@ if ($message === '' || $msgLen < 2 || $msgLen > 5000) {
     exit;
 }
 
+$name = str_replace(array("\r", "\n"), '', $name);
+$phone = str_replace(array("\r", "\n"), '', $phone);
+$nameLen = function_exists('mb_strlen') ? mb_strlen($name, 'UTF-8') : strlen($name);
+if ($nameLen > 120) {
+    http_response_code(400);
+    echo json_encode(array('ok' => false, 'error' => 'name'));
+    exit;
+}
+if ($phone !== '' && (!preg_match('/^[0-9+()\\/ .-]{6,40}$/', $phone))) {
+    http_response_code(400);
+    echo json_encode(array('ok' => false, 'error' => 'phone'));
+    exit;
+}
+
+$fromKlima = $source === 'klimatizacia';
+if ($fromKlima && $name === '') {
+    http_response_code(400);
+    echo json_encode(array('ok' => false, 'error' => 'name'));
+    exit;
+}
+
 $to = 'roko@roko-tt.sk';
-$subject = 'Správa z webu ROKO';
-$body = "Nová správa z kontaktného formulára na webe.\n\n"
-    . "E-mail odosielateľa: {$email}\n\n"
-    . "Správa:\n{$message}\n";
+$subject = $fromKlima ? 'Formulár - klimatizácia' : 'Správa z webu ROKO';
+$body = $fromKlima
+    ? "Nová správa z formulára klimatizácie.\n\n"
+    : "Nová správa z kontaktného formulára na webe.\n\n";
+if ($name !== '') {
+    $body .= "Meno: {$name}\n";
+}
+$body .= "E-mail odosielateľa: {$email}\n";
+if ($phone !== '') {
+    $body .= "Telefón: {$phone}\n";
+}
+$body .= "\nSpráva:\n{$message}\n";
 
 $safeReply = str_replace(array("\r", "\n"), '', $email);
 $headers = implode("\r\n", array(
