@@ -1,7 +1,7 @@
 <?php
 /**
  * Kontaktný formulár → e-mail na Exohosting (PHP mail).
- * Cieľ: roko@roko-tt.sk
+ * Cieľ: office@roko-tt.sk
  */
 header('Content-Type: application/json; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');
@@ -87,7 +87,7 @@ if ($fromKlima && $name === '') {
     exit;
 }
 
-$to = 'roko@roko-tt.sk';
+$to = 'office@roko-tt.sk';
 $subject = $fromKlima ? 'Formulár - klimatizácia' : 'Správa z webu ROKO';
 $body = $fromKlima
     ? "Nová správa z formulára klimatizácie.\n\n"
@@ -106,7 +106,7 @@ $headers = implode("\r\n", array(
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
-    'From: ROKO web <roko@roko-tt.sk>',
+    'From: ROKO web <office@roko-tt.sk>',
     'Reply-To: ' . $safeReply,
     'X-Mailer: ROKO-site',
 ));

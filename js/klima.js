@@ -282,7 +282,7 @@
       }).then(function (out) {
         if (out.res.ok && out.data && out.data.ok) {
           klimaForm.reset();
-          setKlimaStatus("Ďakujeme. Správa bola odoslaná na roko@roko-tt.sk.", "is-ok");
+          setKlimaStatus("Ďakujeme. Správa bola odoslaná na office@roko-tt.sk.", "is-ok");
           return;
         }
         setKlimaStatus("Správa sa nepodarilo odoslať. Skúste to znova.", "is-bad");
