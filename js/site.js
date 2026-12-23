@@ -817,10 +817,10 @@
 
   function mailtoFallback(mail, text) {
     var body = "E-mail: " + mail + "\n\n" + text;
-    window.location.href = "mailto:roko@roko-tt.sk?subject=" +
+    window.location.href = "mailto:office@roko-tt.sk?subject=" +
       encodeURIComponent("Správa z webu ROKO") +
       "&body=" + encodeURIComponent(body);
-    status.textContent = "Server momentálne neodpovedá — otvorili sme e-mailový program. Alebo napíšte priamo na roko@roko-tt.sk.";
+    status.textContent = "Server momentálne neodpovedá — otvorili sme e-mailový program. Alebo napíšte priamo na office@roko-tt.sk.";
   }
 
   form.addEventListener("submit", function (event) {
@@ -867,14 +867,14 @@
     }).then(function (out) {
       if (out.res.ok && out.data && out.data.ok) {
         form.reset();
-        status.textContent = "Ďakujeme. Správa bola odoslaná na roko@roko-tt.sk.";
+        status.textContent = "Ďakujeme. Správa bola odoslaná na office@roko-tt.sk.";
         return;
       }
       if (out.res.status === 404 || out.res.status === 405) {
         mailtoFallback(mail, text);
         return;
       }
-      status.textContent = "Odoslanie zlyhalo. Skúste znova alebo napíšte na roko@roko-tt.sk.";
+      status.textContent = "Odoslanie zlyhalo. Skúste znova alebo napíšte na office@roko-tt.sk.";
     }).catch(function () {
       mailtoFallback(mail, text);
     }).finally(function () {

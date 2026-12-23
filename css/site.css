@@ -1095,7 +1095,7 @@ h2 {
     max-width: none;
   }
 
-  .park .logos li:last-child {
+  .park .logos li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     width: calc(50% - 0.4rem);
     justify-self: center;
@@ -1381,12 +1381,6 @@ h2 {
 .ref-names-lead li {
   padding-inline: 0.62rem;
   letter-spacing: 0.05em;
-}
-
-@media (min-width: 900px) {
-  .ref-names-lead {
-    flex-wrap: nowrap;
-  }
 }
 
 .ref-names li {
